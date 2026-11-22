@@ -1,0 +1,45 @@
+MODULE_NAME = spk_primefree
+
+MODDIR    = $(SRCDIR)/cs/modules/$(MODULE_NAME)
+MODULE    = $(MODDIR)/mod_$(MODULE_NAME).cc
+OBJS      = $(OBJDIR)/mod_$(MODULE_NAME).o
+F77DIR    = $(MODDIR)/fortran
+# rotinas thread-safe do SPK_3DBCPMIG (offtl2d, odwnn, offtc, obndry) e fac235 do SPK_DVSMIG3D
+F77BCP    = $(SRCDIR)/cs/modules/spk_3dbcpmig/fortran
+F77LIB    = $(SRCDIR)/cs/modules/spk_dvsmig3d/fortran
+OBJS_F77  = $(OBJDIR)/spkpf.o $(OBJDIR)/spkpf_omp.o $(OBJDIR)/spkpf_dvslib.o $(OBJDIR)/spkpf_cfft.o
+LIB_v1.0  = libmod_$(MODULE_NAME).so.1.0
+
+# como no SPK_3DBCPMIG: -std=legacy, -O2, -fno-tree-vectorize (mesmo resultado com qualquer numero de threads)
+F77_LEGACY = $(F77_FLAGS) -O2 -fno-tree-vectorize -std=legacy -fPIC
+F77_OMP    = $(F77_LEGACY) -fopenmp
+
+INCS =  -I"$(SRCDIR)/cs/geolib"  -I"$(SRCDIR)/cs/system" -I"$(MODDIR)"
+
+ALL_FLAGS = $(INCS) $(COMMON_FLAGS) -fPIC
+
+default: $(OBJS_F77) $(OBJS) $(LIBDIR)/$(LIB_v1.0)
+
+clean:
+	rm -f $(OBJS) $(OBJS_F77)
+
+bleach: clean
+	rm -f $(LIBDIR)/$(LIB_v1.0)
+
+$(OBJDIR)/mod_$(MODULE_NAME).o: $(MODULE)
+	$(CPP) -c $(ALL_FLAGS) $(MODULE) -o $(OBJDIR)/mod_$(MODULE_NAME).o
+
+$(LIBDIR)/$(LIB_v1.0): $(OBJS) $(OBJS_F77)
+	$(CPP) -fPIC -shared -Wl,-$(SONAME),$(LIB_v1.0) -Wl,-rpath,$(LIBDIR) -o $(LIBDIR)/$(LIB_v1.0) $(OBJS) $(OBJS_F77) -L$(LIBDIR) -lc -lgeolib -lcseis_system -lgfortran -fopenmp
+
+$(OBJDIR)/spkpf.o: $(F77DIR)/spkpf.f $(MODDIR)/Makefile_f77
+	$(F77) -c $(F77_OMP) $(F77DIR)/spkpf.f -o $(OBJDIR)/spkpf.o
+
+$(OBJDIR)/spkpf_omp.o: $(F77BCP)/bcp3d_omp.f $(MODDIR)/Makefile_f77
+	$(F77) -c $(F77_OMP) $(F77BCP)/bcp3d_omp.f -o $(OBJDIR)/spkpf_omp.o
+
+$(OBJDIR)/spkpf_dvslib.o: $(F77LIB)/dvslib_mig3d.f $(MODDIR)/Makefile_f77
+	$(F77) -c $(F77_LEGACY) $(F77LIB)/dvslib_mig3d.f -o $(OBJDIR)/spkpf_dvslib.o
+
+$(OBJDIR)/spkpf_cfft.o: $(F77LIB)/cfftpack.f $(MODDIR)/Makefile_f77
+	$(F77) -c $(F77_LEGACY) $(F77LIB)/cfftpack.f -o $(OBJDIR)/spkpf_cfft.o

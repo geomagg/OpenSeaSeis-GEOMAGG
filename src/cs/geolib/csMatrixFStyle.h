@@ -268,10 +268,8 @@ private:
    {}
 
  template <typename T> csMatrixFStyle<T>::csMatrixFStyle( const csMatrixFStyle<T>& mat ) {
-   myDim1 = mat.getFirstDim();
-   myDim2 = mat.getSecondDim();
-   mySize = mat.size();
-   myData = new T[mySize];
+   myNumDimensions = mat.myNumDimensions;
+   init( mat.getDim(1), mat.getDim(2), mat.getDim(3), mat.getDim(4) );
    for( int i = 0; i < mySize; i++ ) {
      myData[i] = mat(i);
    }
@@ -363,8 +361,8 @@ b[ ((d4*s3 + d3)*s2 + d2)*s1 + d1 ]
    if( &mat != this ) {
      delete[] myData;
      init( mat.getDim(1), mat.getDim(2), mat.getDim(3), mat.getDim(4) );
-     myNumDimensions = mat.myNumDimenstions;
-     for( int i = 0; mySize < 0; i++ ) {
+     myNumDimensions = mat.myNumDimensions;
+     for( int i = 0; i < mySize; i++ ) {
        myData[i] = mat(i);
      } 
    }

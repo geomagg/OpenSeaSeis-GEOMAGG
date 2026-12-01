@@ -1,0 +1,63 @@
+# SPK_MIGVELAN - analise de velocidade por focalizacao, Atlantis 3D (campo descendente, espelho)
+# Substitui run_atlantis3d.sh + update3d.py + conv3d.py + 4b-T2V.flow.
+# Rodar na pasta atlantis_va:  seaseis -f MIGVELAN_ATLANTIS.flow
+# Saidas: WORK_MV/vel/VIT0..VIT4 (modelos), WORK_MV/mig/ITk_DN_tau/vfix/vavg.sgy (paineis, para o plot_tau.py),
+#         WORK_MV/mig/ITk_DN_mig.sgy (imagem de cada iteracao) e o cubo final no $OUTPUT.
+$SPK_MIGVELAN
+ nodes        nos_todos.txt
+ niter        4
+ vel_file     3DMOD2_G50.SLT3
+ vel_step_x   1
+ vel_step_y   1
+ work_dir     WORK_MV
+ output       image
+ save_images  yes
+# pre-processamento (= HDR_MATH muts + SPK_MUTE + SPK_RESAMPLE do MIG3D_DOWN.flow)
+ muts_fac     1.5
+ mute_vel     1500
+ lrm          8000
+ sample_int   4
+# migracao (= SPK_3DBCPMIG do MIG3D_DOWN.flow)
+ itype        2
+ apx          13
+ eps          100
+ nx           162
+ ny           80
+ dx           50
+ dy           50
+ xll          783921.5
+ yll          3014864.0
+ xlr          787259.8
+ ylr          3007538.8
+ nxout        162
+ nyout        80
+ nnz          701
+ ddz          10
+ itzr         5
+ nt           2001
+ frq1         4
+ frq2         40
+ mute         30
+ threads      12
+# focalizacao
+ focus_x       27 135 12
+ focus_y       27 51 12
+ focus_window  3000
+ focus_vel     1400 3500
+ factor        2
+ tau_dt        8
+ focus_maxdist 900
+# atualizacao
+ update_zone  both
+ vw           1500
+ vsedmax      4200
+ vsalt_min    4000
+ salt_gap     150
+ tmin_wb      300
+ tmax         8000
+ lmed         3
+ damp         0.5
+ rmax         0.05
+ taper        20
+$OUTPUT
+ filename     MIGVELAN_FINAL.cseis

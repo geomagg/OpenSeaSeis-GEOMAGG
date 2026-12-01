@@ -657,7 +657,7 @@ void params_mod_spk_migvelan_( csParamDef* pdef ) {
   pdef->addParam( "focus_maxdist", "Analysis points farther than this from every node are not used [m]; 0 = all", NUM_VALUES_FIXED );
   pdef->addValue( "0", VALTYPE_NUMBER, "m" );
   pdef->addParam( "pick_edge", "Picks in this many traces at the edge of a panel are ignored", NUM_VALUES_FIXED ); pdef->addValue( "2", VALTYPE_NUMBER, "Traces" );
-  pdef->addParam( "pick_valid", "Picks at times where less than this fraction of the panel has data are ignored", NUM_VALUES_FIXED ); pdef->addValue( "0.8", VALTYPE_NUMBER, "Fraction" );
+  pdef->addParam( "pick_valid", "Tau panels (|DT| table): picks at times where less than this fraction of the panel has data are ignored (not used on the velocity panels of the update)", NUM_VALUES_FIXED ); pdef->addValue( "0.8", VALTYPE_NUMBER, "Fraction" );
   // atualizacao
   pdef->addParam( "update_zone", "Where the model is updated (salt v >= VSALT_MIN never changes)", NUM_VALUES_FIXED );
   pdef->addValue( "above", VALTYPE_OPTION );

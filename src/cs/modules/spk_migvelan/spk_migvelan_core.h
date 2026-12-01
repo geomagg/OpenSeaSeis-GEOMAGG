@@ -249,7 +249,7 @@ inline int updateModel( UpdatePar const& P, std::vector<float> const& Vold, int 
         for( int i = 0; i < k; i++ ) tt += dz/vc[i];
         tlim = std::min( P.tmax, 2000.*tt - P.gap );
       }
-      std::vector<Pick> pk = pickPanel( pan, ntr, nt, sr, P.vmin, P.vmax, twb + P.tminWb, tlim, 0.3, 600., P.edge, P.valid );
+      std::vector<Pick> pk = pickPanel( pan, ntr, nt, sr, P.vmin, P.vmax, twb + P.tminWb, tlim, 0.3, 600., P.edge, 0.0 );   // paineis em velocidade: sem o teste de painel vazio
       std::sort( pk.begin(), pk.end(), []( Pick const& a, Pick const& b ){ return a.t < b.t; } );
       double t1 = twb, v1 = P.vw; std::vector<Row> rows;
       for( size_t q = 0; q < pk.size(); q++ ) {
@@ -272,7 +272,7 @@ inline int updateModel( UpdatePar const& P, std::vector<float> const& Vold, int 
       int kb = (int)( tb[c]/dz ); double tt = 0.0;
       for( int i = 0; i < kb; i++ ) tt += dz/vc[i];
       double tbs = 2000.*tt;
-      std::vector<Pick> pk = pickPanel( pan, ntr, nt, sr, P.vmin, P.vmax, tbs + P.gap, P.tmax, 0.3, 600., P.edge, P.valid );
+      std::vector<Pick> pk = pickPanel( pan, ntr, nt, sr, P.vmin, P.vmax, tbs + P.gap, P.tmax, 0.3, 600., P.edge, 0.0 );   // paineis em velocidade: sem o teste de painel vazio
       std::sort( pk.begin(), pk.end(), []( Pick const& a, Pick const& b ){ return a.t < b.t; } );
       std::vector<Row> rows; bool have = false; double t1 = 0, v1 = 0;
       for( size_t q = 0; q < pk.size(); q++ ) {

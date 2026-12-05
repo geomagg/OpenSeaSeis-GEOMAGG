@@ -18,6 +18,9 @@ c         ONLINE1, ONLVELS, DBASE/shotloc, WSCR1/WINF, velscr, indata)
 c       - todas as frequencias num passo (antes: nstepw blocos conforme
 c         a memoria; a imagem e linear na frequencia: mesmo resultado)
 c       - sem ITYPE 3/4/5 e sem a analise de coerencia (TDAT, OFFLINE4/5)
+c       - anisotropia eliptica opcional (delta(z), como DLTFUN do
+c         fb3dpsmig): SPKBANI guarda a funcao; SPKBRW poe DANI = 2*delta
+c         a cada nivel no COMMON /SPKANI/ lido por odwnn e xpgsarr3d1/2
 c-----------------------------------------------------------------------
       SUBROUTINE SPKBSET(NX,NY,NT,APX,NNZ,ITZR,DDZ,DT,FRQ1,FRQ2,AMUTE,
      :                   NXP,NYP,NT1,NLOW,NHIGH,NZ,ZMUT,HZ)
@@ -379,6 +382,7 @@ c     SEASEIS: OpenMP no laco de frequencias. Cada thread tem seu
 c     proprio scratch a,b,c (antes y(ia),y(ib),y(ic)) em WTH.
       COMPLEX, ALLOCATABLE :: WTH(:)
 !$    INTEGER omp_get_thread_num, omp_get_max_threads
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
       nxy=nx*ny
       nthr=1
 !$    nthr=omp_get_max_threads()
@@ -462,6 +466,9 @@ c.  new3dvspmig code
       call clear(data,nwdst)
 c   ***   get velocity
       kk0=k
+c     SEASEIS: anisotropia do nivel (meio do passo, como a velocidade media)
+      call spkbaniz((k-.5)*dz,dtmp)
+      dani=dtmp
       con1=dz/dt
 c     SEASEIS: velscr -> VELS
       call extractv(vels(1,kk0),s(ivy),nxout,nyout,nx,ny,ixout,iyout)
@@ -490,11 +497,14 @@ c   ***   first compute arrival times from location of receiver to
 c   ***   surface of water
       if(itype.eq.2 .or. itype.eq.3)then
       if(k .eq. 1)then
+      dsav=dani
+      dani=0.
       do kk=1,kshot
       xkk=kk+xkshot-kshot
       call xpgsarr3d1(s(itd1),s(itd2),s(is),s(ivy),xkk,nx,itzr,
      :                dt,ddz,dx,alph1,ny,dy,alph2)
       enddo
+      dani=dsav
       end if
 c   ***   continue from surface of water downward
       xkk=kk0+xkshot
@@ -642,6 +652,7 @@ c   ***   sum this level of velocity coherence info to TDAT
 771   continue
       call movlev(y(iy),y(iz),2*nxyws)
 2000   continue
+      dani=0.
       RETURN
       END
 c
@@ -713,3 +724,37 @@ c     todos os nucleos); devolve em N o numero usado
 !$    n=omp_get_max_threads()
       return
       end
+      SUBROUTINE SPKBANI(N,Z,D)
+c     SEASEIS: funcao delta(z) da anisotropia eliptica (Thomsen, eps =
+c     delta): velocidade horizontal = v*sqrt(1+2*delta), v = vertical.
+c     N pares (Z(i), D(i)), Z crescente; N = 0: isotropico.
+      REAL Z(*),D(*)
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
+      NANI=MIN0(MAX0(N,0),500)
+      DO I=1,NANI
+      ZANI(I)=Z(I)
+      VANI(I)=D(I)
+      ENDDO
+      DANI=0.
+      RETURN
+      END
+      SUBROUTINE SPKBANIZ(Z,DOUT)
+c     SEASEIS: DOUT = 2*delta(Z), interpolacao linear, constante fora
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
+      DOUT=0.
+      IF(NANI.LE.0)RETURN
+      IF(Z.LE.ZANI(1))THEN
+        DOUT=2.*VANI(1)
+      ELSEIF(Z.GE.ZANI(NANI))THEN
+        DOUT=2.*VANI(NANI)
+      ELSE
+        DO I=2,NANI
+        IF(Z.LE.ZANI(I))THEN
+          F=(Z-ZANI(I-1))/MAX(ZANI(I)-ZANI(I-1),1.E-6)
+          DOUT=2.*((1.-F)*VANI(I-1)+F*VANI(I))
+          RETURN
+        ENDIF
+        ENDDO
+      ENDIF
+      RETURN
+      END

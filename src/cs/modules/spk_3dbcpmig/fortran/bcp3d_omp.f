@@ -3,6 +3,8 @@ c     frequencias do SPKBRW: xxmvphs2d, xpspivels1, bndry, fftl2d,
 c     dwnn, fftc e auxiliares, movlev, clear. Mesmo codigo, com o
 c     prefixo "o", sem SAVE; compilar com -fopenmp (implica
 c     -frecursive) e SEM -fno-automatic.
+c     SEASEIS: odwnn com anisotropia eliptica (COMMON /SPKANI/, DANI =
+c     (vh/vv)**2-1 = 2*delta, posto por SPKBRW a cada nivel; 0 = isotropico)
       SUBROUTINE offtc(DATA,WORK,INC,JUMP,LEN,LOT,IDIR)
 C
 C ABSTRACT *************************************************************
@@ -409,6 +411,7 @@ C
       subroutine odwnn(b,nx,ny,dx,dy,w,shft,vv,sgn)
 *     b has length 2*nx*ny
       dimension b(*)
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
       if (w .eq. 0.) then
          do 1 i  =  1,2*nx*ny
             b(i)  =  0.
@@ -419,7 +422,9 @@ C
       dky = 2.*3.141593/ny
       dkx = dkx*dy/dx
       t = sgn*w*shft
-      vvrw2 = vv/w**2 
+c     SEASEIS: anisotropia eliptica: kz = sqrt(w2/v2-(1+2delta)*(kx2+ky2))
+c     (v = velocidade vertical; como OPD=1+DLTA do fb3dpsmig)
+      vvrw2 = (1.+dani)*vv/w**2 
          k = 1
          ind1=3
          ind2=2*nx-1

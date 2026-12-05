@@ -3,6 +3,8 @@ c     Rotinas copiadas sem alteracao de test3dbcpmig.f (SEISPAK, programa
 c     bcpmig) e spl1.f, para o modulo SPK_3DBCPMIG:
 c     xxmvphs2d, xpspivels1, xpgsarr3d1, xpgsarr3d2, dfdx, boxf, zmutes,
 c     embed, extractv, xxnmo, spl3, spl1.
+c     SEASEIS: xpgsarr3d1/2 com anisotropia eliptica (COMMON /SPKANI/,
+c     DANI = 2*delta; 0 = isotropico, igual ao original).
 c     (sgimrg2r, bndry, fftl2d, dwnn, fftc, vshift1, sgivshift1, fac235:
 c      ../../spk_dvsmig3d/fortran)
 c-----------------------------------------------------------------------
@@ -162,6 +164,7 @@ c   ***   compute histogram of velocity profile
       real t1(nx,ny),t2(nx,ny),s(nx,ny),v(nx,ny)
       real s1(1000),s2(1000),s3(1000)
       save xdz,vdt,vmax,vmin
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
 c
 c   ***   compute arrival times at level k by downward continuation
 c   ***   using Eichonal equation.
@@ -208,7 +211,7 @@ c
         c3=1./vdt
         do 63 j=1,ny  
           do 63 i=1,nx
-            r=((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2
+            r=( ((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2 )/(1.+dani)
             t1(i,j)=c3*sqrt(r+c1)
             t2(i,j)=c3*sqrt(r+c2)
 63      continue
@@ -254,7 +257,8 @@ c
           do j=1,ny
             do i=1,nx
             vdtr=1./(v(i,j)*dt)
-            r=vdtr*vdtr-s(i,j)
+c     SEASEIS: eikonal eliptica: 1/v2 - (1+2delta)*|grad t|2
+            r=vdtr*vdtr-(1.+dani)*s(i,j)
             t2(i,j)=t2(i,j) + ritzr*dz*sign(1.,r)*sqrt(abs(r))
             end do
           end do
@@ -271,6 +275,7 @@ c   ***
       real t1(nx,ny),t2(nx,ny),s(nx,ny),v(nx,ny)
       real s1(1000),s2(1000),s3(1000)
       save xdz,vdt,vmax,vmin
+      COMMON /SPKANI/ NANI,DANI,ZANI(500),VANI(500)
 c
 c   ***   compute arrival times at level k by downward continuation
 c   ***   using Eichonal equation.
@@ -308,7 +313,7 @@ c
         c3=1./vdt
          do  j=1,ny  
           do  i=1,nx
-            r=((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2
+            r=( ((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2 )/(1.+dani)
             t1(i,j)=c3*sqrt(r+c1)
             t2(i,j)=c3*sqrt(r+c2)
         enddo
@@ -339,7 +344,7 @@ c
         c3=1./vdt
         do 63 j=1,ny  
           do 63 i=1,nx
-            r=((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2
+            r=( ((i-sxpos)*dx)**2 + ((j-sypos)*dy)**2 )/(1.+dani)
             t1(i,j)=c3*sqrt(r+c1)
             t2(i,j)=c3*sqrt(r+c2)
 63      continue
@@ -385,7 +390,8 @@ c
           do j=1,ny
             do i=1,nx
             vdtr=1./(v(i,j)*dt)
-            r=vdtr*vdtr-s(i,j)
+c     SEASEIS: eikonal eliptica: 1/v2 - (1+2delta)*|grad t|2
+            r=vdtr*vdtr-(1.+dani)*s(i,j)
             t2(i,j)=t2(i,j) + ritzr*dz*sign(1.,r)*sqrt(abs(r))
             end do
           end do

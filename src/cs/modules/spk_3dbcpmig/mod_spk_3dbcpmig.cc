@@ -30,6 +30,9 @@ using namespace std;
  * cube NXOUT x NYOUT (OFFLINE2 depth, or OFFLINE3 time).
  * Velocity: SEISPAK ONL v(z) file, one trace per output DPN, one record per output
  * line (VXT -3, ONLVELS). Computation by the original Fortran.
+ * Optional elliptical anisotropy (delta_fun): delta(z) as DLTFUN of SEISPAK fb3dpsmig;
+ * the velocity file is the vertical velocity, horizontal velocity = v*sqrt(1+2*delta),
+ * applied in the PSPI phase shift and in the eikonal travel times of the node.
  */
 
 extern "C" {
@@ -44,6 +47,7 @@ extern "C" {
                  int* ngsnx, int* ngsny, int* iforx, int* ifory, int* irnix, int* irniy, float* vmn, float* vmx,
                  float* otau, float* ovc, float* ovavg, float* zd, float* td, float* s );
   void spkbthr_( int* n );
+  void spkbani_( int* n, float* z, float* d );
   void spkbt_( float* x, float* u, float* e, float* s, float* vdat, int* ntv, int* nxv, int* nyv, float* dzv, int* nt,
                float* sr, int* nnz, float* ddz, float* dpnx, float* dpny, float* v );
 }
@@ -63,6 +67,8 @@ namespace mod_spk_3dbcpmig {
     // velocity focussing analysis (test3dbcpmig FORX LORX RNIX FORY LORY RNIY WINDOW VMIN VMAX)
     bool  focus; int forx, lorx, rnix, fory, lory, rniy; float window, vmin, vmax;
     std::string tdatFile, focusOut;
+    // elliptical anisotropy: delta(z) pairs (empty: isotropic)
+    std::vector<float> aniZ, aniD;
   };
   static int const BASE = 12;
   static inline float getF( char const* p, bool sw ) {
@@ -243,6 +249,19 @@ void init_mod_spk_3dbcpmig_( csParamManager* param, csInitPhaseEnv* env, csLogWr
     if( param->exists("focus_tdat") ) param->getString( "focus_tdat", &v->tdatFile );
     if( param->exists("focus_out") ) param->getString( "focus_out", &v->focusOut );
   }
+  if( param->exists("delta_fun") ) {
+    int nv = param->getNumValues("delta_fun");
+    if( nv < 2 || nv % 2 != 0 ) writer->error("'delta_fun' needs pairs DEPTH DELTA (got %d values)", nv);
+    if( nv/2 > 500 ) writer->error("'delta_fun': at most 500 pairs");
+    for( int i = 0; i < nv/2; i++ ) {
+      float z, d;
+      param->getFloat( "delta_fun", &z, 2*i );
+      param->getFloat( "delta_fun", &d, 2*i+1 );
+      if( i > 0 && z <= v->aniZ.back() ) writer->error("'delta_fun': depths must increase (%g after %g)", z, v->aniZ.back());
+      if( d <= -0.5f || d > 1.0f ) writer->error("'delta_fun': delta %g out of range (-0.5, 1]", d);
+      v->aniZ.push_back( z ); v->aniD.push_back( d );
+    }
+  }
   if( param->exists("output") ) {
     param->getString( "output", &text );
     if( !text.compare("time") ) v->outTime = true;
@@ -305,6 +324,11 @@ void init_mod_spk_3dbcpmig_( csParamManager* param, csInitPhaseEnv* env, csLogWr
   writer->line("  Records from header '%s' (records %d to %d);  shots '%s' '%s';  node '%s' '%s' depth '%s'", v->recHeader.c_str(),
                v->ifr, v->ilr, v->hdrSx.c_str(), v->hdrSy.c_str(), v->hdrGx.c_str(), v->hdrGy.c_str(), v->hdrGz.c_str());
   if( !v->indataFile.empty() ) writer->line("  Image summed into '%s' (as 'indata')", v->indataFile.c_str());
+  if( v->aniZ.empty() ) writer->line("  Isotropic migration (no 'delta_fun')");
+  else {
+    writer->line("  Elliptical anisotropy (vertical velocity from vel_file, horizontal = v*sqrt(1+2*delta)), %d depth-delta pairs:", (int)v->aniZ.size());
+    for( size_t i = 0; i < v->aniZ.size(); i++ ) writer->line("    depth %10.1f   delta %8.4f", v->aniZ[i], v->aniD[i]);
+  }
   if( v->nodeOv ) writer->line("  Node position from parameter node_xyz (DBASE): %.1f %.1f depth %.1f, for every record", v->nodeX, v->nodeY, v->nodeZ);
   if( v->focus ) {
     if( v->lorx > v->nxout || v->lory > v->nyout ) writer->error("Velocity analysis: focus_x/focus_y beyond the output grid (%d x %d)", v->nxout, v->nyout);
@@ -416,6 +440,12 @@ void exec_mod_spk_3dbcpmig_( csTraceGather* traceGather, int* port, int* numTrcT
   int ip[12] = { nxp, nyp, v->nt, nt1, nlow, nhigh, nz, v->itzr, v->nxout, v->nyout, v->itype, 0 };
   float rp[12] = { v->dx, v->dy, dt, v->ddz, v->apx, v->gam1, v->xll, v->yll, v->xlr, v->ylr, v->eps, 0 };
   int ntd = v->ntIn, nmig = 0;
+  {
+    // anisotropy function into the Fortran (n = 0: isotropic, identical to the original)
+    int na = (int)v->aniZ.size();
+    float zero = 0.0f;
+    spkbani_( &na, na > 0 ? &v->aniZ[0] : &zero, na > 0 ? &v->aniD[0] : &zero );
+  }
   for( int irec = 1; irec <= nrecs; irec++ ) {
     if( irec < std::max(1, v->ifr) || irec > v->ilr ) continue;
     int k0 = recStart[irec-1], nr = recStart[irec] - k0;
@@ -633,6 +663,13 @@ void params_mod_spk_3dbcpmig_( csParamDef* pdef ) {
   pdef->addValue( "", VALTYPE_STRING, "File name" );
   pdef->addParam( "focus_out", "Velocity analysis: prefix of the output SEG-Y files PREFIX_tau.sgy, PREFIX_vcoh.sgy, PREFIX_vavg.sgy", NUM_VALUES_FIXED );
   pdef->addValue( "FOCUS", VALTYPE_STRING, "Prefix" );
+  pdef->addParam( "delta_fun", "Elliptical anisotropy: pairs DEPTH DELTA (Thomsen delta, epsilon = delta), linear in depth, constant outside", NUM_VALUES_VARIABLE,
+                  "As DLTFUN of SEISPAK fb3dpsmig. vel_file is then the VERTICAL velocity; horizontal velocity = v*sqrt(1+2*delta). "
+                  "Applied in the PSPI phase shift (kx, ky scaled) and in the eikonal travel times from the node; the thin-lens term, "
+                  "the partial NMO of the binning and the focussing analysis stay isotropic. Use delta 0 in the water. "
+                  "Without delta_fun the migration is isotropic, identical to previous versions. Ex.: delta_fun 0 0  1500 0  2500 0.05  6000 0.05" );
+  pdef->addValue( "", VALTYPE_NUMBER, "DEPTH" );
+  pdef->addValue( "", VALTYPE_NUMBER, "DELTA" );
   pdef->addParam( "output", "Output cube", NUM_VALUES_FIXED );
   pdef->addValue( "depth", VALTYPE_OPTION );
   pdef->addOption( "depth", "Depth cube (OFFLINE2): NNZ samples at DDZ" );

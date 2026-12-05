@@ -163,8 +163,9 @@ int main( int argc, char** argv ) {
         return(-1);
       }
       else if ( option == 'v' ) {
-        fprintf( stderr, "SeaSeis version %s, build date %s\n", CSEIS_VERSION, __DATE__ );
-        fprintf( stderr, "Copyright (c) Colorado School of Mines, 2013\n" );
+        fprintf( stderr, "%s version %s, build date %s %s\n", GEOMAGG_PRODUCT_NAME, GEOMAGG_PRODUCT_VERSION, __DATE__, __TIME__ );
+        fprintf( stderr, "Copyright (c) GeoMagg, 2026\n" );
+        fprintf( stderr, "Based on OpenSeaSeis %s, Copyright (c) Colorado School of Mines, 2013\n", CSEIS_VERSION );
         fprintf( stderr, "This program comes with ABSOLUTELY NO WARRANTY;\n");
         fprintf( stderr, "This is free software. Redistribution and use in source and binary forms, with or without\n");
         fprintf( stderr, "modification, are permitted provided that the conditions given in the license agreement are met.\n");

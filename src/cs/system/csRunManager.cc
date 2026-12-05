@@ -116,9 +116,10 @@ int csRunManager::runInitPhase( char const* filenameFlow, FILE* f_flow, cseis_ge
 
   time_t timer = time(NULL);
   myLog->line( "================================================================================\n" );
-  myLog->line( " SeaSeis Version %s   (built  %s %s)\n"\
+  myLog->line( " %s Version %s   (built  %s %s)\n"\
+               " Based on OpenSeaSeis %s\n"\
                " Date: %s\n",
-               CSEIS_VERSION, __DATE__, __TIME__, asctime(localtime(&timer)) );
+               GEOMAGG_PRODUCT_NAME, GEOMAGG_PRODUCT_VERSION, __DATE__, __TIME__, CSEIS_VERSION, asctime(localtime(&timer)) );
   myLog->line( "================================================================================\n" );
 
   //********************************************************************************

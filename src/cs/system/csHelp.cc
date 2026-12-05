@@ -248,8 +248,8 @@ bool csHelp::fullHtmlHelp()
 
   fprintf(myStream,"<html>\n");
   fprintf(myStream,"<body>\n");
-  fprintf(myStream,"<h1>SeaSeis Help Page</h1>\n\n");
-  fprintf(myStream, " <i>SeaSeis version %s, build date %s</i>\n", CSEIS_VERSION, __DATE__);
+  fprintf(myStream,"<h1>%s Help Page</h1>\n\n", GEOMAGG_PRODUCT_NAME);
+  fprintf(myStream, " <i>%s version %s, build date %s (based on OpenSeaSeis %s)</i>\n", GEOMAGG_PRODUCT_NAME, GEOMAGG_PRODUCT_VERSION, __DATE__, CSEIS_VERSION);
 
   //---------------------------------------------------------------------------------
   //

@@ -60,7 +60,9 @@ int main( int argc, char** argv ) {
         return(-1);
       }
       else if ( option == 'v' ) {
-        fprintf( stderr, " SeaSeis version %s, build date %s\n", CSEIS_VERSION, __DATE__);
+        fprintf( stderr, " %s version %s, build date %s %s\n", GEOMAGG_PRODUCT_NAME, GEOMAGG_PRODUCT_VERSION, __DATE__, __TIME__);
+        fprintf( stderr, " Copyright (c) GeoMagg, 2026\n");
+        fprintf( stderr, " Based on OpenSeaSeis %s, Copyright (c) Colorado School of Mines, 2013\n", CSEIS_VERSION);
         fprintf( stderr, " Bjorn Olofsson, 2006-2012\n");
         return(-1);
       }

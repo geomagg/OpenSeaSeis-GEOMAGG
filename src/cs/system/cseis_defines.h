@@ -78,6 +78,10 @@ static char const LETTER_MODULE = '$';   // Letter preceding module name in Csei
 static char const LETTER_COMMENT = '#';  // Letter indicating comment line in Cseis flow
  
 #define CSEIS_VERSION "3.00"
+// Product identification (GeoMagg). Keep these names different from the base version macro:
+// set_environment.sh greps that name to build the install dir (lib_v3.00).
+#define GEOMAGG_PRODUCT_NAME    "GeoMagg SeaSeis"
+#define GEOMAGG_PRODUCT_VERSION "1.0"
 
 }
 

@@ -111,6 +111,7 @@
   SPK_LSQFIX2         1.0
   SPK_LSQMATCH        1.0
   SPK_MFILT2          1.0
+  SPK_PZSEP           1.0
   SPK_ADDFILE         1.0
   SPK_WBMUTE          1.0
   SPK_AMPMAX          1.0

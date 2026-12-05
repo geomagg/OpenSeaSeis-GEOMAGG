@@ -1,0 +1,19 @@
+# SPK_PZSEP: soma PZ de um no (substitui 1-FBWIN_HID ... 7-SUM)
+#   seaseis -D IN=DATA/CRGBIN1_L1521N2647.cseis -D IN1=DATA/CRGBIN2_L1521N2647.cseis \
+#           -D OUT=data/CRGBIN_L1521N2647_DOWN.cseis -D MODE=down -D F=FILTER_L1521N2647 -f PZSEP.flow
+#   MODE: down (Z + F*P), up (Z - F*P), fp (F*P) ou qc (paineis Z, P, F*P, Z - F*P)
+$INPUT
+ filename  &IN1&                   # geofone vertical Z (CRGBIN2)
+$SPK_PZSEP
+ hydrophone   &IN&                 # hidrofone P (CRGBIN1), mesmos tracos
+ output       &MODE&
+ rngmax       500
+ hdr_offset   offset
+ hdr_depth    rec_wdep
+ len          41
+ pdiag        2
+ design_len   2000
+ filter       first                # igual a cadeia antiga; first_valid ou mean para testar
+ filter_file  &F&
+$OUTPUT
+ filename  &OUT&

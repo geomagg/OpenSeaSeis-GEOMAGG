@@ -1,0 +1,19 @@
+<section id="duas_formas" data-transition="fade" style="background:#F4F1E8;color:#12302E;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:68px;font-weight:500;line-height:1.1">Duas formas de imagear com o campo descendente</h2>
+<div style="display:flex;gap:40px;flex:1">
+<div style="flex:1;display:flex;flex-direction:column;gap:22px;background:#FFFFFF;padding:48px;border-top:8px solid #C2571A;border-radius:12px">
+<h3 style="font-size:40px;font-weight:600;color:#C2571A">Mirror imaging</h3>
+<p style="font-family:'EB Garamond', Georgia, serif;font-size:38px;font-style:italic;line-height:1.4">dado = D, fonte = pulso no tempo de disparo</p>
+<p style="font-size:28px;line-height:1.45;color:#5A6B68">O receptor vai para o espelho acima da superfície. A referência de tempo é o disparo de cada tiro.</p>
+<p style="font-size:28px;line-height:1.45"><b>Os outros pops entram como ruído com o atraso do disparo deles.</b></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px;background:#FFFFFF;padding:48px;border-top:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:40px;font-weight:600;color:#1F5AA6">Correlação / deconvolução U/D</h3>
+<p style="font-family:'EB Garamond', Georgia, serif;font-size:38px;font-style:italic;line-height:1.4">dado = U, fonte = D gravado</p>
+<p style="font-size:28px;line-height:1.45;color:#5A6B68">O tempo de disparo não entra: o D já carrega a direta de cada pop no instante real.</p>
+<p style="font-size:28px;line-height:1.45"><b>Cada par U_j × D_k entra; os do mesmo pop (j = k) não têm atraso relativo.</b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6B68">Pergunta: em qual delas o dithering resolve a interferência — e o que ele não alcança.</p>
+<aside>As duas formulações usam o campo descendente, mas de jeitos opostos. No mirror imaging, D é o dado e a imagem é feita com a fonte no tempo de disparo, então os pops vizinhos aparecem com o atraso do disparo deles, e o dither mexe nesse atraso. Na imagem por correlação ou deconvolução, D é o campo fonte; o tempo de disparo nem entra. Aqui, o que importa é o atraso relativo entre o U de um pop e o D de outro, e para pares do mesmo pop esse atraso é zero, com ou sem dither.</aside>
+</section>

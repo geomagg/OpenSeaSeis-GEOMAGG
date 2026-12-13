@@ -1,0 +1,6 @@
+<section id="crg" data-transition="fade">
+<h2>No CRG, o dither decide se o ruído parece sinal</h2>
+<img class="fig" src="/_blob/7f36b6bee764a788bf053472a1df6e4c" alt="CRG montado com as janelas de 24 tiros: com disparo regular os tiros vizinhos (verde) formam hipérboles contínuas como o próprio tiro (vermelho); com dither de ±0,3 s os mesmos vizinhos aparecem espalhados" style="height:700px">
+<p class="foot">Vermelho: o próprio tiro, sempre contínuo. Verde: tiros vizinhos (blending noise).</p>
+<aside>Agora junta-se a janela de muitos tiros, um traço por tiro: é o CRG. Com disparo regular, o vizinho chega sempre no mesmo atraso, e as caudas e inícios dos outros tiros formam hipérboles tão contínuas quanto o tiro verdadeiro. Um filtro de coerência, ou a própria migração, não distingue um do outro. Com dither, o atraso muda de tiro para tiro, e o mesmo blending noise fica espalhado, enquanto o tiro verdadeiro continua contínuo. Aí um filtro de mediana ou de coerência consegue separar.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="m3-fk" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Method 3 · f–k filter</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Cut by apparent velocity</h2>
+</div>
+<div style="display:flex;gap:36px;align-items:start">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:12px">
+<img src="/_blob/630fc3512d9443e31147c0d6d2d2a0bc" alt="f-k spectrum of the gathers of both lines and the gather split into a slow part (Scholte) and a fast part (guided modes)" style="width:1268px;height:690px;object-fit:contain">
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:28px;line-height:1.35">2D FFT of the gather (x, t) → (k, f).</p>
+<p style="font-size:28px;line-height:1.35"><span style="color:#0f5f7a"><b>|f/k| &gt; 1450 m/s</b></span> → guided</p>
+<p style="font-size:28px;line-height:1.35"><span style="color:#c2410c"><b>|f/k| &lt; 1300 m/s</b></span> → Scholte</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">Smooth taper between the two cuts. Uses the physical boundary: Vw = 1500 m/s.</p>
+</div>
+</div>
+<aside>In the f-k spectrum the fast energy forms steep lines near k = 0, and the Scholte wave sits at larger k, at low frequency. The velocity mask separates the two, and the inverse transform returns two gathers: the slow one with only the Scholte wave and the fast one with only the guided modes. Beware of spatial aliasing: with Δx = 500 m, the Nyquist wavenumber is 1/km; energy slower than 2Δx·f wraps to the other side.</aside>
+</section>

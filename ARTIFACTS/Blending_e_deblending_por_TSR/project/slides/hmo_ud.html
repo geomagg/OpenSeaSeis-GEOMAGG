@@ -1,0 +1,18 @@
+<section id="hmo_ud" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">TSR com HMO em U e D</h2>
+<div style="display:flex;gap:40px;align-items:start">
+<img src="/_blob/d8c0b87d910b52f9127e7ba1318ff5d2" alt="Campos ascendente e descendente: blend correto, TSR com pente dos disparos, TSR com HMO da água e TSR com HMO v(t0)" style="width:1040px;height:620px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<table style="font-size:26px;color:#14213D">
+<tr><th style="width:36%;text-align:left">erro</th><th style="width:16%;text-align:right">U</th><th style="width:16%;text-align:right">U prof.</th><th style="width:16%;text-align:right">D</th><th style="width:16%;text-align:right">D prof.</th></tr>
+<tr><td>blended</td><td style="text-align:right">0,82</td><td style="text-align:right">1,40</td><td style="text-align:right">1,00</td><td style="text-align:right">10,9</td></tr>
+<tr style="background:#ECEAE3"><td style="color:#C2571A">TSR sem HMO</td><td style="text-align:right">0,88</td><td style="text-align:right">0,84</td><td style="text-align:right">1,25</td><td style="text-align:right">5,92</td></tr>
+<tr><td style="color:#1F5AA6">+ HMO água</td><td style="text-align:right">0,77</td><td style="text-align:right">1,18</td><td style="text-align:right">0,28</td><td style="text-align:right">1,94</td></tr>
+<tr style="background:#ECEAE3"><td style="color:#2E6F6A">+ HMO v(t₀)</td><td style="text-align:right">0,13</td><td style="text-align:right">0,12</td><td style="text-align:right">0,12</td><td style="text-align:right">0,25</td></tr>
+</table>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">D: a água sozinha já leva o erro de 1,25 para 0,28. U não tem onda direta; só o HMO v(t₀) ajuda, de 0,88 para 0,13.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Reprodução numérica, ε = 10⁻⁴; “prof.” = janela 4,5–7,5 s; AGC de 0,4 s do blend correto.</p>
+<aside>O resultado mais importante da apresentação. Em D o efeito de posição é grande, mas quase todo previsível pela coluna d’água: o HMO da água, que só precisa de geometria, já reduz o erro de 1,25 para 0,28. Em U não há onda direta e a água não ajuda; é preciso v(t0), que traz o erro a 0,13. Com HMO v(t0) os dois campos ficam perto de 0,1. Atenção: estes números são da reprodução, com o TSR resolvido por mínimos quadrados e operador de comprimento finito; por isso o TSR sem HMO dá ~1,1 aqui, e não os valores da tabela da nota.</aside>
+</section>

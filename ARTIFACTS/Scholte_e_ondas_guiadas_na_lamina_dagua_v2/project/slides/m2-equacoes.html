@@ -1,0 +1,22 @@
+<section id="m2-equacoes" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Método 2 · janela no tempo + phase-shift</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Separar pela hora de chegada antes da imagem f–c</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:34px;font-weight:600;color:#18232d">Imagem f–c (Park et al., 1998)</h3>
+<img src="/_blob/7bcc79d072260b6e0ab9e014ecc7818e" alt="E(f,c) = 1/N vezes o módulo da soma em x de O(f,x)/|O(f,x)| vezes exp(i 2 pi f x / c)" style="width:600px;height:122px;object-fit:contain">
+<p style="font-size:28px;line-height:1.4;color:#3f4b55">Só a fase: os traços em fase na velocidade certa somam E → 1. Aliasing abaixo de c = 2Δx·f.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:34px;font-weight:600;color:#18232d">Peso no tempo, antes da FFT</h3>
+<img src="/_blob/26ac599b2f5229d1b0d0b8e870be172a" alt="peso da janela lenta = 1/2 + 1/2 tanh((t - (x/v_corte + tau))/delta); janela rápida = 1 - lenta" style="width:700px;height:63px;object-fit:contain">
+<p style="font-size:28px;line-height:1.4;color:#3f4b55">v_corte = 1200 m/s, entre os grupos (1270 e 470); folga τ = 2 s; borda δ = 0,5 s.</p>
+</div>
+</div>
+<div style="background:#fbe9df;border-radius:16px;padding:32px 40px">
+<p style="font-size:30px;line-height:1.4"><b>Teste de alias:</b> um ramo rápido real aparece na janela <b>rápida</b>. Um alias de onda lenta tem velocidade alta, mas a energia dele chega tarde e cai na janela <b>lenta</b>.</p>
+</div>
+<aside>Decimar os traços não basta para identificar alias: um alias de Δx = 500 m com m = 1 coincide com o de m = 2 em Δx = 1000 m. O teste da janela usa o tempo de chegada, que o alias não consegue imitar. No SeaView: plugin Dispersão f-c, opção "Janela no tempo".</aside>
+</section>

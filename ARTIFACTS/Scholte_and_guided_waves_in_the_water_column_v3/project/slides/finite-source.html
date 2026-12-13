@@ -1,0 +1,27 @@
+<section id="finite-source" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origin of the noise · if the microseism has K ≈ 0</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Where the Scholte k ≠ 0 comes from</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #d97706">
+<h3 style="font-size:30px;font-weight:600">1. A source patch of finite size</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">rect(x/B) ⟶ B · sinc(KB/2)</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">A storm area of size B is a box in x. Its Fourier transform spreads over K, with width ~2π/B and tails at large K. The edges, where the wave field changes abruptly, radiate every K, including the Scholte k.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #c2410c">
+<h3 style="font-size:30px;font-weight:600">2. Waves not exactly opposite</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">K = |k₁ + k₂| ≈ k_sea · δ</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">δ is the deviation from exact opposition. T = 10 s: k_sea = ω²/g ≈ 0.040 rad/m. Scholte at 0.2 Hz: k = 2πf/c ≈ 0.001 rad/m, so δ ≈ 1.4° is enough. A real sea, with directional spread, always has it.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #0f5f7a">
+<h3 style="font-size:30px;font-weight:600">3. The forcing must reach the seafloor</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">K &gt; ω/Vw ⇒ p ∝ e^(−z/L)</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">The Scholte k is larger than ω/Vw (c &lt; Vw), so this part of the forcing cannot travel through the water: it decays from the surface with the same L as the Scholte tail. Fraction reaching 2 km, e^(−h/L): 0.2 Hz 35%; 0.3 Hz 1.4%; 0.44 Hz 10⁻⁵.</p>
+</div>
+</div>
+<div style="background:#e8f1f4;border-radius:16px;padding:24px 36px">
+<p style="font-size:28px;line-height:1.35"><b>Low frequencies:</b> direct forcing, even in deep water. <b>Higher frequencies:</b> conversion in shallow water and at heterogeneities (slope, bathymetry, sediment).</p>
+</div>
+<aside>Notation: B (for box) is the size of the source region at the surface (tens to hundreds of km); L is the vertical decay length, 1/γw, the same as for the Scholte tail (hundreds of metres to about 2 km). The ideal microseism source (two infinite, exactly opposing wave trains) has K = 0 and only excites the vertical acoustic wave and its resonance. Real sources are not ideal. First, the source region is finite: a pressure that exists only over a patch of size B is a box function in x, and its spatial Fourier transform is a sinc in K with width about 2π/B and side lobes that decay slowly. The abrupt edges of the patch act like the edge of a piston: they radiate a broad range of horizontal wavenumbers, and the part of that range that matches the Scholte wavenumber at each frequency couples into the Scholte wave. Second, the waves are never exactly opposite: if they differ from opposition by a small angle δ, K = |k1 + k2| ≈ k_sea·δ. For 10 s sea waves k_sea = ω²/g ≈ 0.040 rad/m, and the Scholte wavenumber at 0.2 Hz (c = 1280 m/s) is about 0.001 rad/m, so a deviation of only about 1.4° gives exactly the right K. Third, having the right K at the surface is not enough: that K must reach the seafloor. Each component of the surface pressure with horizontal wavenumber K and frequency ω obeys, in the water, the same equation as the Scholte profile: P'' = (K² − ω²/Vw²) P. If K < ω/Vw (apparent velocity ω/K above Vw) the component propagates down as an acoustic wave; this is the vertical and guided-mode energy. If K > ω/Vw (apparent velocity below Vw) it is evanescent and decays as e^(−z/L), with 1/L = ω sqrt(1/c² − 1/Vw²). The Scholte wave has c < Vw above about 0.18 Hz, so the component that matches it is always on the evanescent side, and its L is exactly the decay length of the Scholte pressure tail: the tail reaches up L from the seafloor, and the forcing reaches down L from the surface. The fraction that reaches a 2040 m seafloor is about e^(−h/L): 35% at 0.2 Hz (L ≈ 1950 m), 1.4% at 0.3 Hz (L ≈ 480 m) and 10⁻⁵ at 0.44 Hz (L ≈ 180 m). So the low-frequency Scholte wave can be forced directly from the surface even in deep water, but the higher-frequency Scholte wave cannot: it must be generated where the water is shallower than L (shelf and slope) or by local conversion at the seafloor, where the vertical acoustic energy, which does reach the bottom, hits slopes, bathymetry and sediment changes and is scattered into horizontal wavenumbers. Below about 0.18 Hz c > Vw, the component propagates and there is no such limit.</aside>
+</section>

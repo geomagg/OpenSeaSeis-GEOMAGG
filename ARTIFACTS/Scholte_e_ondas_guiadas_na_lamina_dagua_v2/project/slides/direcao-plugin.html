@@ -1,0 +1,32 @@
+<section id="direcao-plugin" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Método 5 · como medimos no SeaView</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Plugin Difusividade: do espectro cruzado à direção</h2>
+</div>
+<div style="display:flex;gap:36px;align-items:start">
+<div style="flex:1.1;background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:600">Quatro passos</h3>
+<p style="font-size:26px;line-height:1.35"><b>1. Painel:</b> ruído bruto, um traço por nó, todos a partir do mesmo instante. +s vai do primeiro ao último traço: nó 1 (ESE) → nó N (WNW), azimute 297°.</p>
+<p style="font-size:26px;line-height:1.35"><b>2. Espectros cruzados:</b> S_ij(f) de todos os pares, janelas de 120 s, somados por bloco de 1 h.</p>
+<p style="font-size:26px;line-height:1.35"><b>3. Aba "f–k":</b> P(k,f) = Σ M_ij e^(i2πk(s_j − s_i)). Energia em k &gt; 0 anda para +s (WNW), então <b>vem de ESE</b>.</p>
+<p style="font-size:26px;line-height:1.35"><b>4. Aba "Simetria por hora":</b> D = (P+ − P−)/(P+ + P−) dentro de uma banda e de uma janela de velocidade, no registro todo e hora a hora.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<table style="font-size:24px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:28%">Janela</th><th style="width:36%;color:#c2410c">Scholte</th><th style="width:36%;color:#0f5f7a">Modos guiados</th></tr>
+<tr><td>Banda</td><td>0,15–0,45 Hz</td><td>0,8–1,4 Hz</td></tr>
+<tr><td>Velocidade</td><td>450–1600 m/s</td><td>1500–3000 m/s</td></tr>
+<tr><td>D 1281</td><td>+0,38</td><td>−0,31</td></tr>
+<tr><td>D 1981</td><td>+0,21</td><td>−0,25</td></tr>
+<tr><td><b>Vem de</b></td><td><b>ESE</b></td><td><b>WNW</b></td></tr>
+</table>
+<div style="background:#e8f1f4;border-radius:16px;padding:20px 28px">
+<p style="font-size:24px;line-height:1.35"><b>Leitura de D:</b> 0 = simétrico (difuso); D &gt; 0 = mais energia de ESE; D &lt; 0 = de WNW; ±1 = tudo de um lado.</p>
+</div>
+<div style="background:#fbe9df;border-radius:16px;padding:20px 28px">
+<p style="font-size:24px;line-height:1.35"><b>Limite:</b> uma linha só vê a projeção em 297°. "De WNW" quer dizer o semiplano WNW; o azimute verdadeiro exige pares entre linhas (2D).</p>
+</div>
+</div>
+</div>
+<aside>Como o plugin acha a direção. A entrada é o painel de ruído bruto, um traço por nó, todos começando no mesmo instante; o plugin orienta a linha do primeiro ao último traço (+s), aqui do nó 1, na ponta ESE, ao último nó, na ponta WNW, azimute 297°. Ele calcula o espectro cruzado de todos os pares com o mesmo pré-processamento do plugin Interferometria (janelas de 120 s, média absoluta móvel, branqueamento) e acumula por bloco de uma hora. A aba f-k faz o beamforming da matriz de espectros cruzados ao longo da linha: P(k,f) é grande onde uma onda plana com número de onda k explica as fases de todos os pares. O sinal de k diz o sentido de propagação ao longo da linha: k > 0 é energia andando para +s, ou seja para WNW, que portanto chega de ESE; k < 0 é energia andando para ESE, que chega de WNW. A aba Simetria por hora soma a energia do f-k de cada lado, P+ e P−, dentro da banda f1–f2 e da janela de velocidade cmin–cmax de uma família, e dá D = (P+ − P−)/(P+ + P−) para o registro todo e para cada hora. Rodamos duas vezes por linha: uma com a janela da Scholte (0,15–0,45 Hz, 450–1600 m/s) e outra com a dos modos guiados (0,8–1,4 Hz, 1500–3000 m/s). A Scholte dá D > 0 nas duas linhas (mais energia de ESE, mas D bem abaixo de 1, então também chega do outro lado, coerente com a coerência J0 de um campo quase difuso); os modos guiados dão D < 0 nas duas linhas (de WNW). A mesma assimetria aparece no tempo: nas correlações, o lado do lag que corresponde a ondas andando para ESE é mais forte nas chegadas rápidas. O D hora a hora mostra se a assimetria é persistente ou acompanha o tempo meteorológico, que é o teste entre fonte local anisotrópica e efeito de cunha. Limite: com uma linha reta só se mede a componente do número de onda ao longo de 297°; uma onda que chega oblíqua parece mais rápida e é atribuída ao semiplano mais próximo. O azimute verdadeiro exige um arranjo 2D, por exemplo pares formados entre as linhas 1281 e 1981 registradas ao mesmo tempo.</aside>
+</section>

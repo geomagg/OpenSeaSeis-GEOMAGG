@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ruído na Lâmina d'Água — Linha 1281</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: relatório técnico de coluna única (~72ch), figuras em largura total com moldura clara; resumo em destaque no topo */
+:root{
+  --bg:#f7f8f9; --paper:#ffffff; --ink:#18232d; --muted:#55626e; --rule:#d5dbe0;
+  --accent:#0f5f7a;        /* azul de lâmina d'água */
+  --ochre:#a8661b;         /* sedimento */
+  --warn:#9b2f2f; --ok:#2f6b3a;
+  --tint:#e8f1f4; --tint2:#f6eee2;
+  --fig:#ffffff;
+  --display:"Source Serif 4", Georgia, "Times New Roman", serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --warn:#e48a8a; --ok:#86c493;
+  --tint:#173241; --tint2:#33281a; --fig:#f4f6f8; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --warn:#e48a8a; --ok:#86c493;
+  --tint:#173241; --tint2:#33281a; --fig:#f4f6f8; color-scheme:dark }
+
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:980px;margin:0 auto;display:grid;gap:28px}
+.prose{max-width:72ch}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-block:0 18px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,4.4vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted)}
+h2{font-family:var(--display);font-size:clamp(22px,3vw,28px);line-height:1.2;margin:0;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--ochre);font-weight:500}
+h3{font-family:var(--display);font-size:19px;margin:0}
+section{display:grid;gap:14px;padding-block:6px 4px;border-top:1px solid var(--rule)}
+section > h2{padding-top:18px}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3em;display:grid;gap:6px}
+code,.mono{font-family:var(--mono);font-size:.92em}
+code{background:var(--tint);padding:1px 5px;border-radius:3px}
+strong{font-weight:600}
+.summary{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:18px 20px;display:grid;gap:10px}
+.summary h2{font-size:21px}
+.target{background:var(--tint2);border:1px solid var(--rule);border-left:4px solid var(--ochre);padding:16px 20px;display:grid;gap:8px}
+.target .eyebrow{color:var(--ochre)}
+figure{margin:0;display:grid;gap:8px}
+figure .frame{background:var(--fig);border:1px solid var(--rule);padding:8px;overflow-x:auto}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted);max-width:80ch}
+figcaption b{color:var(--ink);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.tbl{overflow-x:auto;border:1px solid var(--rule);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;background:var(--tint)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.real{color:var(--ok)} .alias{color:var(--warn)} .open{color:var(--ochre)}
+.formula{font-family:var(--mono);background:var(--paper);border:1px solid var(--rule);padding:10px 14px;overflow-x:auto;font-size:14px}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2em 1fr;gap:8px}
+.steps li::before{content:counter(s);font-family:var(--mono);color:var(--ochre);font-weight:500}
+.note{font-size:14px;color:var(--muted)}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Sísmica passiva · OBN · interferometria de ruído ambiente</div>
+  <h1>Ruído na lâmina d'água — linha 1281</h1>
+  <div class="meta">Resumo da discussão de 8–9 out. 2026 · M. A. Gallotti Guimarães (COPPE-UFRJ) com Claude · dados: 23 OBNs (hidrofone), 5 h reamostradas a 100 ms</div>
+</header>
+
+<div class="summary">
+  <h2>Resumo</h2>
+  <ul>
+    <li>O VSG da linha 1281 é coerente. O que mais melhora a qualidade é <strong>limitar a banda a 0,1–2 Hz antes do branqueamento</strong>: a concordância entre as duas metades do registro vai de 0,38 para 0,74.</li>
+    <li>A imagem f–c tem três famílias de curvas: a <strong>Scholte fundamental</strong> (0,12–0,45 Hz, de ~1270 a 480 m/s), uma família de <strong>modos acústicos da coluna d'água</strong> (1,6–2,3 km/s, multimodal) e <strong>linhas de alias</strong> abaixo de ~700 m/s.</li>
+    <li>Um modelo de água sobre sedimento reproduz os modos rápidos com <strong>h ≈ 2040 m</strong> e <strong>Vp do sedimento ≈ 2000 m/s</strong>.</li>
+    <li>Na banda de 0,8–2 Hz o ruído é <strong>direcional</strong>: 95% dos pares são assimétricos, com a energia entrando pela ponta <strong>oés-noroeste (~297°)</strong> e chegando ao longo da linha (moveout ≈ x/1,4 km/s).</li>
+    <li>O <strong>FPSO</strong> do mapa (~14,6 km a NNE) <strong>não explica</strong> essa energia: ele produziria ~0,6 s de moveout chegando primeiro pelo leste, e o medido é ~7 s chegando primeiro pelo oeste.</li>
+  </ul>
+</div>
+
+<div class="target">
+  <div class="eyebrow">O que estamos procurando</div>
+  <p><strong>Qual é a fonte do ruído de 0,8–2 Hz que se propaga pela lâmina d'água</strong> e chega à linha 1281 vindo do oés-noroeste? Os candidatos são outra plataforma ou FPSO a oeste, tráfego de navios ou outra aquisição sísmica. Para localizar a fonte é preciso <strong>triangular</strong> com uma segunda linha em outra direção e usar as coordenadas exatas das instalações da área.</p>
+</div>
+
+<!-- 1 -->
+<section>
+  <h2><span class="n">1</span>Dados e geometria</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>Linha <span class="mono">1281</span>: 23 nós, do nó 1 (traço 0, ponta leste, X 777170 / Y 7255372) ao nó 23 (traço 22, ponta oés-noroeste, X 767370 / Y 7260363). Os registros são do hidrofone (dataset <code>p</code>), com 300 segmentos de 60 s (5 h) lidos pelo <code>load_hdf5.py</code> e reamostrados para 100 ms.</p>
+    <ul>
+      <li>Espaçamento médio de <strong>499,9 m</strong> (494–504 m); a linha é praticamente reta (desvio de 2,4 m rms).</li>
+      <li>Azimute da linha, do nó 1 para o nó 23: <strong>297°</strong>.</li>
+      <li>Os traços da matriz estão em ordem ao longo da linha, então o índice × 500 m do script original é uma boa aproximação.</li>
+    </ul>
+  </div>
+  <figure>
+    <div class="frame"><img src="fig/mapa_levantamento.png" alt="Mapa do levantamento OBN com a linha 1281 em verde no sul e o FPSO no nordeste" width="873" height="824"></div>
+    <figcaption><b>Mapa do levantamento.</b> Linha 1281 em verde, no sul do grid (rótulos 1281140 a 1281184), e o FPSO em vermelho, no nordeste. Mapa enviado pelo Gallotti.</figcaption>
+  </figure>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="n">2</span>Interferometria: o algoritmo não era o problema, a banda era</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>Comparei a interferometria original (Python) com o módulo/plugin novo nos mesmos dados (referência = índice 1). Reproduzi o resultado original com correlação 0,99999 com o <code>summed_correlations.npy</code>. Para medir a qualidade, calculei o VSG separadamente na 1ª e na 2ª metade (2,5 h cada) e medi a correlação entre os dois de 0 a 20 s (a <em>concordância</em>).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Configuração</th><th class="num">Concordância</th></tr></thead>
+    <tbody>
+      <tr><td>Script original: branqueamento do registro inteiro (0–5 Hz), sem filtro, janelas de 3000 s</td><td class="num">0,38</td></tr>
+      <tr><td>Módulo novo configurado igual ao original</td><td class="num">0,37</td></tr>
+      <tr><td>Sem banda, janelas de 120 s</td><td class="num">0,41</td></tr>
+      <tr><td>Banda 0,1–2 Hz, janelas de 3000 s</td><td class="num">0,75</td></tr>
+      <tr><td>Banda 0,1–2 Hz, branqueamento suavizado, janelas de 120 s</td><td class="num">0,74</td></tr>
+      <tr><td>Idem + média absoluta móvel de 30 s</td><td class="num">0,73</td></tr>
+    </tbody>
+  </table></div>
+  <p class="prose">Sem o filtro, o branqueamento dá às faixas abaixo de 0,1 Hz e de 2–5 Hz, que são ruído ou resíduo de anti-alias, o mesmo peso do microssismo. O tamanho da janela quase não muda o resultado.</p>
+  <div class="two">
+    <figure>
+      <div class="frame"><img src="fig/vsg_original.png" alt="VSG original do script Python" width="1024" height="1408"></div>
+      <figcaption><b>VSG original</b>, lados somados, 0–20 s.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="fig/comparacao_vsg.png" alt="Comparação de quatro VSGs" width="1440" height="585"></div>
+      <figcaption><b>Comparação de VSGs.</b> Da esquerda para a direita: original; módulo igual ao original; banda 0,1–2 Hz com janelas de 120 s; idem com média móvel. Tracejado: 1,2 km/s (vermelho) e 0,6 km/s (ciano).</figcaption>
+    </figure>
+  </div>
+  <p class="note prose">Pontos corrigidos no código: ativar o passa-banda antes do branqueamento; <code>time_samples = 0.002</code> deveria ser <code>0.1</code> (afeta só os rótulos); <code>glob</code> sem ordenar (use <code>sorted()</code>); o tempo vem só do índice do segmento (conferir com os tempos reais de cada nó).</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="n">3</span>Curvas de dispersão: o que é real e o que é alias</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>As imagens f–c foram feitas pelo método <em>phase-shift</em>: E(f,c) = |Σ U(f,x)·e<sup>i2πfx/c</sup>| / N, com U o espectro normalizado. Usei os 253 pares de nós. O espaçamento de 500 m cria aliasing abaixo da linha c = 2·Δx·f.</p>
+    <p>A decimação (Δx de 500 para 1000 m) sozinha não basta: um alias criado pelo espaçamento de 500 m reaparece no grid de 1000 m. O teste decisivo foi separar o VSG em duas janelas de tempo: <strong>rápida</strong> (t &lt; x/1200 + 2 s) e <strong>lenta</strong>. Um alias de onda lenta aparece com velocidade alta na imagem f–c, mas a energia dele está nos tempos tardios.</p>
+  </div>
+  <figure>
+    <div class="frame"><img src="fig/testes_alias.png" alt="Quatro imagens f-c: todos os pares, decimado, janela rápida, janela lenta" width="1700" height="510"></div>
+    <figcaption><b>Testes de alias</b> (cada frequência normalizada pelo máximo). Vermelho tracejado: limite de aliasing 2Δx·f; branco pontilhado: c = Δx·f (alias de energia com velocidade infinita).</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Curva</th><th>Decimação</th><th>Janela rápida / lenta</th><th>Conclusão</th></tr></thead>
+    <tbody>
+      <tr><td>Ramo baixo, 0,12–0,45 Hz, ~1,3 km/s → 480 m/s</td><td>Não muda</td><td>Nítido na janela lenta</td><td><span class="tag real">real · Scholte fundamental</span></td></tr>
+      <tr><td>Família rápida, ~1,6–2,3 km/s, com frequências de corte</td><td>Não muda</td><td>Concentrada na janela rápida</td><td><span class="tag real">real · multimodos da água</span></td></tr>
+      <tr><td>Linhas finas abaixo de ~700 m/s, subindo com f</td><td>Mudam de lugar</td><td>Somem na janela lenta</td><td><span class="tag alias">alias</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="two">
+    <figure>
+      <div class="frame"><img src="fig/interpretacao_fc.png" alt="Interpretação da imagem f-c com a curva da Scholte" width="1100" height="510"></div>
+      <figcaption><b>Interpretação.</b> Magenta: Scholte fundamental, picada na janela lenta.</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="fig/comparacao_fc.png" alt="Imagens f-c dos VSGs original e novo" width="1800" height="620"></div>
+      <figcaption><b>f–c do VSG original × novo</b>, na janela do plugin Dispersao f-c do SeaView.</figcaption>
+    </figure>
+  </div>
+  <h3>Curva da Scholte fundamental (para inverter Vs(z))</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>f (Hz)</th><th class="num">0,20</th><th class="num">0,24</th><th class="num">0,28</th><th class="num">0,32</th><th class="num">0,36</th><th class="num">0,40</th><th class="num">0,44</th></tr></thead>
+    <tbody>
+      <tr><td>c (m/s)</td><td class="num">1270</td><td class="num">1080</td><td class="num">830</td><td class="num">710</td><td class="num">610</td><td class="num">550</td><td class="num">480</td></tr>
+      <tr><td>λ (m)</td><td class="num">6350</td><td class="num">4500</td><td class="num">2960</td><td class="num">2220</td><td class="num">1690</td><td class="num">1380</td><td class="num">1090</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note prose">Abaixo de 0,2 Hz o pico oscila (λ maior que a abertura da linha, de ~10 km). Acima de ~0,45 Hz a curva entra na zona de aliasing; seguir adiante exige nós mais próximos ou offsets irregulares.</p>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="n">4</span>Modos acústicos da coluna d'água</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>A coluna d'água é um guia de onda entre a superfície livre (pressão nula, R = −1) e o fundo. Se Vw &lt; c &lt; Vp<sub>sed</sub>, a reflexão no fundo é total e a energia fica presa (<strong>modo guiado</strong>). Se c &gt; Vp<sub>sed</sub>, parte da energia passa para o sedimento a cada batida (<strong>modo leaky</strong>). Cada modo nasce numa frequência de corte e desce em direção a 1500 m/s:</p>
+  </div>
+  <div class="formula">f<sub>n</sub> = (n − ½)·V<sub>w</sub> / ( 2h·√(1 − V<sub>w</sub>²/V<sub>p,sed</sub>²) )</div>
+  <figure>
+    <div class="frame"><img src="fig/esquema_modos.png" alt="Esquema dos modos guiados, leaky e da onda de Scholte" width="1440" height="650"></div>
+    <figcaption><b>Esquema.</b> À esquerda, raios guiados (verde) e leaky (vermelho), perfis de pressão dos modos 1 e 2 e a onda de Scholte presa à interface. À direita, os ramos previstos para h = 2040 m e Vp = 2000 m/s, com a Scholte medida.</figcaption>
+  </figure>
+  <div class="prose" style="display:grid;gap:10px">
+    <p><strong>Modelo:</strong> camada de água sobre semi-espaço elástico (ρ<sub>sed</sub> 1800 kg/m³, Vs<sub>sed</sub> 400 m/s), usando a amplificação 1/|1 + R<sub>fundo</sub>·e<sup>2ik<sub>z</sub>h</sup>| com a reflexão água–sólido completa. Busquei h e Vp<sub>sed</sub> para que os picos do modelo caíssem sobre a energia medida na janela rápida. A energia média nos picos foi 0,83, contra 0,54 na região toda.</p>
+    <ul>
+      <li>Melhor ajuste: <strong>h ≈ 2020–2060 m</strong>, <strong>Vp<sub>sed</sub> ≈ 1950–2025 m/s</strong>. Os dois parâmetros trocam entre si.</li>
+      <li>Cortes previstos em 0,28 · 0,83 · 1,39 · 1,95 Hz. Os modos 2–4 coincidem com os ramos medidos.</li>
+      <li>O envelope anda a ~1,4 km/s, abaixo de Vw. É a velocidade de grupo, menor que 1500 m/s nos modos guiados, como esperado.</li>
+    </ul>
+  </div>
+  <figure>
+    <div class="frame"><img src="fig/modelo_vs_dados.png" alt="Modelo de modos sobreposto aos dados" width="1190" height="510"></div>
+    <figcaption><b>Modelo × dados.</b> Pontos vermelhos: picos do modelo sobre a imagem f–c medida (janela rápida). À direita: amplificação do modelo.</figcaption>
+  </figure>
+  <p class="note prose">Teste independente pendente: comparar h ≈ 2040 m com a <code>elevation</code> dos nós no metadata dos .h5.</p>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="n">5</span>Microssismo, Scholte e modos da água</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>O microssismo secundário (Longuet-Higgins) é gerado na superfície por ondas oceânicas de direções opostas: uma pressão quase uniforme e quase vertical. Parte dessa energia <strong>reverbera na coluna d'água</strong> (modos acústicos, c ≥ 1,5 km/s) e parte <strong>se converte no fundo em onda de interface</strong> (Scholte, mais lenta que a água, sensível ao Vs do sedimento).</p>
+    <p>Na frequência de corte de cada modo, a velocidade de fase vai para infinito, ou seja, a onda desce na vertical, que é a geometria da fonte do microssismo. Por isso a geração é amplificada quando a lâmina vale um número ímpar de quartos de onda. Com h ≈ 2040 m, o primeiro corte fica em ~0,28 Hz, dentro da banda do microssismo. A faixa forte em <strong>lag 0</strong> no VSG da banda baixa (energia chegando ao mesmo tempo em todos os nós) é essa componente vertical.</p>
+    <p>Acima de ~1 Hz, ruído de navios e de plataformas também se propaga por esses mesmos modos acústicos guiados.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="n">6</span>Assimetria causal × acausal: o ruído de 0,8–2 Hz é direcional</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>Na correlação A → B, os lags positivos medem a energia que andou de A para B, e os negativos a que andou de B para A. Com ruído difuso, os dois lados ficam parecidos. Medi A = (E<sub>causal</sub> − E<sub>acausal</sub>)/(soma) na janela de chegada de cada banda, para os 231 pares com offset ≥ 1 km.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Banda</th><th class="num">A mediana</th><th class="num">Pares com |A| &gt; 0,3</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>0,1–0,5 Hz (Scholte)</td><td class="num">+0,14</td><td class="num">22%</td><td>Quase simétrica; somar os lados é válido</td></tr>
+      <tr><td>0,8–2 Hz (modos da água)</td><td class="num">−0,60</td><td class="num">95%</td><td>Energia num só sentido: do nó 23 (oés-noroeste) para o nó 1</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><img src="fig/assimetria.png" alt="VSGs de dois lados e assimetria por par nas duas bandas" width="1190" height="770"></div>
+    <figcaption><b>Assimetria.</b> À esquerda, VSG de dois lados com a fonte virtual no nó 1. À direita, A de cada par em função do ponto médio. Na banda alta, A é negativo e uniforme ao longo da linha toda: é uma onda quase plana vinda de longe.</figcaption>
+  </figure>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2><span class="n">7</span>A busca da fonte: o FPSO não explica o ruído</h2>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>Georreferenciei o mapa pelas duas pontas rotuladas da linha (escala coerente nos dois eixos, ~31 m/pixel). Com isso, o FPSO fica em ≈ X 780115 / Y 7270130 (incerteza de ~100 m), a 14,6 km do centro da linha, no azimute ~33° (NNE).</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Se a fonte fosse o FPSO</th><th>Medido</th></tr></thead>
+    <tbody>
+      <tr><td>Direção de chegada</td><td>Quase de lado (84° em relação à linha)</td><td>Ao longo da linha, vindo de ~297° (oés-noroeste)</td></tr>
+      <tr><td>Primeiro nó a receber</td><td>Nó 1 (leste)</td><td>Nó 23 (oeste)</td></tr>
+      <tr><td>Atraso entre as pontas</td><td class="num">~0,6 s</td><td class="num">~7 s (x/1,4 km/s)</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><img src="fig/mapa_direcao.png" alt="Mapa com a linha, o FPSO e a direção medida da energia" width="720" height="720"></div>
+    <figcaption><b>Direção medida × FPSO.</b> Em azul, a energia de 0,8–2 Hz entrando pela ponta oés-noroeste. Em vermelho, como chegaria a energia do FPSO.</figcaption>
+  </figure>
+  <div class="prose" style="display:grid;gap:10px">
+    <p>Uma linha só mede a componente da direção ao longo dela. A fonte está em algum ponto num cone em torno de 297°, possivelmente distante, e o FPSO pode contribuir com uma parte menor da energia.</p>
+    <p>Candidatos: <span class="tag open">outra plataforma/FPSO a oeste</span> <span class="tag open">tráfego de navios</span> <span class="tag open">outra aquisição sísmica</span></p>
+  </div>
+</section>
+
+<!-- 8 -->
+<section>
+  <h2><span class="n">8</span>Próximos passos</h2>
+  <ol class="steps">
+    <li><div><strong>Segunda linha em outra direção</strong>, de preferência perpendicular, no mesmo intervalo de tempo (<code>data_matrix.npy</code> + <code>header_offset.txt</code>). Com duas direções aparentes dá para triangular o azimute e estimar a posição da fonte.</div></li>
+    <li><div><strong>Coordenadas exatas</strong> do FPSO e de outras instalações da área, para testar cada candidata pelos atrasos previstos nó a nó.</div></li>
+    <li><div><strong>Conferir a lâmina d'água</strong> (<code>elevation</code>) contra h ≈ 2040 m do modelo dos modos.</div></li>
+    <li><div><strong>Variação no tempo</strong>: se a energia de 0,8–2 Hz liga e desliga (navio passando, operação da plataforma), um espectrograma de várias horas mostra isso.</div></li>
+    <li><div><strong>Empilhamento de 14 h</strong> com o módulo INTERFEROMETRIA (banda 0,1–2 Hz, lag ≥ 30–40 s), para firmar a curva da Scholte e seguir para a inversão de Vs(z).</div></li>
+  </ol>
+</section>
+
+<!-- 9 -->
+<section>
+  <h2><span class="n">9</span>Ferramentas produzidas</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Ferramenta</th><th>O que faz</th></tr></thead>
+    <tbody>
+      <tr><td>Plugin <strong>Dispersao f-c</strong> (SeaView, patch 0018)</td><td>Imagem f–c (phase-shift) do VSG, também como opção da Interferometria: linha de aliasing, máximo por frequência, picks, PNG/CSV</td></tr>
+      <tr><td>Módulo <strong>ALIGN_TIME</strong> (SeaSeis, 0019)</td><td>Alinha traços no tempo absoluto (por ensemble ou num grid de tempo)</td></tr>
+      <tr><td>Módulo <strong>INTERFEROMETRIA</strong> (SeaSeis, 0020–0021)</td><td>VSG empilhado ao longo de toda a entrada; mesmo algoritmo do plugin (diferença de 5·10⁻⁹)</td></tr>
+      <tr><td><strong>npy2cseis.py</strong></td><td>Converte <code>data_matrix.npy</code> em .cseis, com rcv, chan e rec_x/rec_y</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><img src="fig/sintetico_fc.png" alt="Teste sintético da imagem f-c" width="1000" height="700"></div>
+    <figcaption><b>Validação do plugin f–c</b> com um VSG sintético, c(f) = 350 + 900·e<sup>−f/0,4</sup>: a curva verdadeira é recuperada, e os ramos à direita são aliasing do espaçamento de 500 m.</figcaption>
+  </figure>
+</section>
+
+</div>
+
+</body></html>

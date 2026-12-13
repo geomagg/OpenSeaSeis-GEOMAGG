@@ -1,0 +1,40 @@
+<section id="envelope" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origem do ruído · a conta do envelope</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Quanto da forçante cai no k da Scholte</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="display:flex;flex-direction:column;gap:16px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:20px 28px;display:flex;flex-direction:column;gap:8px;border-left:8px solid #d97706">
+<p style="font-size:30px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">1. |P(K)| = |2 sen(KB/2)/K| ≤ 2/K</p>
+<p style="font-size:24px;line-height:1.35;color:#3f4b55">O seno nunca passa de 1. O teto dos lóbulos são as duas bordas, 1/K cada, somando em fase.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:20px 28px;display:flex;flex-direction:column;gap:8px;border-left:8px solid #c2410c">
+<p style="font-size:30px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">2. R_env(K) = (2/K) / B = 2/(K·B)</p>
+<p style="font-size:24px;line-height:1.35;color:#3f4b55">Normalizado pelo pico: em K = 0 a caixa vale P(0) = B, a sua área.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:20px 28px;display:flex;flex-direction:column;gap:8px;border-left:8px solid #7c2d12">
+<p style="font-size:30px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">3. K = k_S = 2πf/c_S</p>
+<p style="font-size:24px;line-height:1.35;color:#3f4b55">R_env = 2/(k_S·B); em dB: 20·log₁₀ R_env. A 0,2 Hz: k_S ≈ 0,98 × 10⁻³ rad/m.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="background:#12303d;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:24px;color:#8fc3d6">Com k_S = 2π/λ_S:</p>
+<p style="font-size:52px;font-family:'Source Serif 4', Georgia, serif;color:#f4f1ea">R_env = λ_S / (π·B)</p>
+<p style="font-size:24px;line-height:1.35;color:#c9dbe2">Comprimento de onda da Scholte sobre π vezes o tamanho da fonte.</p>
+</div>
+<table style="font-size:26px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:34%">B</th><th style="width:33%">R_env</th><th style="width:33%">dB</th></tr>
+<tr><td>10 km</td><td>0,20</td><td>−14 dB</td></tr>
+<tr><td><b>50 km</b></td><td><b>0,041</b></td><td><b>−28 dB</b></td></tr>
+<tr><td>200 km</td><td>0,010</td><td>−40 dB</td></tr>
+</table>
+<p style="font-size:24px;line-height:1.35;color:#3f4b55">0,2 Hz, λ_S = 6,4 km. A curva do slide anterior oscila abaixo desse teto (−29 dB perto de k_S).</p>
+</div>
+</div>
+<div style="background:#e8f1f4;border-radius:16px;padding:20px 32px">
+<p style="font-size:26px;line-height:1.35"><b>Absoluto:</b> 2/K não depende de B. <b>Relativo ao pico:</b> cai com B. A Scholte vem das <b>bordas</b>; a energia vertical vem do <b>tamanho</b>.</p>
+</div>
+<aside>O espectro da caixa é P(K) = 2 sen(KB/2)/K. Como o seno oscila entre −1 e +1, |P(K)| nunca passa de 2/K: essa curva é o teto de todos os lóbulos, o envelope. Fisicamente, são as duas bordas da caixa, cada uma contribuindo com 1/K (o espectro de um degrau), somando em fase. Para comparar com a energia que desce na vertical, normalizamos pelo pico: em K = 0 a caixa vale B, a sua área, e o envelope relativo é R_env(K) = 2/(K·B). No número de onda da Scholte, K = k_S = 2πf/c_S, fica R_env = 2/(k_S·B), ou em dB, 20 log10 de R_env. Usando k_S = 2π/λ_S, a fórmula vira R_env = λ_S/(π·B): o nível relativo é o comprimento de onda da Scholte dividido por π vezes o tamanho da fonte. A 0,2 Hz, c_S = 1280 m/s e λ_S ≈ 6,4 km; com B = 50 km, R_env ≈ 0,041, cerca de −28 dB. Para B = 10 km, −14 dB; para 200 km, −40 dB. O valor exato da curva em k_S depende de onde caem os zeros do sinc (com B = 50 km, sen(k_S B/2) ≈ 0,56 e o valor exato é cerca de −33 dB; perto de k_S a curva chega a −29 dB). Como B e c_S não são conhecidos com precisão, o número reprodutível é o envelope. Cuidado na leitura: em valor absoluto, a energia das bordas, 2/K, não depende de B; o que muda com B é a comparação com o pico vertical. Uma fonte maior tem mais energia vertical, e por isso a parte da Scholte fica relativamente menor. Para a Scholte, o que importa são as bordas; para a energia vertical, o tamanho. Bordas suaves fazem o espectro cair mais rápido que 2/K (1/K³ para uma transição cossenoidal), o que explica os −59 dB do caso suave.</aside>
+</section>

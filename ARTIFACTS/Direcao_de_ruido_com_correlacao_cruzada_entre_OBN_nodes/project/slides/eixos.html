@@ -1,0 +1,21 @@
+<section id="eixos">
+<p class="eyebrow">Dois eixos</p>
+<h2>Com dois eixos perpendiculares, os sinais dos lags dão o quadrante</h2>
+<p class="formula rise" style="margin-top:48px;font-size:36px">s = (τ<sub>x</sub>, τ<sub>y</sub>) / d &nbsp;·&nbsp; azimute = atan2(−s<sub>x</sub>, −s<sub>y</sub>) &nbsp;·&nbsp; v = 1/|s|</p>
+<div class="row" style="margin-top:40px;gap:64px">
+<table class="rise d1" style="margin-top:0;width:960px">
+<tr><th>O que se mede</th><th>O que resolve</th></tr>
+<tr><td>Sinal de τ<sub>x</sub> (par leste–oeste)</td><td>Leste ou oeste</td></tr>
+<tr><td>Sinal de τ<sub>y</sub> (par norte–sul)</td><td>Norte ou sul</td></tr>
+<tr><td>Razão τ<sub>x</sub> / τ<sub>y</sub></td><td>Ângulo dentro do quadrante</td></tr>
+<tr><td>Módulo de (τ<sub>x</sub>, τ<sub>y</sub>)</td><td>Velocidade aparente</td></tr>
+</table>
+<div class="card rise d2" style="flex:1;align-self:flex-start">
+<h3>Exemplo (d = 500 m)</h3>
+<p>τ<sub>x</sub> = −289 ms · τ<sub>y</sub> = −167 ms</p>
+<p>s = (−0,578; −0,334) s/km</p>
+<p class="big" style="font-size:56px;margin-top:8px">60° · 1500 m/s</p>
+</div>
+</div>
+<aside>atan2 recebe as duas componentes separadas e usa os sinais delas para devolver o ângulo no quadrante certo; o atan comum só vê a razão e confunde nordeste com sudoeste. O azimute é medido a partir do Norte no sentido horário, por isso atan2(leste, norte). Os eixos não precisam ser perpendiculares, só não colineares; perpendiculares dão a mesma precisão em todas as direções.</aside>
+</section>

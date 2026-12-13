@@ -1,0 +1,14 @@
+<section id="amostragem">
+<p class="eyebrow">O limite do beamforming</p>
+<h2>Na malha de 500 m, o beamforming fica aliasado na banda inteira</h2>
+<div class="row" style="margin-top:16px;align-items:center">
+<img class="fig" src="/_blob/99b503ff87da526360d211ba2976354b" alt="Resposta da malha 6x6 com 500 m a 10 Hz: lobos falsos repetidos a cada 0,2 s/km, vários dentro do círculo de 1500 m/s">
+<div class="col" style="gap:24px">
+<div class="rise"><h3 class="lim-h">Aliasing</h3><p class="lim">Lobos falsos a cada 1/(f·Δx). Sem alias só se f &lt; v/(2·Δx): com Δx = 500 m e 1500 m/s, só abaixo de <b>1,5 Hz</b>. Toda a banda de 2–20 Hz está aliasada.</p></div>
+<div class="rise d1"><h3 class="lim-h">Resolução</h3><p class="lim">A largura do pico é ≈ 1/(f·L). Com abertura L = 2,5 km, vai de 0,2 s/km a 2 Hz até 0,02 s/km a 20 Hz.</p></div>
+<div class="rise d2"><h3 class="lim-h">Só funciona por cancelamento</h3><p class="lim">Os lobos falsos mudam de lugar com a frequência e se cancelam na soma da banda. Só o pico verdadeiro se mantém.</p></div>
+<div class="rise d3"><h3 class="lim-h">Lag ou beamforming?</h3><p class="lim">O pico da correlação (≈ 0,06 s) é bem mais estreito que o atraso entre vizinhos (até 0,33 s). O lag não depende desse cancelamento.</p></div>
+</div>
+</div>
+<aside>A grade regular repete a resposta no plano de vagarosidade com período 1/(f·Δx); a 10 Hz há dezenas de lobos dentro do círculo de 1500 m/s. O beamforming de banda larga é, na prática, a soma das correlações nos lags previstos, então usa a mesma informação que o picking de lag. O picking dá precisão abaixo da amostra e QC por par; o beamforming separa fontes simultâneas. Para reduzir o problema: menor espaçamento, banda larga ou geometria irregular.</aside>
+</section>

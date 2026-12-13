@@ -1,0 +1,20 @@
+<section id="ud_modelo" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">Campos ascendente e descendente</h2>
+<p style="font-size:30px;line-height:1.45;color:#4A5568">OBN no fundo a 1200 m; abaixo, 600 m a 1800 m/s, 2500 m a 2200 m/s, 2500 m a 3000 m/s e semiespaço a 3800 m/s. Mesma geometria hexa. Separação PZ perfeita.</p>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:44px;border-top:8px solid #2E6F6A;border-radius:12px">
+<h3 style="font-size:40px;font-weight:600;color:#2E6F6A">Ascendente (U)</h3>
+<p style="font-size:28px;line-height:1.45">Primários de baixo: 1,47 · 3,74 · 5,41 s</p>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Contaminação: primário profundo do pop anterior (~1,1 s) e primeiro primário do próximo pop (~5,8 s).</p>
+<p style="font-size:28px;line-height:1.45"><b>Correto − replicado: 0,80 × o campo limpo</b></p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:16px;background:#FFFFFF;padding:44px;border-top:8px solid #8A4B9A;border-radius:12px">
+<h3 style="font-size:40px;font-weight:600;color:#8A4B9A">Descendente (D)</h3>
+<p style="font-size:28px;line-height:1.45">Direta 0,80 s · múltipla 2,40 s · ghosts 3,07 · 5,34 · 7,01 s</p>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Contaminação: ghost profundo do pop anterior (~1,0 s) e onda direta do próximo pop (~5,1 s), em cima do ghost de 5,34 s.</p>
+<p style="font-size:28px;line-height:1.45"><b>Correto − replicado: 1,19 × o campo limpo</b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">No dado limpo D é ~11 vezes mais forte que U. O efeito de posição é maior em D: a onda direta tem o moveout mais íngreme.</p>
+<aside>Separando os campos, o problema muda de cara. Em U não há onda direta; a contaminação são os primários dos outros pops. Em D o contaminante principal é a onda direta do próximo pop, o evento mais forte e de moveout mais íngreme, que cai exatamente sobre o ghost profundo usado no mirror imaging.</aside>
+</section>

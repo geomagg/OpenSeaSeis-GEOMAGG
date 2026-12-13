@@ -1,0 +1,18 @@
+<section id="iterativo" data-transition="fade">
+<h2>Deblending iterativo: o pseudo-deblending é o ponto de partida</h2>
+<div class="cycle">
+<div class="step"><p class="n">1</p><h3>Pseudo-deblending</h3><p>Recortar nos tempos de disparo (Γᴴ).</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="n">2</p><h3>Filtro de coerência</h3><p>Mediana ou f-k no CRG: tira o ruído incoerente.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="n">3</p><h3>Prever o ruído</h3><p>Reblendar a estimativa com os tempos de disparo.</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="step"><p class="n">4</p><h3>Subtrair e repetir</h3><p>Volta ao passo 2 com o dado mais limpo.</p></div>
+</div>
+<div class="row">
+<div class="card green"><h3 class="green">Com dither</h3><p class="body">O passo 2 separa sinal de ruído, e cada volta melhora a estimativa.</p></div>
+<div class="card red"><h3 class="red">Sem dither</h3><p class="body">O passo 2 não distingue: o ruído é tão coerente quanto o sinal, e o ciclo não converge para o tiro limpo.</p></div>
+</div>
+<p class="foot">Esquema geral dos métodos iterativos de estimativa e subtração do blending noise (Mahdad, Doulgeris &amp; Blacquière, 2011).</p>
+<aside>É assim que o pseudo-deblending entra na prática. Primeiro, recorta-se. Depois, filtra-se no CRG o que é incoerente. Com a estimativa do sinal, prevê-se o blending noise, reblendando com os tempos de disparo, e subtrai-se do dado. Repete-se. Tudo depende do passo 2, e o passo 2 só funciona se o ruído for incoerente, ou seja, com dither.</aside>
+</section>

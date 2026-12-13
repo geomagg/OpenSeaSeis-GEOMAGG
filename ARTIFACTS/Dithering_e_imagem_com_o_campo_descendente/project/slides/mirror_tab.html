@@ -1,0 +1,20 @@
+<section id="mirror_tab" data-transition="fade" style="background:#F4F1E8;color:#12302E;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:48px">
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:68px;font-weight:500;line-height:1.1">No mirror imaging, o dither cumpre o papel</h2>
+<table style="font-size:34px;color:#12302E">
+<tr><th style="width:40%;text-align:left">erro do empilhamento de D</th><th style="width:30%;text-align:right">sem filtro</th><th style="width:30%;text-align:right">mediana 11 traços</th></tr>
+<tr><td style="color:#C2571A">disparo regular</td><td style="text-align:right">0,47</td><td style="text-align:right">0,54</td></tr>
+<tr style="background:#E8E3D4"><td style="color:#1F5AA6">dithering ±250 ms</td><td style="text-align:right">0,85</td><td style="text-align:right">0,13</td></tr>
+</table>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-top:8px solid #C2571A;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600;color:#C2571A">Regular: o filtro não distingue</h3>
+<p style="font-size:28px;line-height:1.45;color:#5A6B68">A interferência é tão contínua quanto o sinal e sobrevive à mediana como falso refletor.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-top:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600;color:#1F5AA6">Dither: o filtro separa</h3>
+<p style="font-size:28px;line-height:1.45;color:#5A6B68">Sem filtro o ruído é até maior, mas a mediana o remove: 0,85 → 0,13.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6B68">Erro = rms(resultado − limpo) / rms(limpo) no empilhamento, janela 4,5–8 s. Reprodução numérica.</p>
+<aside>O ponto não é que o dither reduza a energia da interferência: no empilhamento simples ele até piora, de 0,47 para 0,85, porque espalha a energia em todo o intervalo. O ponto é que ela fica separável. A mesma mediana que não faz nada no caso regular leva o caso com dither a 0,13. Por isso o dither é o que torna o deblending por coerência possível antes do mirror imaging.</aside>
+</section>

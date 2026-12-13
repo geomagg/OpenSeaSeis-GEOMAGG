@@ -1,0 +1,7 @@
+<section id="pente" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">O pente regular tem notches em toda a banda</h2>
+<img src="/_blob/7f708551e87279fa4fb7a9bb2ec39a2f" alt="Amplitude espectral |B(f)| de um pente de 9 pops espaçados de 4,32 s, entre 20 e 20,5 Hz: lóbulos principais a cada 0,23 Hz e zeros a cada 0,026 Hz" style="width:1664px;height:545px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<p style="font-size:30px;line-height:1.45;color:#4A5568">Sem dithering, |B| zera de forma periódica. O TSR aplica B*/(|B|² + ε): o que não é exatamente B·W sai multiplicado por ~1/|B|, que explode nos notches. O ε limita esse ganho, mas também apaga o sinal perto dos notches — não separa o erro do sinal.</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">O padrão se repete em qualquer faixa de frequência sísmica.</p>
+<aside>Este é o mecanismo de falha do TSR no dado real. Com τ constante, o pente tem zeros densos. No blend replicado a energia nos notches é zero e não há problema. No blend correto, o descasamento E entre os pops cai nos notches e sai como E·B*/(|B|² + ε), que sem ε vira E/B. O ε limita o ganho a no máximo 1/(2√ε), mas ao mesmo tempo zera o sinal verdadeiro perto dos notches: troca a explosão por perda de sinal.</aside>
+</section>

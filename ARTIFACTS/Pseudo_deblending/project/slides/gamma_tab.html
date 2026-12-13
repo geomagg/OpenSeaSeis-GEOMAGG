@@ -1,0 +1,15 @@
+<section id="gamma_tab" data-transition="fade">
+<h2>De Γ para B: só com fonte coincidente</h2>
+<table class="t" style="font-size:28px">
+<tr><th style="width:24%;text-align:left">operador</th><th style="width:24%;text-align:left">na frequência</th><th style="width:22%;text-align:left">no tempo</th><th style="width:30%;text-align:left">aplicado ao registro</th></tr>
+<tr><td>Γ</td><td>vetor de e^(−iωtₖ)</td><td>N spikes, um por pop</td><td>blending: cada Pₖ atrasado e somado</td></tr>
+<tr style="background:#EFEBE2"><td>Γᴴ (pseudo-deblending)</td><td>vetor de e^(+iωtₖ)</td><td>N recortes</td><td>N traços, cada pop em t = 0</td></tr>
+<tr><td>B (pente)</td><td>Σₖ e^(−iωtₖ)</td><td>um traço, N spikes</td><td>só existe se Pₖ = P</td></tr>
+<tr style="background:#EFEBE2"><td>B* (correlação)</td><td>Σₖ e^(+iωtₖ)</td><td>soma dos N recortes</td><td>um traço só</td></tr>
+</table>
+<div class="eqbox">
+<p class="eq">P Γ = Σₖ Pₖ e^(−iωtₖ)  →  se Pₖ = P  →  P · B</p>
+<p class="note">A troca de Γ (vetor) pelo pente B (escalar) é exatamente a hipótese de fonte coincidente.</p>
+</div>
+<aside>A tabela junta os quatro objetos. Γ e Γᴴ guardam cada pop separado: o blending atrasa cada resposta pelo seu tempo, e o pseudo-deblending recorta cada janela. O pente B e o seu conjugado já somaram os pops: B só descreve o dado se todas as respostas forem iguais, e B conjugado, a correlação com o pente, empilha todas as janelas num traço. A passagem de Γ para B é a hipótese de fonte coincidente: P vezes Γ vira P vezes B só quando todas as respostas Pₖ são iguais.</aside>
+</section>

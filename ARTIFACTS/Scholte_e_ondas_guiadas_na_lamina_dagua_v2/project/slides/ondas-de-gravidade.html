@@ -1,0 +1,45 @@
+<section id="ondas-de-gravidade" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origem do ruído · ondas de gravidade no mar</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">A onda de gravidade em três equações</h2>
+</div>
+<div style="display:grid;grid-template-columns:44px 1fr 1fr;gap:16px 24px;align-items:center">
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#3d8fb0">1</p>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #3d8fb0">
+<p style="font-size:26px;font-weight:600">A onda na superfície</p>
+<img src="/_blob/87b8d124ad8720f3d4a553027b967077" alt="eta = a cos(kx - omega t)" style="width:326px;height:53px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">a = amplitude · k = 2π/λ · ω = 2π/T</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li>Água incompressível e irrotacional: potencial φ com ∇²φ = 0 (Laplace)</li>
+<li>Fundo sem fluxo escolhe φ = A e^(kz) sen(kx − ωt)</li>
+<li>Amplitude pequena: ka ≪ 1, equações lineares</li>
+</ul>
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#c2410c">2</p>
+<div style="background:#fbe9df;border:1px solid #e8c9b6;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #c2410c">
+<p style="font-size:26px;font-weight:600">Relação de dispersão</p>
+<img src="/_blob/1bd28625e29798ebc7286fdf0fb7c38d" alt="omega² = g k tanh(kH), logo omega² aproximadamente g k quando kH muito maior que 1" style="width:746px;max-width:100%;height:auto">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">dado o período, a gravidade fixa o comprimento de onda</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li><b style="color:#c2410c">Bernoulli</b> na superfície (p = 0): ∂φ/∂t + gη = 0 → A = ga/ω</li>
+<li>Cinemática: a superfície acompanha a água, ∂η/∂t = ∂φ/∂z → aω = kA</li>
+<li>As duas juntas só valem se ω² = gk</li>
+</ul>
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#c2410c">3</p>
+<div style="background:#fbe9df;border:1px solid #e8c9b6;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #c2410c">
+<p style="font-size:26px;font-weight:600">Atenuação com a profundidade</p>
+<img src="/_blob/d8851059b50bd0ffb655792642e6e149" alt="p1 = rho g a exp(kz) cos(kx - omega t)" style="width:468px;height:60px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">cai a 1/e em 1/k = λ/2π</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li><b style="color:#c2410c">Bernoulli</b> na água: p = −ρgz − ρ ∂φ/∂t (hidrostática + onda)</li>
+<li>Na superfície p₁ = ρgη: o peso da crista</li>
+<li>Em profundidade, crista e cavado vizinhos se compensam</li>
+</ul>
+</div>
+<div style="background:#e8f1f4;border-radius:16px;padding:18px 32px">
+<p style="font-size:26px;line-height:1.35">Swell de 12 s: λ = 225 m e 1/k = 36 m. A 2 km de profundidade, nada chega (próximo slide).</p>
+</div>
+<aside>A onda de gravidade resumida em três equações, com os conceitos de cada uma. Equação 1, a onda na superfície: η = a cos(kx − ωt), com a a amplitude (metade da altura crista-cavado), k = 2π/λ e ω = 2π/T. Por baixo dela, a água é tratada como incompressível e irrotacional, então a velocidade é o gradiente de um potencial φ e a conservação de massa vira a equação de Laplace, ∇²φ = 0. Para uma onda que anda em x, Laplace admite e^(kz) e e^(−kz) na vertical; a condição de que a água não atravessa o fundo (∂φ/∂z = 0 em z = −H) escolhe cosh k(z+H), que em águas profundas é e^(kz). Tudo é linear porque a amplitude é pequena comparada ao comprimento de onda, ka ≪ 1 (0,028 para a = 1 m). Equação 2, a relação de dispersão: vem de duas condições na superfície. A Bernoulli linearizada, ∂φ/∂t + p/ρ + gz = 0, aplicada onde a pressão é a atmosférica (p = 0), dá ∂φ/∂t + gη = 0, que liga a amplitude do potencial à da onda: A = ga/ω. A condição cinemática, a superfície se move com a água, ∂η/∂t = ∂φ/∂z, dá aω = kA. As duas só valem juntas se ω² = gk tanh(kH), ou ω² = gk em águas profundas: dado o período, a gravidade fixa o comprimento de onda. Equação 3, a atenuação: a mesma Bernoulli vale em toda a água e, isolando a pressão, p = −ρgz − ρ ∂φ/∂t; o primeiro termo é hidrostático e o segundo é a pressão da onda, p1 = ρωA e^(kz) cos(kx − ωt) = ρga e^(kz) cos(kx − ωt). Na superfície p1 = ρgη, o peso da água extra da crista; abaixo, decai com 1/k = λ/2π porque o excesso sob a crista e a falta sob o cavado vizinho se compensam. Para T = 12 s, λ = 225 m e 1/k = 36 m; os números completos estão no próximo slide. Uma observação: o microssismo vem justamente dos termos de segunda ordem que a linearização despreza (como ½|u|²): com duas ondas opostas, eles geram uma pressão em 2ω que não decai.</aside>
+</section>

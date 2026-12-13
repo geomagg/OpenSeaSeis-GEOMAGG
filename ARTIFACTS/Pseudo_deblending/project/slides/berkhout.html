@@ -1,0 +1,15 @@
+<section id="berkhout" data-transition="fade">
+<h2>A forma matricial de Berkhout</h2>
+<div class="eqbox">
+<p class="eq">P = D⁻ X S⁺        P_bl = P Γ = D⁻ X S⁺ Γ</p>
+<p class="note">Uma frequência. Linhas: receptores. Colunas de P: fontes. Colunas de Γ: experimentos blended.</p>
+</div>
+<div class="row">
+<div class="card ink"><h3>S⁺ — fontes</h3><p class="body">Assinatura e posição de cada fonte. É o W.</p></div>
+<div class="card green"><h3 class="green">X — a Terra</h3><p class="body">Funções de Green entre posições de fonte e receptor. Coluna k = G(x_r, x_sₖ).</p></div>
+<div class="card ink"><h3>D⁻ — detectores</h3><p class="body">O nó e a sua resposta.</p></div>
+<div class="card blue"><h3 class="blue">Γ — blending</h3><p class="body">Linha k: e^(−iωtₖ) nos experimentos em que o pop k dispara.</p></div>
+</div>
+<p class="foot">Para um pop: Pₖ = W · G(x_r, x_sₖ) — a assinatura vezes a física real daquele pop.</p>
+<aside>Na formulação matricial do Berkhout, o dado convencional é o produto de três matrizes: detectores, a matriz de transferência da Terra e a matriz de fontes. A matriz da Terra, X, guarda as funções de Green entre todas as posições de fonte e receptor: é a física real. A resposta de cada pop, Pₖ, é a assinatura W vezes a função de Green daquele pop, G de x_r a x_sₖ. O blending é uma matriz a mais, Γ, à direita: cada coluna é um registro blended e cada linha diz quando cada pop disparou nele.</aside>
+</section>

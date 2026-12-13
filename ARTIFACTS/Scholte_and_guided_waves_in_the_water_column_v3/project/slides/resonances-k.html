@@ -1,0 +1,24 @@
+<section id="resonances-k" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origin of the noise · what reaches the seafloor</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Each part of the forcing resonates in its own way</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex">
+<div style="flex:1;background:#dcecf7;border-radius:12px 0 0 12px;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>K ≈ 0</b> · c ≫ Vp · goes straight down</p></div>
+<div style="flex:1;background:#cfe3ea;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>ω/Vp &lt; K &lt; ω/Vw</b> · Vw &lt; c &lt; Vp</p></div>
+<div style="flex:1;background:#f3e6dc;border-radius:0 12px 12px 0;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>K &gt; ω/Vw</b> · c &lt; Vw · evanescent</p></div>
+</div>
+<p style="font-size:24px;color:#3f4b55">horizontal wavenumber of the forcing K → (apparent velocity c = ω/K)</p>
+</div>
+<table style="font-size:24px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:20%">Part of the forcing</th><th style="width:44%">Resonance</th><th style="width:36%">In the data</th></tr>
+<tr><td style="color:#3d8fb0"><b>Ideal encounter</b></td><td>Vertical, quarter wave: 0.18 · 0.55 · 0.92 Hz. Weak and broad: the seafloor reflects ~16%.</td><td>Energy at zero lag; amplifies the source at the seafloor</td></tr>
+<tr><td style="color:#0f5f7a"><b>Guided modes</b></td><td>Both: inclined vertical (θ ≥ θc) and horizontal, matching the mode</td><td>Branches above 1500 m/s; cutoffs 0.28 · 0.83 · 1.39 Hz</td></tr>
+<tr><td style="color:#c2410c"><b>Scholte</b></td><td>Horizontal only: K = ω/c_Scholte(ω), matching the dispersion curve</td><td>Slow branch, 1700 → 480 m/s</td></tr>
+</table>
+<div style="background:#e8f1f4;border-radius:16px;padding:20px 32px">
+<p style="font-size:26px;line-height:1.35"><b>Hasselmann (1963):</b> only the (ω, K) components of the sea pressure that match a free mode become propagating noise; the rest is a local response.</p>
+</div>
+<aside>This slide puts the previous pieces together. The 2f pressure at the surface has a spectrum in K (previous slide), and each range of K behaves differently in the water. With K near zero (very high apparent velocity), the pressure goes straight down and resonates in the column when the water depth equals an odd number of quarter wavelengths: 0.18, 0.55 and 0.92 Hz for 2040 m. This resonance is weak and broad because, at normal incidence, the seafloor reflects only about 16% of the energy; it amplifies the pressure reaching the seafloor and shows up as energy at zero lag. With K between ω/Vp and ω/Vw (apparent velocity between Vw and Vp), the wave is inclined beyond the critical angle: it oscillates vertically and closes the inclined quarter wave, and at the same time it matches the guided mode horizontally; both resonances happen together, which is why the modes appear as sharp branches in the f-c image. With K above ω/Vw (apparent velocity below Vw), the component is evanescent in the water, has no round trip and does not resonate vertically. But when K is exactly the Scholte wavenumber at that frequency, it resonates horizontally with the Scholte mode itself: over the whole forced area the pressure pushes the seafloor in phase with the passing wave, and the Scholte wave builds up energy as it crosses the source region. This is Hasselmann's (1963) result: of the sea pressure spectrum, only the frequency-wavenumber components that coincide with a free mode of the system (Rayleigh, Scholte or water-column modes) become propagating seismic noise; the rest remains a local response that does not travel.</aside>
+</section>

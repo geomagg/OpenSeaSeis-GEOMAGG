@@ -1,0 +1,21 @@
+<section id="hmo_ideia" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">TSR com HMO: o pente passa a carregar a posição</h2>
+<div style="display:flex;flex-direction:column;gap:16px;background:#14213D;padding:44px;border-radius:12px">
+<p style="font-family:'Source Serif 4', Georgia, serif;font-size:40px;font-style:italic;color:#F7F6F2">B(Z) = Σⱼ Zⁿʲ   →   B<span style="color:#E39A5F">HMO</span>(Z) = Σⱼ Zⁿʲ Pⱼ,   Pⱼ = HMO⁻¹(rⱼ) · HMO(r₀)</p>
+<p style="font-size:28px;line-height:1.45;color:#BFC8D8">Continua sendo o TSR: correlação com Bᴴ e inverso de Wiener da autocorrelação. Só muda o pente — cada pop é previsto na sua distância rⱼ ao nó.</p>
+</div>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:40px;border-top:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:38px;font-weight:600;color:#1F5AA6">HMO da água</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Deslocamento estático Δt(rⱼ) − Δt(r₀) da hipérbole da água, t₀ = z_nó / 1500 m/s.</p>
+<p style="font-size:28px;line-height:1.45">Só geometria: profundidade do nó, velocidade da água, posições UKOOA.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px;background:#FFFFFF;padding:40px;border-top:8px solid #2E6F6A;border-radius:12px">
+<h3 style="font-size:38px;font-weight:600;color:#2E6F6A">HMO v(t₀)</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Deslocamento variável no tempo: cada evento vai de r₀ a rⱼ pela sua hipérbole.</p>
+<p style="font-size:28px;line-height:1.45">Precisa de velocidades; falha onde hipérboles se cruzam.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Com Pⱼ = I o operador volta a ser o pente dos tempos de disparo.</p>
+<aside>A correção não sai do TSR: é o mesmo filtro de Wiener, aplicado a um pente que sabe onde cada pop estava. Com a hipérbole da água, cada pop recebe um deslocamento estático, que depende só da geometria e é exato para a onda direta. Com HMO v(t0), o deslocamento varia com o tempo e precisa de velocidades; em geologia complexa só é confiável após migração. Na reprodução, o operador x = Σⱼ Zⁿʲ Pⱼ s é montado como matriz esparsa por traço e invertido por mínimos quadrados, (AᴴA + ε)⁻¹ Aᴴ x, com ε = 10⁻⁴.</aside>
+</section>

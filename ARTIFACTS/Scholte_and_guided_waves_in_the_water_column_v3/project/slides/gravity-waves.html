@@ -1,0 +1,45 @@
+<section id="gravity-waves" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origin of the noise · ocean gravity waves</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">The gravity wave in three equations</h2>
+</div>
+<div style="display:grid;grid-template-columns:44px 1fr 1fr;gap:16px 24px;align-items:center">
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#3d8fb0">1</p>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #3d8fb0">
+<p style="font-size:26px;font-weight:600">The wave at the surface</p>
+<img src="/_blob/ded987e9a497ec9e569b805c1ce183dd" alt="eta = a cos(kx - omega t)" style="width:326px;height:53px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">a = amplitude · k = 2π/λ · ω = 2π/T</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li>Incompressible, irrotational water: potential φ with ∇²φ = 0 (Laplace)</li>
+<li>No flow through the seafloor picks φ = A e^(kz) sin(kx − ωt)</li>
+<li>Small amplitude: ka ≪ 1, linear equations</li>
+</ul>
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#c2410c">2</p>
+<div style="background:#fbe9df;border:1px solid #e8c9b6;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #c2410c">
+<p style="font-size:26px;font-weight:600">Dispersion relation</p>
+<img src="/_blob/271c4f9d0b961f9ab71dd35dbea7cfe4" alt="omega² = g k tanh(kH), so omega² approximately g k when kH is much greater than 1" style="width:746px;max-width:100%;height:auto">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">given the period, gravity sets the wavelength</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li><b style="color:#c2410c">Bernoulli</b> at the surface (p = 0): ∂φ/∂t + gη = 0 → A = ga/ω</li>
+<li>Kinematic: the surface moves with the water, ∂η/∂t = ∂φ/∂z → aω = kA</li>
+<li>Both hold together only if ω² = gk</li>
+</ul>
+<p style="font-size:44px;font-family:'Source Serif 4', Georgia, serif;color:#c2410c">3</p>
+<div style="background:#fbe9df;border:1px solid #e8c9b6;border-radius:16px;padding:18px 28px;display:flex;flex-direction:column;gap:10px;border-left:8px solid #c2410c">
+<p style="font-size:26px;font-weight:600">Attenuation with depth</p>
+<img src="/_blob/61559e5d6b0bc755b583ff8fcec6d3ad" alt="p1 = rho g a exp(kz) cos(kx - omega t)" style="width:468px;height:60px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3;color:#3f4b55">falls to 1/e at 1/k = λ/2π</p>
+</div>
+<ul style="font-size:24px;line-height:1.35;color:#3f4b55">
+<li><b style="color:#c2410c">Bernoulli</b> in the water: p = −ρgz − ρ ∂φ/∂t (hydrostatic + wave)</li>
+<li>At the surface p₁ = ρgη: the weight of the crest</li>
+<li>At depth, neighbouring crest and trough cancel</li>
+</ul>
+</div>
+<div style="background:#e8f1f4;border-radius:16px;padding:18px 32px">
+<p style="font-size:26px;line-height:1.35">12 s swell: λ = 225 m and 1/k = 36 m. At 2 km depth, nothing arrives (next slide).</p>
+</div>
+<aside>The gravity wave summarized in three equations, with the concepts behind each one. Equation 1, the wave at the surface: η = a cos(kx − ωt), with a the amplitude (half the crest-to-trough height), k = 2π/λ and ω = 2π/T. Below it, the water is treated as incompressible and irrotational, so the velocity is the gradient of a potential φ and mass conservation becomes Laplace's equation, ∇²φ = 0. For a wave travelling in x, Laplace allows e^(kz) and e^(−kz) in the vertical; the condition that water does not cross the seafloor (∂φ/∂z = 0 at z = −H) chooses cosh k(z+H), which in deep water is e^(kz). Everything is linear because the amplitude is small compared with the wavelength, ka ≪ 1 (0.028 for a = 1 m). Equation 2, the dispersion relation: it comes from two conditions at the surface. The linearized Bernoulli equation, ∂φ/∂t + p/ρ + gz = 0, applied where the pressure is atmospheric (p = 0), gives ∂φ/∂t + gη = 0, which links the amplitude of the potential to that of the wave: A = ga/ω. The kinematic condition, the surface moves with the water, ∂η/∂t = ∂φ/∂z, gives aω = kA. Both hold together only if ω² = gk tanh(kH), or ω² = gk in deep water: given the period, gravity sets the wavelength. Equation 3, the attenuation: the same Bernoulli equation holds everywhere in the water and, solving for the pressure, p = −ρgz − ρ ∂φ/∂t; the first term is hydrostatic and the second is the wave pressure, p1 = ρωA e^(kz) cos(kx − ωt) = ρga e^(kz) cos(kx − ωt). At the surface p1 = ρgη, the weight of the extra water in the crest; below, it decays with 1/k = λ/2π because the excess under a crest and the deficit under the neighbouring trough cancel. For T = 12 s, λ = 225 m and 1/k = 36 m; the full numbers are on the next slide. Note: the microseism comes precisely from the second-order terms the linearization drops (such as ½|u|²): with two opposing waves they produce a pressure at 2ω that does not decay.</aside>
+</section>

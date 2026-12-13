@@ -1,0 +1,80 @@
+{
+  "v": 4,
+  "attachments": {},
+  "cover": "cover",
+  "createdOnFiles": {
+    "at": "2026-10-11T03:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "faces": {
+    "ibm-plex-sans": {
+      "family": "IBM Plex Sans",
+      "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    },
+    "source-serif-4": {
+      "family": "Source Serif 4",
+      "href": "https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap"
+    }
+  },
+  "lists": "css",
+  "order": [
+    "cover",
+    "dados",
+    "gravity-waves",
+    "ondas-gravidade",
+    "pressao-2f",
+    "mar-scholte",
+    "conversao",
+    "finite-source",
+    "infinite-limited",
+    "resonances-k",
+    "one-source",
+    "familias",
+    "autofuncoes",
+    "curvatura",
+    "evanescente-fig",
+    "snell",
+    "ressonancia",
+    "dispersao-teorica",
+    "comparacao",
+    "metodos",
+    "gather",
+    "m1-banda",
+    "m2-equacoes",
+    "m2-janela",
+    "m3-fk",
+    "m4-spac",
+    "m5-direcao",
+    "direcao-plugin",
+    "relogio",
+    "resultados",
+    "direcao-guiadas",
+    "cunha",
+    "conclusoes",
+    "proximos"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Opening and the data from the two lines",
+      "start": "cover"
+    },
+    "s1b": {
+      "description": "Origin of the noise: from the sea to the seafloor, secondary microseism and conversion into Scholte waves",
+      "start": "gravity-waves"
+    },
+    "s2": {
+      "description": "Theory: the Scholte wave and guided modes in the water column",
+      "start": "familias"
+    },
+    "s3": {
+      "description": "Five methods to separate the Scholte wave from the guided waves",
+      "start": "metodos"
+    },
+    "s4": {
+      "description": "Results on lines 1281 and 1981 and conclusions",
+      "start": "relogio"
+    }
+  },
+  "title": "Scholte and guided waves in the water column (version 3)"
+}

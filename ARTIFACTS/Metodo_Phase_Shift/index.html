@@ -1,0 +1,132 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Método Phase-Shift</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: nota técnica de coluna única; cada passo com sua equação em destaque */
+:root{
+  --bg:#f7f8f9; --paper:#ffffff; --ink:#18232d; --muted:#55626e; --rule:#d5dbe0;
+  --accent:#0f5f7a; --ochre:#a8661b; --tint:#e8f1f4;
+  --display:"Source Serif 4", Georgia, serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --tint:#173241; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --tint:#173241; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:780px;margin:0 auto;display:grid;gap:26px}
+header{display:grid;gap:8px;border-bottom:2px solid var(--ink);padding-block:0 16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(28px,4.4vw,40px);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:clamp(20px,2.6vw,25px);margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--ochre);font-weight:500}
+section{display:grid;gap:12px;border-top:1px solid var(--rule);padding-top:18px}
+p{margin:0}
+ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.eq{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:12px 16px;overflow-x:auto;color:var(--ink)}
+.eq mjx-container{color:var(--ink)}
+.box{background:var(--tint);padding:14px 16px;display:grid;gap:8px}
+.box b{font-weight:600}
+pre{margin:0;background:var(--paper);border:1px solid var(--rule);padding:12px 14px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.5}
+.note{font-size:14px;color:var(--muted)}
+.lim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.lim > div{background:var(--paper);border:1px solid var(--rule);padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.lim h3{font-family:var(--display);font-size:17px;margin:0}
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Dispersão de ondas de superfície · interferometria</div>
+  <h1>Método phase-shift</h1>
+  <p class="note">Como é calculada a imagem de velocidade de fase × frequência E(f, c), a partir dos traços do VSG. Referência: Park, Miller &amp; Xia (1998).</p>
+</header>
+
+<section>
+  <h2><span class="n">1</span>Entrada</h2>
+  <p>Traços de correlação do VSG (ou de todos os pares) \(o_x(t)\), um por offset \(x\): lags de 0 a 40 s, com os dois lados somados. Os últimos 10% de cada traço recebem um taper cosseno.</p>
+</section>
+
+<section>
+  <h2><span class="n">2</span>FFT de cada traço</h2>
+  <div class="eq">\[ O(f,x) \;=\; \int o_x(t)\, e^{-i2\pi f t}\,dt \;=\; A(f,x)\, e^{\,i\varphi(f,x)} \]</div>
+  <p>Uma onda com velocidade de fase \(c(f)\) chega ao offset \(x\) no tempo \(t = x/c(f)\). A fase dela é</p>
+  <div class="eq">\[ \varphi(f,x) \;=\; \varphi_0(f) \;-\; \frac{2\pi f\,x}{c(f)} \]</div>
+  <p>A fase cai linearmente com a distância. A inclinação, \(2\pi f/c\), é o número de onda: a informação que queremos.</p>
+</section>
+
+<section>
+  <h2><span class="n">3</span>Manter só a fase</h2>
+  <div class="eq">\[ U(f,x) \;=\; \frac{O(f,x)}{\lvert O(f,x)\rvert} \;=\; e^{\,i\varphi(f,x)} \]</div>
+  <p>A amplitude é descartada: todo traço pesa igual, perto ou longe, forte ou fraco. A pergunta passa a ser só se as fases são coerentes entre os offsets.</p>
+</section>
+
+<section>
+  <h2><span class="n">4</span>Testar cada velocidade e somar</h2>
+  <div class="eq">\[ E(f,c) \;=\; \frac{1}{N}\,\left|\, \sum_{j=1}^{N} U(f,x_j)\; e^{\,+i2\pi f\,x_j/c} \,\right| \qquad 0 \le E \le 1 \]</div>
+  <p>O fator \(e^{+i2\pi f x/c}\) desfaz o atraso que uma onda de velocidade \(c\) teria em cada offset:</p>
+  <div class="box">
+    <p><b>Se \(c\) é a velocidade certa</b>, todos os termos ficam com a mesma fase \(\varphi_0\):
+    \( \;\sum_j e^{i\varphi_0} = N e^{i\varphi_0} \;\Rightarrow\; E = 1. \)</p>
+    <p><b>Se \(c\) está errada</b>, sobra uma fase residual que cresce com \(x\):
+    \( \;\Delta\varphi_j = 2\pi f\,x_j\left(\tfrac{1}{c} - \tfrac{1}{c_{\text{real}}}\right) \).
+    Os termos se espalham pelo círculo, se cancelam e \(E \to 0\).</p>
+  </div>
+  <p>A soma é feita para cada par (f, c): f de 0,1 a 2 Hz em passos de 0,01 Hz e c de 150 a 3000 m/s em passos de 10 m/s.</p>
+</section>
+
+<section>
+  <h2><span class="n">5</span>Exibição</h2>
+  <div class="eq">\[ \hat E(f,c) \;=\; \frac{E(f,c)}{\max_{c} E(f,c)} \qquad\qquad c_{\text{pico}}(f) \;=\; \arg\max_{c}\, E(f,c) \]</div>
+  <p>Cada coluna de frequência é normalizada pelo seu máximo, para ver as curvas tanto onde há muita energia quanto onde há pouca. Os pontos brancos das figuras são \(c_{\text{pico}}(f)\).</p>
+</section>
+
+<section>
+  <h2><span class="n">6</span>Exemplo numérico</h2>
+  <p>A 0,3 Hz, com \(c = 800\) m/s e nós a 500 m, a fase muda de um nó para o seguinte:</p>
+  <div class="eq">\[ \Delta\varphi_{\text{nó}} \;=\; \frac{2\pi\,(0{,}3)\,(500)}{800} \;\approx\; 1{,}18\ \text{rad} \]</div>
+  <p>Testando \(c = 800\) m/s, essa rotação é desfeita e os 22 traços somam em fase. Testando \(c = 1000\) m/s, sobra:</p>
+  <div class="eq">\[ 2\pi\,(0{,}3)\,(500)\left(\frac{1}{800}-\frac{1}{1000}\right) \;\approx\; 0{,}24\ \text{rad por nó} \;\;\Rightarrow\;\; \approx 5\ \text{rad ao longo de 21 intervalos} \]</div>
+  <p>Os termos se espalham pelo círculo e a soma cai.</p>
+</section>
+
+<section>
+  <h2><span class="n">7</span>Limites que saem da própria fórmula</h2>
+  <div class="lim">
+    <div>
+      <h3>Resolução</h3>
+      <p>A largura do pico em número de onda depende da abertura \(L\) da linha:</p>
+      <div class="eq">\[ \Delta k \approx \frac{1}{L} \;\Rightarrow\; \frac{\Delta c}{c} \approx \frac{\lambda}{L} \]</div>
+      <p class="note">Com \(L\) = 10,5 km e \(\lambda\) = 6 km (0,2 Hz): \(\Delta c/c \approx 60\%\).</p>
+    </div>
+    <div>
+      <h3>Aliasing</h3>
+      <p>Com \(x_j = j\,\Delta x\), estas duas velocidades dão as mesmas fases nos nós:</p>
+      <div class="eq">\[ \frac{f}{c'} = \frac{f}{c} \pm \frac{m}{\Delta x} \]</div>
+      <p class="note">Sem ambiguidade só para \(c > 2\,\Delta x\, f\) (linha vermelha das figuras).</p>
+    </div>
+    <div>
+      <h3>Outros métodos</h3>
+      <p>É o mesmo que um slant-stack \((\tau\text{-}p)\) seguido de FFT, ou uma f–k com</p>
+      <div class="eq">\[ k = \frac{f}{c} \]</div>
+      <p class="note">Por normalizar a amplitude, funciona melhor com poucos traços e amplitudes irregulares.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="n">8</span>O mesmo cálculo em Python</h2>
+<pre>F = np.fft.rfft(traces * taper, nfft, axis=1)   # [n_offsets, n_freq]
+U = F / (np.abs(F) + 1e-20)                      # só a fase
+for ic, c in enumerate(vels):
+    E[ic] = np.abs((U * np.exp(1j*2*np.pi*freqs[None, :]*x[:, None]/c)).sum(0)) / len(x)</pre>
+</section>
+</div>
+
+</body></html>

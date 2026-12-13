@@ -1,0 +1,23 @@
+<section id="filtro" data-transition="fade" style="background:#F6F5F1;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:600;line-height:1.1">O filtro F é medido na onda direta, que só desce</h2>
+<div style="display:flex;gap:24px">
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:28px 32px;border:1px solid #DDDAD2;border-radius:16px">
+<p style="font-size:24px;font-weight:600;color:#B4541A">1 · mute</p>
+<p style="font-size:28px;line-height:1.35">Corta o traço em 2000 ms</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:28px 32px;border:1px solid #DDDAD2;border-radius:16px">
+<p style="font-size:24px;font-weight:600;color:#B4541A">2 · lsqfix2</p>
+<p style="font-size:28px;line-height:1.35">Offset &lt; 500 m, só a janela da direta</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:28px 32px;border:1px solid #DDDAD2;border-radius:16px">
+<p style="font-size:24px;font-weight:600;color:#B4541A">3 · lsqmatch</p>
+<p style="font-size:28px;line-height:1.35">F de 41 pontos que leva P em Z</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:10px;background:#FFFFFF;padding:28px 32px;border:1px solid #DDDAD2;border-radius:16px">
+<p style="font-size:24px;font-weight:600;color:#B4541A">4 · mfilt2</p>
+<p style="font-size:28px;line-height:1.35">Aplica F ao traço P inteiro</p>
+</div>
+</div>
+<img src="/_blob/9fae855af47738e36848f34ddd13a93a" alt="Traço de offset zero: P, Z, F·P, Z mais F·P e Z menos F·P; na soma ficam só os eventos descendentes e na diferença só os ascendentes" style="width:1664px;height:420px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<aside>O filtro é desenhado por mínimos quadrados exatamente onde temos certeza do sentido: a onda direta, perto do nó, que é só descendente. O mute corta o traço, o lsqfix2 deixa só os traços com offset menor que 500 metros e só a janela em volta da direta, o lsqmatch calcula o filtro de 41 pontos que transforma P em Z ali, e o mfilt2 aplica esse filtro ao traço P inteiro. No traço de offset zero dá para ver: F·P fica igual a Z na direta; na soma desaparecem as primárias e ficam a direta, a múltipla e o fantasma; na diferença sobram só as duas primárias.</aside>
+</section>

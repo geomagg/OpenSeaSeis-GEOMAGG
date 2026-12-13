@@ -1,0 +1,39 @@
+<section id="evanescente-eq" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Teoria · por que a Scholte fica presa ao fundo</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">A mesma equação, dois comportamentos na vertical</h2>
+</div>
+<div style="display:flex;gap:40px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:26px;color:#3f4b55"><b>1.</b> Equação da onda na água</p>
+<img src="/_blob/8e48068cbc218e63a0228683ae127322" alt="d2p/dx2 + d2p/dz2 = (1/Vw²) d2p/dt2" style="width:400px;height:139px;object-fit:contain">
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:26px;color:#3f4b55"><b>2.</b> Onda andando na horizontal com velocidade c</p>
+<img src="/_blob/24b5e7ee20da4039ec6e8e309adc1f30" alt="p(x,z,t) = P(z) exp(i(kx - omega t)), k = omega/c" style="width:600px;height:69px;object-fit:contain">
+</div>
+</div>
+<div style="display:flex;gap:32px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p style="font-size:26px;color:#3f4b55"><b>3.</b> Substituindo: cada derivada em x vira −k², cada derivada em t vira −ω²</p>
+<img src="/_blob/a464e0e619c611374aedb83faeed1a4d" alt="-k² P + P'' = -(omega²/Vw²) P, logo P'' = (k² - omega²/Vw²) P = omega² (1/c² - 1/Vw²) P" style="width:1150px;height:116px;object-fit:contain">
+</div>
+<div style="flex:1;background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:8px">
+<img src="/_blob/bfd0b1e58b400f260ea433d6fa156cb5" alt="P'' = d²P/dz²" style="width:180px;height:84px;object-fit:contain">
+<p style="font-size:24px;line-height:1.3">curvatura do perfil de pressão na vertical</p>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;border-top:8px solid #0f5f7a">
+<h3 style="font-size:32px;font-weight:600;color:#0f5f7a">c &gt; Vw: coeficiente negativo → oscila</h3>
+<img src="/_blob/09e95806f17ad9d2eee813b5066a6c5a" alt="c maior que Vw: P(z) = sen(kz z), kz = omega raiz(1/Vw² - 1/c²)" style="width:700px;height:104px;object-fit:contain">
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">A curvatura puxa P de volta para zero, como uma mola: onda estacionária na coluna. <b>Modos guiados.</b></p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;border-top:8px solid #c2410c">
+<h3 style="font-size:32px;font-weight:600;color:#c2410c">c &lt; Vw: coeficiente positivo → exponencial</h3>
+<img src="/_blob/b19ac28e24048d869ff1b1058763c645" alt="c menor que Vw: P(z) = senh(gamma_w z)/senh(gamma_w h), aproximadamente exp(-gamma_w (h - z)), gamma_w = omega raiz(1/c² - 1/Vw²)" style="width:740px;height:84px;object-fit:contain">
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">A curvatura empurra P para longe de zero: cresce ou decai, sem oscilar. Máximo no fundo, zero na superfície. <b>Scholte.</b></p>
+</div>
+</div>
+<aside>P'' é a segunda derivada do perfil de pressão em relação à profundidade, d²P/dz²: mede a curvatura da curva P(z). A equação diz que essa curvatura é proporcional ao próprio P. Se o fator for negativo (onda mais rápida que o som na água), onde P é positivo a curva se dobra para baixo e vice-versa, e o perfil oscila: seno. Se o fator for positivo (onda mais lenta que o som na água, caso da Scholte), a curva se dobra para longe do zero e o perfil é exponencial. Com p = 0 na superfície (z = 0) e o máximo no fundo (z = h), a solução é senh(γz)/senh(γh), que vira e^(−γ(h−z)) quando γh é grande. O mesmo raciocínio vale no sedimento, por isso a Scholte decai também para baixo: é uma onda evanescente nos dois meios, presa à interface.</aside>
+</section>

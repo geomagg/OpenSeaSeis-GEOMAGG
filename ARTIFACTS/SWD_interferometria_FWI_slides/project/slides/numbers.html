@@ -1,0 +1,13 @@
+<section id="numbers" class="alt">
+<p class="eyebrow">Resultados em números</p>
+<h2>Erro RMS de velocidade na ROI após 12 iterações</h2>
+<table>
+<tr><th>Abordagem</th><th>Misfit final J/J0</th><th>Erro de modelo (inicial: 84 m/s)</th></tr>
+<tr><td>RVSP: broca como fonte conhecida</td><td>0,016</td><td class="good">45 m/s, melhor</td></tr>
+<tr><td>FWI nas correlações</td><td>0,018</td><td class="good">69 m/s, melhora</td></tr>
+<tr><td>Shots virtuais perfeitos (referência)</td><td>0,030</td><td class="good">62 m/s, melhora</td></tr>
+<tr><td>FWI em shots virtuais da broca</td><td>0,961</td><td class="bad">99 m/s, piora</td></tr>
+</table>
+<img class="fig" src="/_blob/cd3c3b0a9c0aa14f428879faab833e35" alt="Curvas de convergência: misfit normalizado e erro de modelo por iteração para as quatro abordagens" style="width:908px; height:330px; margin-top:24px;">
+<aside>A convergência do FWI nas correlações ainda não estabilizou em 12 iterações. Com multiescala e mais iterações, deve se aproximar do RVSP.</aside>
+</section>

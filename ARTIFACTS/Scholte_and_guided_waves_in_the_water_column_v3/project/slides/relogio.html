@@ -1,0 +1,31 @@
+<section id="relogio" data-transition="fade" data-section="Results on lines 1281 and 1981 and conclusions" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Quality control</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Before separating: correct the node timing</h2>
+</div>
+<div style="display:flex;gap:56px;align-items:start">
+<div style="flex:1;display:flex;flex-direction:column;gap:28px">
+<p style="font-size:30px;line-height:1.4">Delay of each node relative to its neighbours, from the symmetry of the correlation and the phase of the coherency.</p>
+<table style="font-size:28px;background:#ffffff">
+<tr><th style="width:30%">Line</th><th style="width:30%">Node</th><th style="width:40%">Corrected delay</th></tr>
+<tr><td>1981</td><td>15</td><td>+0.62 s</td></tr>
+<tr><td>1981</td><td>18</td><td>−0.25 s</td></tr>
+<tr><td>1981</td><td>19</td><td>+0.54 s</td></tr>
+<tr><td>1281</td><td>19 to 23</td><td>+0.17 s</td></tr>
+</table>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px">
+<h3 style="font-size:34px;font-weight:600">Why it is the clock, not the seafloor</h3>
+<ul style="font-size:28px;line-height:1.4">
+<li>Same delay from 0.08 to 3 Hz</li>
+<li>Same in every hour</li>
+<li>A single node breaks the pattern</li>
+<li>Neighbours differ by ≤ 14 m in water depth (≈ 10 ms)</li>
+</ul>
+</div>
+<p style="font-size:26px;line-height:1.4;color:#3f4b55">After correction, all pairs are within ±0.2 s or better. Possible cause: incorrect drift correction.</p>
+</div>
+</div>
+<aside>The files of all nodes start at the same instant (00:01:00) with whole seconds, so the header does not reveal the error: it is inside the data. A bathymetry or structure effect would be dispersive (it would change with frequency) and smooth along the line. Here the delay is constant in frequency and localized. The corrections were applied as a phase shift in the spectra before every figure in this deck. One possible cause is an incorrect clock-drift correction; measuring the offset on different days will tell.</aside>
+</section>

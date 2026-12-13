@@ -1,0 +1,22 @@
+<section id="conclusoes" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">Conclusões</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600">TSR com B dos disparos: exato só no replicado</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Com posições reais não há ganho: os notches do pente regular amplificam o descasamento, e ε só amortece.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #C2571A;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600">O que falta é posição, não tempo</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">Os tempos de disparo estão certos; o pente precisa do moveout de cada pop até o nó.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #2E6F6A;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600">Com HMO, o TSR funciona no blend correto</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">HMO v(t₀): U 0,88 → 0,13 e D 1,25 → 0,12. Em D, só a água já leva a 0,28.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #8A4B9A;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600">Água ou v(t₀)?</h3>
+<p style="font-size:28px;line-height:1.45;color:#4A5568">A água basta para a direta e só usa geometria, mas atenua os ghosts profundos. v(t₀) preserva os ghosts e exige velocidades.</p>
+</div>
+</div>
+<aside>Resumo: o TSR faz o que promete, a divisão pelo pente. Com o pente dos disparos ele só serve para o blend replicado. Colocando o HMO dentro do pente, o mesmo filtro de Wiener passa a funcionar no blend correto. No campo descendente, a correção pela coluna d’água, que só depende de geometria, já resolve a onda direta; para os ghosts profundos e para o campo ascendente são necessárias as velocidades. Restam como limites o cruzamento de hipérboles e a geologia complexa, e o dithering continua ajudando por tirar os notches regulares.</aside>
+</section>

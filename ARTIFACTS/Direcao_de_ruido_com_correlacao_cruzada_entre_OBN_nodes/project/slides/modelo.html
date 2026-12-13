@@ -1,0 +1,16 @@
+<section id="modelo">
+<p class="eyebrow">Modelo sintético</p>
+<h2>Ruído aleatório chegando numa malha 6×6</h2>
+<div class="row" style="margin-top:16px;align-items:center">
+<img class="fig" src="/_blob/3d0ca12f8ca56b5995d8581615aaa0f3" alt="Mapa da malha 6x6 de nodes com 500 m com frentes de onda planas chegando do azimute 60 graus">
+<div class="col" style="gap:18px">
+<p><b>36 nodes</b>, espaçamento de 500 m</p>
+<p><b>Onda plana</b> vinda de 60° a 1500 m/s</p>
+<p><b>Ruído gaussiano estacionário</b> de 2–20 Hz, contínuo nos 120 s: fonte persistente, não transiente</p>
+<p><b>Ruído incoerente</b> local somado em cada node (SNR = 1)</p>
+<p><b>Correlação</b> em janelas de 10 s, com whitening e empilhamento</p>
+<p class="note">Representa um navio parado, uma plataforma ou um microssismo de direção dominante. Todas as janelas trazem a mesma direção, por isso o empilhamento funciona. Com um transiente ou uma fonte móvel, só algumas janelas teriam informação e o azimute mudaria no tempo.</p>
+</div>
+</div>
+<aside>O sinal é ruído branco gaussiano filtrado em 2–20 Hz, estacionário e de longa duração, sem nenhum evento: nos traços brutos não há o que picar. O mesmo sinal chega em cada node só com o atraso da onda plana. Toda a informação de direção está na coerência entre os nodes. Para uma fonte transiente seria melhor analisar janela por janela, sem normalizar a amplitude das janelas.</aside>
+</section>

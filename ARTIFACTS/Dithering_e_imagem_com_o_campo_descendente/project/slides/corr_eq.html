@@ -1,0 +1,22 @@
+<section id="corr_eq" data-transition="fade" style="background:#F4F1E8;color:#12302E;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:68px;font-weight:500;line-height:1.1">Imagem por correlação: três tipos de termo</h2>
+<div style="background:#12302E;padding:44px;border-radius:12px;display:flex;flex-direction:column;gap:14px">
+<p style="font-family:'EB Garamond', Georgia, serif;font-size:46px;font-style:italic;color:#F4F1E8">I(lag) = Σ(fontes) U ⋆ D = Σ(fontes) Σⱼ,ₖ Uⱼ ⋆ Dₖ deslocado de (tⱼ − tₖ)</p>
+<p style="font-size:28px;line-height:1.45;color:#BCD3CF">Com dither, tⱼ − tₖ = (j − k)·τ + δⱼ − δₖ. Para j = k o atraso é zero, haja dither ou não.</p>
+</div>
+<div style="display:flex;gap:28px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:36px;border-top:8px solid #2E6F6A;border-radius:12px">
+<h3 style="font-size:32px;font-weight:600;color:#2E6F6A">Físico</h3>
+<p style="font-size:26px;line-height:1.45;color:#5A6B68">j = k, U × direta: a refletividade abaixo do nó.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:36px;border-top:8px solid #8A4B9A;border-radius:12px">
+<h3 style="font-size:32px;font-weight:600;color:#8A4B9A">Mesmo pop</h3>
+<p style="font-size:26px;line-height:1.45;color:#5A6B68">j = k, U × (múltipla + ghosts): crosstalk sem atraso relativo — o dither não age.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:36px;border-top:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:32px;font-weight:600;color:#1F5AA6">Entre pops</h3>
+<p style="font-size:26px;line-height:1.45;color:#5A6B68">j ≠ k: atraso (j − k)·τ + δ. Regular: coerente. Com dither: incoerente de fonte a fonte.</p>
+</div>
+</div>
+<aside>Na imagem por correlação, o D gravado faz o papel de campo fonte. Somando sobre as fontes do CRG, o resultado se decompõe em três tipos de termo. O físico é o primário de U correlacionado com a direta do mesmo pop: dá a refletividade abaixo do nó. O segundo é o primário de U correlacionado com a múltipla e os ghosts do mesmo pop: é crosstalk, e como j = k o atraso relativo é zero, então o dither não o move. O terceiro é o U de um pop com o D de outro: aí sim entra o atraso de disparo e o dither.</aside>
+</section>

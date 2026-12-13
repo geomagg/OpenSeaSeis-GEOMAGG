@@ -1,0 +1,21 @@
+<section id="obn-2018" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;color:#0f5f7a">ONDAS DE GRAVIDADE · H = 2040 m, ρ = 1025 kg/m³, g = 9,81 m/s²</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">OBN 2018: um swell de 12 s sobre 2 km de água</h2>
+</div>
+<table style="font-size:24px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:24%">Grandeza</th><th style="width:32%">De onde vem</th><th style="width:28%">Fórmula e conta</th><th style="width:16%">Valor</th></tr>
+<tr><td>Período do swell</td><td>o microssismo está em 2f</td><td style="color:#7c2d12">T = 2/f_pico = 2/0,17 Hz</td><td><b>≈ 12 s</b></td></tr>
+<tr><td>Frequência angular</td><td>definição</td><td style="color:#7c2d12">ω = 2π/T = 6,283/12</td><td>0,524 rad/s</td></tr>
+<tr><td>Número de onda</td><td>dispersão ω² = gk (slide 3, eq. 2)</td><td style="color:#7c2d12">k = ω²/g = 0,274/9,81</td><td>0,028 rad/m</td></tr>
+<tr><td>Comprimento de onda</td><td>definição de número de onda</td><td style="color:#7c2d12">λ = 2π/k = 6,283/0,028</td><td>225 m</td></tr>
+<tr><td>Decaimento da pressão</td><td>p₁ ∝ e^(kz) (slide 3, eq. 3)</td><td style="color:#7c2d12">1/k = 1/0,028</td><td><b>36 m</b></td></tr>
+<tr><td>Velocidade de fase</td><td>c = ω/k, com ω² = gk</td><td style="color:#7c2d12">c = g/ω = 9,81/0,524</td><td>18,7 m/s</td></tr>
+<tr><td>Velocidade de grupo</td><td>U = dω/dk, com ω = √(gk)</td><td style="color:#7c2d12">U = c/2 = 18,7/2</td><td>9,4 m/s</td></tr>
+<tr><td>Águas profundas?</td><td>com fundo: ω² = gk · tanh kH</td><td style="color:#7c2d12">kH = 0,028 × 2040</td><td>57 → tanh = 1</td></tr>
+<tr><td>Pressão na superfície (a = 1 m)</td><td>eq. 3 em z = 0: o peso da crista</td><td style="color:#7c2d12">p₁ = ρga = 1025 × 9,81 × 1</td><td>≈ 10 kPa</td></tr>
+<tr><td>Fração que chega ao fundo</td><td>com fundo: cosh k(z+H)/cosh kH em z = −H</td><td style="color:#7c2d12">1/cosh kH ≈ 2e^(−57)</td><td><b>≈ 3 × 10⁻²⁵</b></td></tr>
+<tr><td>Microssismo gerado</td><td>ondas opostas: termo em 2ω (slide 5)</td><td style="color:#7c2d12">f_ms = 2/T = 2/12</td><td>0,17 Hz</td></tr>
+</table>
+<aside>Os números da onda de gravidade para o levantamento OBN de 2018, com a origem de cada fórmula. Período: o microssismo secundário está no dobro da frequência das ondas de mar; o pico da Scholte medido nas duas linhas fica em cerca de 0,17 Hz, então o swell tem T = 2/0,17 ≈ 12 s. Frequência angular: definição, ω = 2π/T = 0,524 rad/s. Número de onda: da relação de dispersão em águas profundas, ω² = gk, que sai da Bernoulli na superfície junto com a condição cinemática (slide 3, eq. 2); k = ω²/g = 0,028 rad/m. Comprimento de onda: definição do número de onda, k = 2π/λ, então λ = 2π/k ≈ 225 m (= gT²/2π). Decaimento: a solução de Laplace em águas profundas tem e^(kz), e a pressão p1 = ρga e^(kz) cos(kx − ωt) (slide 3, eq. 3) cai a 1/e em 1/k = λ/2π ≈ 36 m. Velocidade de fase: a crista anda a c = ω/k; com ω² = gk, c = g/ω ≈ 18,7 m/s. Velocidade de grupo: a energia anda a U = dω/dk; com ω = √(gk), U = ½√(g/k) = c/2 ≈ 9,4 m/s. Águas profundas: com fundo rígido a dispersão completa é ω² = gk tanh(kH); com H = 2040 m, kH ≈ 57 e tanh(kH) = 1, então a forma de águas profundas vale. Pressão na superfície: a eq. 3 em z = 0 dá p1 = ρga; para a = 1 m (2 m de crista a cavado), ≈ 10 kPa, o peso da água extra da crista. Fração no fundo: com fundo, e^(kz) vira cosh k(z+H)/cosh kH; em z = −H isso vale 1/cosh(kH) ≈ 2e^(−kH) ≈ 3,5 × 10⁻²⁵, e os 10 kPa viram cerca de 3 × 10⁻²¹ Pa no fundo. Microssismo: duas ondas opostas geram um termo de 2ª ordem em 2ω com K ≈ 0 (slide 5), em f = 2/T ≈ 0,17 Hz, que não decai e chega ao fundo: é o pico da Scholte que vemos.</aside>
+</section>

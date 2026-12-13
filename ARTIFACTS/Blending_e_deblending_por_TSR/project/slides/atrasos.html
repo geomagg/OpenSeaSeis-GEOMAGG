@@ -1,0 +1,21 @@
+<section id="atrasos" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">Os pops chegam atrasados de forma diferente</h2>
+<p style="font-size:32px;line-height:1.4;color:#4A5568">Os tempos de disparo são exatos. O que muda é o tempo de propagação até o receptor. Nó a 1 km de lâmina d’água, sob a linha da fonte 1 — atraso extra da onda direta além do previsto pelos tempos de disparo:</p>
+<table style="font-size:30px;color:#14213D">
+<tr><th style="width:52%;text-align:left">offset in-line do pop da fonte 1</th><th style="width:16%;text-align:right">0 m</th><th style="width:16%;text-align:right">900 m</th><th style="width:16%;text-align:right">1800 m</th></tr>
+<tr><td>próximo pop (fonte 2: +10 m in-line, +60 m cross-line)</td><td style="text-align:right">1,2 ms</td><td style="text-align:right">5,4 ms</td><td style="text-align:right">6,4 ms</td></tr>
+<tr style="background:#ECEAE3"><td>pop seguinte (fonte 3: +20 m, +120 m)</td><td style="text-align:right">4,9 ms</td><td style="text-align:right">12,5 ms</td><td style="text-align:right">14,0 ms</td></tr>
+</table>
+<div style="display:flex;gap:32px">
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:36px;border:1px solid #DEDBD2;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600;color:#C2571A">Cada evento tem o seu atraso</h3>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Δt ≈ (∂t/∂x)·Δx: grande na onda direta, menor na múltipla, &lt; 1 ms nas reflexões profundas.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:36px;border:1px solid #DEDBD2;border-radius:12px">
+<h3 style="font-size:36px;font-weight:600;color:#C2571A">Poucos ms já pesam</h3>
+<p style="font-size:28px;line-height:1.4;color:#4A5568">Resíduo de subtrair uma cópia deslocada: 2·sin(π f Δt). Com 4,7 ms, ~44 % a 15 Hz; acima de ~35 Hz o resíduo supera o evento.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Um único pente B não representa um atraso que depende do evento: ele pertence a Gⱼ, não a B.</p>
+<aside>Os atrasos crescem com o offset e são diferentes para cada evento, porque dependem do moveout diferencial. Um pente de tempos de disparo só desloca tudo igualmente. Note a correção em relação à nota: 4,7 ms não é meio período a 60 Hz; o correto é que acima de ~35 Hz o resíduo já é maior que o próprio evento.</aside>
+</section>

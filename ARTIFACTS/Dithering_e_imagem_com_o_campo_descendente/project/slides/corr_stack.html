@@ -1,0 +1,18 @@
+<section id="corr_stack" data-transition="fade" style="background:#F4F1E8;color:#12302E;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:68px;font-weight:500;line-height:1.1">Somando as fontes: o que sobra com dither</h2>
+<div style="display:flex;gap:40px;align-items:start">
+<img src="/_blob/f304cccd2bda4dfe6d72f41c318ce1aa" alt="Soma sobre fontes da correlação U⋆D: termo físico com P1, P2 e P3 em 0,67, 2,94 e 4,61 s; termo do mesmo pop com eventos em 0,07, 0,67, 1,34, 2,34 e 3,01 s; termo entre pops regular com eventos fortes; termo entre pops com dither reduzido a ruído" style="width:1160px;height:620px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<table style="font-size:28px;color:#12302E">
+<tr><th style="width:62%;text-align:left">rms / físico</th><th style="width:38%;text-align:right"></th></tr>
+<tr><td style="color:#2E6F6A">físico</td><td style="text-align:right">1,00</td></tr>
+<tr style="background:#E8E3D4"><td style="color:#8A4B9A">mesmo pop</td><td style="text-align:right">0,70</td></tr>
+<tr><td style="color:#C2571A">entre pops, regular</td><td style="text-align:right">1,35</td></tr>
+<tr style="background:#E8E3D4"><td style="color:#1F5AA6">entre pops, dither</td><td style="text-align:right">0,55</td></tr>
+</table>
+<p style="font-size:25px;line-height:1.45;color:#5A6B68">Com dither, o crosstalk do mesmo pop passa a ser o maior resíduo — e é o único que o dither não alcança.</p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#5A6B68">Soma de U ⋆ D sobre as 160 fontes do CRG, lags 0–5,5 s. Reprodução numérica.</p>
+<aside>Somando sobre as fontes, o termo entre pops cai de 1,35 para 0,55 com dither: a soma de atrasos aleatórios se cancela em parte. O termo do mesmo pop fica em 0,70 com ou sem dither, porque não tem atraso relativo. Então, com dithering, o resíduo dominante passa a ser exatamente o primário ascendente correlacionado com os ghosts e a múltipla do próprio pop. Valores em rms relativo ao termo físico de todos os pops.</aside>
+</section>

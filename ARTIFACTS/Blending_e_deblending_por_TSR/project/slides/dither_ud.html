@@ -1,0 +1,19 @@
+<section id="dither_ud" data-transition="fade" style="background:#F7F6F2;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:28px">
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:64px;font-weight:500;line-height:1.1">Sem dithering, o próximo pop parece sinal</h2>
+<div style="display:flex;gap:40px;align-items:start">
+<img src="/_blob/10884a573255d6e620951e15d136c7c9" alt="CRG da fonte 1 nos campos ascendente e descendente: tiro limpo, blend com disparo regular, em que os eventos dos pops vizinhos formam hipérboles contínuas, e blend com dithering de ±250 ms, em que a mesma energia aparece espalhada traço a traço" style="width:1100px;height:722px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:32px;font-weight:600;color:#C2571A">Disparo regular</h3>
+<p style="font-size:25px;line-height:1.45;color:#4A5568">Todo traço do CRG tem o próximo pop no mesmo atraso τ. A interferência vira uma hipérbole contínua, com moveout parecido com o do sinal.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<h3 style="font-size:32px;font-weight:600;color:#1F5AA6">Dithering ±250 ms</h3>
+<p style="font-size:25px;line-height:1.45;color:#4A5568">O atraso muda de traço para traço. A mesma energia fica incoerente no CRG e o sinal continua contínuo.</p>
+</div>
+<p style="font-size:25px;line-height:1.45;color:#14213D"><b>No PSDM, o empilhamento soma o que é coerente: sem dither, a interferência de U e D é imageada como refletor.</b></p>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#6B7280">Blend correto, pops −4…+4, dither uniforme independente por pop e por traço. AGC de 0,5 s calculado em cada painel.</p>
+<aside>Mesmo modelo de U e D, agora comparando o tempo de disparo. Com disparo regular, todo traço do CRG da fonte 1 vê o próximo pop exatamente 4,32 s depois: a onda direta do próximo pop em D, e os primários dele em U, formam hipérboles contínuas, com moveout próximo ao dos eventos verdadeiros. Para um filtro de coerência, uma mediana em HMO ou a própria migração, isso é indistinguível de sinal. No mirror imaging com o campo D, por exemplo, a direta do próximo pop cai sobre o ghost profundo e é migrada como se fosse um refletor. Com dithering, o atraso muda de traço para traço; a energia é a mesma, mas fica incoerente no CRG, e tanto o empilhamento da PSDM quanto filtros de coerência a atenuam. O dither é o que transforma a interferência de ruído coerente em ruído aleatório no domínio do receptor.</aside>
+</section>

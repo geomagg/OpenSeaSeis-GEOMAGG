@@ -1,0 +1,32 @@
+<section id="direcao-plugin" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Method 5 · how we measured it in SeaView</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">The Difusividade plugin: from cross-spectra to a direction</h2>
+</div>
+<div style="display:flex;gap:36px;align-items:start">
+<div style="flex:1.1;background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:16px">
+<h3 style="font-size:30px;font-weight:600">Four steps</h3>
+<p style="font-size:26px;line-height:1.35"><b>1. Panel:</b> raw noise, one trace per node, all from the same start time. +s runs from the first to the last trace: node 1 (ESE) → node N (WNW), azimuth 297°.</p>
+<p style="font-size:26px;line-height:1.35"><b>2. Cross-spectra:</b> S_ij(f) of every pair, 120 s windows, summed per 1 h block.</p>
+<p style="font-size:26px;line-height:1.35"><b>3. Tab "f–k":</b> P(k,f) = Σ M_ij e^(i2πk(s_j − s_i)). Energy at k &gt; 0 moves toward +s (WNW), so it <b>comes from ESE</b>.</p>
+<p style="font-size:26px;line-height:1.35"><b>4. Tab "Simetria por hora":</b> D = (P+ − P−)/(P+ + P−) inside one band and one velocity window, for the whole record and for each hour.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:22px">
+<table style="font-size:24px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:28%">Window</th><th style="width:36%;color:#c2410c">Scholte</th><th style="width:36%;color:#0f5f7a">Guided modes</th></tr>
+<tr><td>Band</td><td>0.15–0.45 Hz</td><td>0.8–1.4 Hz</td></tr>
+<tr><td>Velocity</td><td>450–1600 m/s</td><td>1500–3000 m/s</td></tr>
+<tr><td>D 1281</td><td>+0.38</td><td>−0.31</td></tr>
+<tr><td>D 1981</td><td>+0.21</td><td>−0.25</td></tr>
+<tr><td><b>Comes from</b></td><td><b>ESE</b></td><td><b>WNW</b></td></tr>
+</table>
+<div style="background:#e8f1f4;border-radius:16px;padding:20px 28px">
+<p style="font-size:24px;line-height:1.35"><b>Reading D:</b> 0 = symmetric (diffuse); D &gt; 0 = more energy from ESE; D &lt; 0 = from WNW; ±1 = all from one side.</p>
+</div>
+<div style="background:#fbe9df;border-radius:16px;padding:20px 28px">
+<p style="font-size:24px;line-height:1.35"><b>Limit:</b> a line sees only the projection on 297°. "From WNW" means the WNW half-plane; the true azimuth needs pairs between lines (2D).</p>
+</div>
+</div>
+</div>
+<aside>How the plugin finds the direction. The input is the raw-noise panel, one trace per node, all starting at the same instant; the plugin orients the line from the first to the last trace (+s), here from node 1 at the ESE end to the last node at the WNW end, azimuth 297°. It computes the cross-spectrum of every pair with the same pre-processing as the Interferometria plugin (120 s windows, running absolute mean, whitening) and accumulates it per block of one hour. The f-k tab beamforms the cross-spectral matrix along the line: P(k,f) is large where a plane wave with wavenumber k fits the phases of all pairs. The sign of k tells the direction of travel along the line: k > 0 is energy moving toward +s, that is toward WNW, so it arrives from ESE; k < 0 is energy moving toward ESE, arriving from WNW. The Simetria por hora tab sums the f-k energy on each side, P+ and P−, inside the band f1–f2 and the velocity window cmin–cmax of one family, and gives D = (P+ − P−)/(P+ + P−) for the whole record and for each hour. We ran it twice per line: once with the Scholte window (0.15–0.45 Hz, 450–1600 m/s) and once with the guided-mode window (0.8–1.4 Hz, 1500–3000 m/s). The Scholte gives D > 0 on both lines (more energy from ESE, but D well below 1, so it also arrives from the other side, consistent with the J0 coherence of a nearly diffuse field); the guided modes give D < 0 on both lines (from WNW). The same asymmetry appears in the time domain: in the correlations, the side of the lag that corresponds to waves travelling toward ESE is stronger for the fast arrivals. The hourly D shows whether the asymmetry is persistent or follows the weather, which is the test between a local anisotropic source and the wedge effect. Limitation: with a single straight line only the component of the wavenumber along 297° is measured; a wave arriving obliquely looks faster and is assigned to the nearer half-plane. The true azimuth requires a 2D array, for example pairs formed between lines 1281 and 1981 recorded at the same time.</aside>
+</section>

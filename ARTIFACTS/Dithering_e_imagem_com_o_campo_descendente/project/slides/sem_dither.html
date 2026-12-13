@@ -1,0 +1,12 @@
+<section id="sem_dither" data-transition="fade" style="background:#12302E;color:#F4F1E8;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center;gap:48px">
+<p style="font-size:28px;letter-spacing:4px;text-transform:uppercase;color:#E39A5F;font-weight:500">O que o dither não alcança</p>
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:92px;font-weight:500;line-height:1.08;color:#F4F1E8">O primário ascendente não tem dither em relação aos ghosts do próprio pop</h2>
+<table style="font-size:30px;color:#F4F1E8">
+<tr><th style="width:40%;text-align:left">crosstalk do mesmo pop</th><th style="width:20%;text-align:right">lag (s)</th><th style="width:40%;text-align:left">cai sobre</th></tr>
+<tr><td>P2 ⋆ ghost P1</td><td style="text-align:right">0,673</td><td>P1 físico (0,667)</td></tr>
+<tr style="background:#1C4440"><td>P2 ⋆ múltipla</td><td style="text-align:right">1,339</td><td>—</td></tr>
+<tr><td>P3 ⋆ ghost P1</td><td style="text-align:right">2,339</td><td>—</td></tr>
+<tr style="background:#1C4440"><td>P3 ⋆ múltipla</td><td style="text-align:right">3,006</td><td>P2 físico (2,939)</td></tr>
+</table>
+<aside>Este é o ponto da apresentação. Na imagem por correlação, o primário ascendente de um pop e os ghosts e a múltipla descendentes do mesmo pop chegam com o mesmo tempo de disparo, então a diferença de tempo entre eles nunca muda: não existe dither entre eles. A correlação desses pares produz eventos falsos em lags fixos, coerentes de fonte para fonte, e alguns caem quase em cima da refletividade verdadeira: P2 correlacionado com o ghost de P1 cai a 6 ms de P1, e P3 correlacionado com a múltipla cai a 67 ms de P2. Nem o dither nem um filtro de coerência separam isso; é preciso deconvolução U/D (dividir pelo D inteiro, não só correlacionar) ou prever e subtrair os ghosts.</aside>
+</section>

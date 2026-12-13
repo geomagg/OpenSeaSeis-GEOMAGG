@@ -1,0 +1,13 @@
+<section id="fonte">
+<p class="eyebrow">Fonte realista</p>
+<h2>Com fonte espalhada, o mapa do beamforming fica ambíguo</h2>
+<div class="row" style="margin-top:16px;align-items:center">
+<img class="fig" src="/_blob/f3f9700e07047fbdf503630aeff05008" alt="Mapa de beamforming para fonte distribuída de mais ou menos 30 graus na malha de 500 m: energia em faixas, com o segundo pico a 75% do principal, ao lado da estimativa por lag">
+<div class="col" style="gap:24px">
+<p>40 ondas planas independentes, com azimutes espalhados ±30° em torno de 60°: mais perto de um ruído real do que uma onda plana única.</p>
+<p>O mapa vira <b>faixas e lobos</b>. O segundo pico chega a <b>75%</b> do principal, então pouco ruído a mais pode trocar o pico escolhido.</p>
+<p>O lag causal/acausal dos vizinhos dá uma única solução de mínimos quadrados, sem precisar escolher entre picos.</p>
+</div>
+</div>
+<aside>Na média, os dois métodos dão direções parecidas (53–54° neste caso). A diferença é a robustez: o beamforming entrega um mapa com vários candidatos, e o lag entrega um vetor com resíduo por par.</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="ressonancias-k" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origem do ruído · o que chega ao fundo</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Cada parte da forçante ressoa de um jeito</h2>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="display:flex">
+<div style="flex:1;background:#dcecf7;border-radius:12px 0 0 12px;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>K ≈ 0</b> · c ≫ Vp · desce na vertical</p></div>
+<div style="flex:1;background:#cfe3ea;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>ω/Vp &lt; K &lt; ω/Vw</b> · Vw &lt; c &lt; Vp</p></div>
+<div style="flex:1;background:#f3e6dc;border-radius:0 12px 12px 0;padding:14px 20px"><p style="font-size:24px;line-height:1.3"><b>K &gt; ω/Vw</b> · c &lt; Vw · evanescente</p></div>
+</div>
+<p style="font-size:24px;color:#3f4b55">número de onda horizontal da forçante K → (velocidade aparente c = ω/K)</p>
+</div>
+<table style="font-size:24px;background:#ffffff">
+<tr style="background:#ebe8df"><th style="width:20%">Parte da forçante</th><th style="width:44%">Ressonância</th><th style="width:36%">Nos dados</th></tr>
+<tr><td style="color:#3d8fb0"><b>Encontro ideal</b></td><td>Vertical, quarto de onda: 0,18 · 0,55 · 0,92 Hz. Fraca e larga: o fundo reflete ~16%.</td><td>Energia em lag 0; amplifica a fonte no fundo</td></tr>
+<tr><td style="color:#0f5f7a"><b>Modos guiados</b></td><td>As duas: vertical inclinada (θ ≥ θc) e horizontal, casando com o modo</td><td>Ramos acima de 1500 m/s; cortes 0,28 · 0,83 · 1,39 Hz</td></tr>
+<tr><td style="color:#c2410c"><b>Scholte</b></td><td>Só horizontal: K = ω/c_Scholte(ω), casamento com a curva de dispersão</td><td>Ramo lento, 1700 → 480 m/s</td></tr>
+</table>
+<div style="background:#e8f1f4;border-radius:16px;padding:20px 32px">
+<p style="font-size:26px;line-height:1.35"><b>Hasselmann (1963):</b> só as componentes (ω, K) da pressão do mar que casam com um modo livre viram ruído que se propaga; o resto é resposta local.</p>
+</div>
+<aside>Este slide junta as peças dos anteriores. A pressão 2f na superfície tem um espectro em K (slide anterior), e cada faixa de K se comporta de um jeito na água. Com K perto de zero (velocidade aparente muito alta), a pressão desce na vertical e ressoa na coluna quando a lâmina vale um número ímpar de quartos de comprimento de onda: 0,18, 0,55 e 0,92 Hz para 2040 m. Essa ressonância é fraca e larga porque, na incidência normal, o fundo reflete só cerca de 16% da energia; ela amplifica a pressão que chega ao fundo e aparece como energia em lag 0. Com K entre ω/Vp e ω/Vw (velocidade aparente entre Vw e Vp), a onda é inclinada além do ângulo crítico: ela oscila na vertical e fecha o quarto de onda inclinado, e ao mesmo tempo casa na horizontal com o modo guiado; as duas ressonâncias acontecem juntas, e por isso os modos aparecem como ramos bem definidos no f-c. Com K acima de ω/Vw (velocidade aparente abaixo de Vw), a componente é evanescente na água, não tem ida e volta e não ressoa na vertical. Mas, quando K é exatamente o número de onda da Scholte naquela frequência, ela ressoa na horizontal com o próprio modo de Scholte: ao longo de toda a área forçada, a pressão empurra o fundo em fase com a onda que passa, e a Scholte acumula energia enquanto atravessa a região-fonte. É o resultado de Hasselmann (1963): do espectro de pressão do mar, só as componentes de frequência e número de onda que coincidem com um modo livre do sistema (Rayleigh, Scholte ou modos da água) se tornam ruído sísmico que se propaga; o resto fica como resposta local, que não viaja.</aside>
+</section>

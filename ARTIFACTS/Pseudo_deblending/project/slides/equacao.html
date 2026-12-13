@@ -1,0 +1,21 @@
+<section id="equacao" data-transition="fade">
+<h2>Na notação de Berkhout</h2>
+<div class="row">
+<div class="card ink">
+<h3>Blending</h3>
+<p class="eq">P_bl = Σₖ Pₖ e^(−iωtₖ) = P Γ</p>
+<p class="body">Γ = (e^(−iωt₁), …, e^(−iωt_N)): só os tempos de disparo.</p>
+</div>
+<div class="card blue">
+<h3 class="blue">Pseudo-deblending</h3>
+<p class="eq">P_ps = P_bl Γᴴ</p>
+<p class="body">Aplicar o adjunto de Γ: no tempo, recortar a partir de cada tₖ.</p>
+</div>
+</div>
+<div class="eqbox">
+<p class="eq">P_ps,k = <span style="color:#7FD39B">Pₖ</span> + Σ_{l≠k} Pₗ e^(−iω(tₗ − tₖ))</p>
+<p class="note">O primeiro termo é o tiro k. A soma é o blending noise: os outros tiros, deslocados por (tₗ − tₖ).</p>
+</div>
+<p class="foot">Para um receptor e uma frequência. Pₖ = W·Gₖ: assinatura × função de Green do pop k; tₖ: seu tempo de disparo.</p>
+<aside>A mesma coisa em equação. O blending soma as respostas de cada tiro, cada uma multiplicada pelo seu fator de atraso; isso se escreve como P vezes o vetor Γ, que só depende dos tempos de disparo. O pseudo-deblending aplica o adjunto, Γ conjugado transposto. Para o tiro k, o resultado é o próprio tiro k mais a soma dos outros, cada um deslocado pela diferença entre o seu tempo de disparo e o do tiro k. Esse segundo termo é o blending noise.</aside>
+</section>

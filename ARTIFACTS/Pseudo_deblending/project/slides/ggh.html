@@ -1,0 +1,18 @@
+<section id="ggh" data-transition="fade">
+<h2>Pseudo-deblending = P ΓΓᴴ</h2>
+<div class="row" style="align-items:flex-start;gap:40px">
+<img src="/_blob/52958675a12aa607de7c3ea6999e05e9" alt="Fase da matriz ΓΓᴴ a 20 Hz para 24 fontes: com disparo regular cada diagonal tem uma só fase, em faixas; com dither de ±250 ms as fases fora da diagonal ficam aleatórias" style="width:1060px;height:440px;object-fit:contain;background:#FFFFFF;border-radius:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:20px">
+<div class="eqbox" style="padding:32px">
+<p class="eq" style="font-size:38px">P_ps = P_bl Γᴴ = P (ΓΓᴴ)</p>
+</div>
+<p class="body">(ΓΓᴴ)ₖₗ = e^(−iω(tₖ − tₗ)). Diagonal = 1: o próprio tiro. Fora dela: o blending noise.</p>
+</div>
+</div>
+<div class="row">
+<div class="card red"><h3 class="red">Regular</h3><p class="body">tₖ − tₗ = (k − l)·τ: cada diagonal tem uma fase só. O ruído é coerente de fonte para fonte.</p></div>
+<div class="card green"><h3 class="green">Dither</h3><p class="body">tₖ − tₗ ganha δₖ − δₗ aleatório: fases espalhadas. O ruído fica incoerente e filtrável.</p></div>
+</div>
+<p class="foot">Se ΓΓᴴ fosse a identidade, o pseudo-deblending seria exato. Num receptor contínuo, ΓΓᴴ tem posto 1.</p>
+<aside>A forma mais limpa de ver o pseudo-deblending: multiplicar o dado blended por Γᴴ dá o dado convencional vezes ΓΓᴴ. Se essa matriz fosse a identidade, o resultado seria exato. A diagonal é sempre 1, o próprio tiro. Os elementos fora da diagonal são o blending noise: cada um é o fator de atraso entre dois pops. Com disparo regular, a diferença de tempo só depende de k menos l, então cada diagonal tem a mesma fase: em qualquer frequência a matriz é de Toeplitz, e o ruído é coerente. Com dither, as fases fora da diagonal ficam aleatórias, e o ruído fica incoerente no CRG. Para um único registro contínuo, ΓΓᴴ tem posto 1: é por isso que o sistema não se inverte sem informação extra.</aside>
+</section>

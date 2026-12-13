@@ -1,0 +1,27 @@
+<section id="fonte-finita" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#0f5f7a">Origem do ruído · se o microssismo tem K ≈ 0</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">De onde vem o k ≠ 0 da Scholte</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #d97706">
+<h3 style="font-size:30px;font-weight:600">1. Região-fonte de tamanho finito</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">rect(x/B) ⟶ B · sinc(KB/2)</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">Uma tempestade de tamanho B é uma caixa em x. A transformada de Fourier se espalha em K, com largura ~2π/B e caudas em K grande. As bordas, onde o campo de ondas muda bruscamente, irradiam todos os K, inclusive o k da Scholte.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #c2410c">
+<h3 style="font-size:30px;font-weight:600">2. Ondas não exatamente opostas</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">K = |k₁ + k₂| ≈ k_mar · δ</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">δ é o desvio da oposição exata. T = 10 s: k_mar = ω²/g ≈ 0,040 rad/m. Scholte a 0,2 Hz: k = 2πf/c ≈ 0,001 rad/m, então δ ≈ 1,4° basta. Um mar real, com espalhamento direcional, sempre tem isso.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:28px 32px;display:flex;flex-direction:column;gap:14px;border-top:8px solid #0f5f7a">
+<h3 style="font-size:30px;font-weight:600">3. A forçante precisa chegar ao fundo</h3>
+<p style="font-size:28px;font-family:'Source Serif 4', Georgia, serif;color:#7c2d12">K &gt; ω/Vw ⇒ p ∝ e^(−z/L)</p>
+<p style="font-size:26px;line-height:1.35;color:#3f4b55">O k da Scholte é maior que ω/Vw (c &lt; Vw): essa parte da forçante não se propaga na água, decai a partir da superfície com o mesmo L da cauda da Scholte. Fração que chega a 2 km, e^(−h/L): 0,2 Hz 35%; 0,3 Hz 1,4%; 0,44 Hz 10⁻⁵.</p>
+</div>
+</div>
+<div style="background:#e8f1f4;border-radius:16px;padding:24px 36px">
+<p style="font-size:28px;line-height:1.35"><b>Baixa frequência:</b> forçante direta, mesmo em águas profundas. <b>Frequência mais alta:</b> conversão em águas rasas e em heterogeneidades (talude, batimetria, sedimento).</p>
+</div>
+<aside>Notação: B (de box) é o tamanho da região-fonte na superfície (dezenas a centenas de km); L é o comprimento de decaimento vertical, 1/γw, o mesmo da cauda da Scholte (centenas de metros a ~2 km). A fonte ideal do microssismo (dois trens de onda infinitos e exatamente opostos) tem K = 0 e só excita a onda acústica vertical e sua ressonância. As fontes reais não são ideais. Primeiro, a região-fonte é finita: uma pressão que existe só numa área de tamanho B é uma função caixa em x, e a transformada de Fourier espacial é um sinc em K, com largura de cerca de 2π/B e lóbulos laterais que decaem devagar. As bordas abruptas funcionam como a borda de um pistão: irradiam uma faixa larga de números de onda horizontais, e a parte dessa faixa que coincide com o número de onda da Scholte em cada frequência se acopla à Scholte. Segundo, as ondas nunca são exatamente opostas: se diferem da oposição por um ângulo pequeno δ, K = |k1 + k2| ≈ k_mar·δ. Para ondas de 10 s, k_mar = ω²/g ≈ 0,040 rad/m, e o número de onda da Scholte a 0,2 Hz (c = 1280 m/s) é cerca de 0,001 rad/m: um desvio de só 1,4° dá exatamente o K certo. Terceiro, não basta ter o K certo na superfície: esse K precisa chegar ao fundo. Cada componente da pressão na superfície, com número de onda horizontal K e frequência ω, obedece na água à mesma equação do perfil da Scholte: P'' = (K² − ω²/Vw²) P. Se K < ω/Vw (velocidade aparente ω/K acima de Vw), a componente desce como onda acústica: é a energia vertical e dos modos guiados. Se K > ω/Vw (velocidade aparente abaixo de Vw), ela é evanescente e decai como e^(−z/L), com 1/L = ω raiz(1/c² − 1/Vw²). A Scholte tem c < Vw acima de cerca de 0,18 Hz, então a componente que casa com ela está sempre do lado evanescente, e o L dela é exatamente o comprimento de decaimento da cauda de pressão da Scholte: a cauda sobe L a partir do fundo, e a forçante desce L a partir da superfície. A fração que chega a um fundo de 2040 m é cerca de e^(−h/L): 35% a 0,2 Hz (L ≈ 1950 m), 1,4% a 0,3 Hz (L ≈ 480 m) e 10⁻⁵ a 0,44 Hz (L ≈ 180 m). Assim, a Scholte de baixa frequência pode ser forçada diretamente pela superfície mesmo em águas profundas, mas a de frequência mais alta não: ela precisa nascer onde a lâmina é menor que L (plataforma e talude) ou por conversão local no fundo, onde a energia acústica vertical, que chega ao fundo, encontra talude, batimetria e mudanças de sedimento e é espalhada para números de onda horizontais. Abaixo de cerca de 0,18 Hz, c > Vw, a componente se propaga e esse limite não existe.</aside>
+</section>

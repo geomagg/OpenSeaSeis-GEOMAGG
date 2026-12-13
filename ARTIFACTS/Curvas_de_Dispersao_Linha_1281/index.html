@@ -1,0 +1,221 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Curvas de Dispersão — Linha 1281</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: nota técnica de coluna única (~76ch); do ruído à curva, cada etapa com equação em destaque; figuras em moldura clara */
+:root{
+  --bg:#f7f8f9; --paper:#ffffff; --ink:#18232d; --muted:#55626e; --rule:#d5dbe0;
+  --accent:#0f5f7a; --ochre:#a8661b; --tint:#e8f1f4; --tint2:#f6eee2; --fig:#ffffff;
+  --ok:#2f6b3a; --bad:#9b2f2f;
+  --display:"Source Serif 4", Georgia, serif;
+  --body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --tint:#173241; --tint2:#33281a; --fig:#f4f6f8; --ok:#86c493; --bad:#e48a8a; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10171d; --paper:#162029; --ink:#e3e9ee; --muted:#9aa8b4; --rule:#2c3a46;
+  --accent:#5fb3cf; --ochre:#d9a35a; --tint:#173241; --tint2:#33281a; --fig:#f4f6f8; --ok:#86c493; --bad:#e48a8a; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;padding-inline:16px;padding-block:28px 64px}
+.wrap{max-width:860px;margin:0 auto;display:grid;gap:26px}
+header{display:grid;gap:8px;border-bottom:2px solid var(--ink);padding-block:0 16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-size:clamp(28px,4.4vw,42px);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:clamp(20px,2.6vw,26px);margin:0;display:flex;gap:12px;align-items:baseline;text-wrap:balance}
+h2 .n{font-family:var(--mono);font-size:14px;color:var(--ochre);font-weight:500}
+h3{font-family:var(--display);font-size:18px;margin:6px 0 0}
+section{display:grid;gap:12px;border-top:1px solid var(--rule);padding-top:18px}
+p{margin:0}
+ul{margin:0;padding-left:1.3em;display:grid;gap:6px}
+.eq{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--accent);padding:12px 16px;overflow-x:auto}
+.box{background:var(--tint);padding:14px 16px;display:grid;gap:8px}
+.key{background:var(--paper);border:1px solid var(--rule);border-left:4px solid var(--ochre);padding:16px 20px;display:grid;gap:8px}
+figure{margin:0;display:grid;gap:8px}
+figure .frame{background:var(--fig);border:1px solid var(--rule);padding:8px;overflow-x:auto}
+figure img{display:block;max-width:100%;height:auto;margin:0 auto}
+figcaption{font-size:14px;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:600}
+.tbl{overflow-x:auto;border:1px solid var(--rule);background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{background:var(--tint);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--mono);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid currentColor;white-space:nowrap}
+.real{color:var(--ok)} .alias{color:var(--bad)}
+.note{font-size:14px;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.two > div{background:var(--paper);border:1px solid var(--rule);padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+</style>
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(','\\)']], displayMath: [['\\[','\\]']] }, svg: { fontCache: 'global' } };
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.min.js"></script>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Interferometria de ruído ambiente · OBN · linha 1281</div>
+  <h1>Curvas de dispersão — linha 1281</h1>
+  <p class="note">Resumo completo, do ruído registrado nos hidrofones até as curvas de velocidade de fase: como cada imagem é calculada, como separar o que é real do que é alias, e o que cada família de curvas representa. Dados: 23 OBNs a 499,9 m, 5 h a 100 ms, lâmina ≈ 2 km.</p>
+</header>
+
+<div class="key">
+  <div class="eyebrow" style="color:var(--ochre)">Resultado em uma frase</div>
+  <p>A imagem f–c da linha 1281 tem <b>a Scholte fundamental</b> (0,12–0,45 Hz, de ~1270 a 480 m/s, a curva para inverter Vs), <b>uma família de modos acústicos guiados na lâmina d'água</b> (1,6–2,3 km/s, reproduzidos com h ≈ 2040 m e Vp<sub>sed</sub> ≈ 2000 m/s) e <b>linhas de alias</b> do espaçamento de 500 m, que não devem ser pickadas.</p>
+</div>
+
+<!-- 1 -->
+<section>
+  <h2><span class="n">1</span>Do ruído ao VSG: a correlação cruzada</h2>
+  <p>Num campo de ruído difuso, a correlação cruzada entre dois receptores A e B, empilhada ao longo do tempo, converge para a função de Green entre eles, como se A fosse uma fonte e B um receptor (fonte virtual):</p>
+  <div class="eq">\[ C_{AB}(\tau) \;=\; \sum_{w=1}^{N_w} \mathcal{F}^{-1}\!\left[\, \hat X_A^{*}(f)\, \hat X_B(f) \,\right]_w , \qquad \frac{d C_{AB}}{d\tau} \;\propto\; -\,G_{AB}(\tau) + G_{AB}(-\tau) \]</div>
+  <p>\(w\) percorre as janelas de empilhamento (120 s). \(\tau > 0\): energia que passou por A e depois por B; \(\tau < 0\): de B para A.</p>
+  <h3>Pré-processamento de cada janela</h3>
+  <div class="eq">\[ \text{banda:}\quad X \leftarrow M(f)\,X(f), \qquad M = 1 \ \text{em}\ [0{,}1;\,2]\ \text{Hz, bordas em cosseno} \]</div>
+  <div class="eq">\[ \text{média absoluta móvel:}\quad \tilde x(t) = \frac{x(t)}{\dfrac{1}{2L+1}\displaystyle\sum_{j=-L}^{L} |x(t+j\,\Delta t)|}, \qquad (2L+1)\,\Delta t = 30\ \text{s} \]</div>
+  <div class="eq">\[ \text{branqueamento:}\quad \hat X(f) = \frac{M(f)\,X(f)}{\langle |X| \rangle_{\Delta f} + \varepsilon} \]</div>
+  <p>O branqueamento divide cada janela pelo seu espectro de amplitude suavizado, <b>só dentro da banda</b>. Foi isso que dobrou a qualidade do VSG: a concordância entre as duas metades do registro passou de 0,38 para 0,74.</p>
+  <h3>Soma dos dois lados</h3>
+  <div class="eq">\[ S_{AB}(\tau) = C_{AB}(\tau) + C_{AB}(-\tau), \qquad \tau \ge 0 \]</div>
+  <p>A soma só é válida se o ruído chega dos dois lados. Isso se mede pela assimetria (seção 6).</p>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="n">2</span>Da correlação à imagem f–c: o método phase-shift</h2>
+  <p>Para cada traço (um offset \(x_j\)), uma FFT. Uma onda com velocidade de fase \(c(f)\) tem fase linear com a distância:</p>
+  <div class="eq">\[ O(f,x) = A\,e^{\,i\varphi(f,x)}, \qquad \varphi(f,x) = \varphi_0(f) - \frac{2\pi f\,x}{c(f)} \]</div>
+  <p>Fica só a fase, e testa-se cada velocidade \(c\):</p>
+  <div class="eq">\[ U(f,x) = \frac{O(f,x)}{|O(f,x)|}, \qquad E(f,c) \;=\; \frac{1}{N}\left|\,\sum_{j=1}^{N} U(f,x_j)\,e^{\,+i2\pi f x_j/c}\,\right| \in [0,1] \]</div>
+  <p>Na velocidade certa, todos os termos ficam em fase e \(E = 1\); fora dela, as fases giram com \(x\) e se cancelam. Para visualizar, cada frequência é normalizada pelo seu máximo:</p>
+  <div class="eq">\[ \hat E(f,c) = \frac{E(f,c)}{\max_c E(f,c)}, \qquad c_{\text{pico}}(f) = \arg\max_c E(f,c) \]</div>
+  <p class="note">Usei os 253 pares de nós (todos contra todos), com offsets \(|i-j|\times 500\) m, lags de 0 a 40 s, f de 0,1 a 2 Hz (passo 0,01) e c de 150 a 3000 m/s (passo 10).</p>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="n">3</span>Os limites: resolução e aliasing</h2>
+  <div class="two">
+    <div>
+      <h3>Resolução</h3>
+      <div class="eq">\[ \Delta k \approx \frac{1}{L} \quad\Rightarrow\quad \frac{\Delta c}{c} \approx \frac{\lambda}{L} \]</div>
+      <p>Com abertura \(L\) = 10,5 km: a 0,2 Hz (\(\lambda\) ≈ 6 km), \(\Delta c/c \approx 60\%\). Abaixo de 0,2 Hz o pico fica largo e oscila.</p>
+    </div>
+    <div>
+      <h3>Aliasing espacial</h3>
+      <div class="eq">\[ \frac{f}{c'} = \frac{f}{c} + \frac{m}{\Delta x}, \quad m = \pm1, \pm2, \dots \]</div>
+      <p>Com nós a cada \(\Delta x\), as velocidades \(c\) e \(c'\) dão as mesmas fases. Só não há ambiguidade para</p>
+      <div class="eq">\[ c > 2\,\Delta x\, f \]</div>
+      <p class="note">A linha vermelha das figuras. Energia que chega ao mesmo tempo em todos os nós (\(c = \infty\)) aparece como alias em \(c = \Delta x\,f / m\).</p>
+    </div>
+  </div>
+  <figure>
+    <div class="frame"><img src="fig/sintetico_fc.png" alt="Imagem f-c de um VSG sintético com a curva verdadeira e os ramos de alias" width="1000" height="700"></div>
+    <figcaption><b>Teste sintético.</b> VSG com um único modo, \(c(f) = 350 + 900\,e^{-f/0{,}4}\), nós a 500 m. A curva verdadeira é recuperada; os ramos que sobem para velocidade infinita à direita são aliasing, não modos.</figcaption>
+  </figure>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="n">4</span>Separando real de alias</h2>
+  <p>A decimação sozinha não basta. Passando de \(\Delta x\) = 500 para 1000 m, um alias do grid de 500 m (\(m = 1\)) reaparece como \(m = 2\) do grid de 1000 m e "fica parado", igual a um modo real. O teste decisivo é o da <b>janela no tempo</b>:</p>
+  <div class="eq">\[ \text{rápida: } \tau < \frac{x}{1200\ \text{m/s}} + 2\ \text{s} \qquad\qquad \text{lenta: } \tau > \frac{x}{1200\ \text{m/s}} + 2\ \text{s} \]</div>
+  <p>Um alias de onda lenta aparece com velocidade alta na imagem, mas a energia dele está nos tempos tardios. Uma onda rápida real tem a energia nos tempos curtos.</p>
+  <figure>
+    <div class="frame"><img src="fig/testes_alias.png" alt="Imagens f-c: todos os pares, decimado, janela rápida e janela lenta" width="1700" height="510"></div>
+    <figcaption><b>Os quatro testes.</b> Todos os pares; só offsets múltiplos de 1000 m; janela rápida; janela lenta. Vermelho: \(c = 2\Delta x f\); branco: \(c = \Delta x f\).</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Família</th><th>Decimação</th><th>Janela rápida / lenta</th><th>Conclusão</th></tr></thead>
+    <tbody>
+      <tr><td>Ramo baixo, 0,12–0,45 Hz, ~1,3 km/s → 480 m/s</td><td>Não muda</td><td>Nítido na lenta</td><td><span class="tag real">real · Scholte</span></td></tr>
+      <tr><td>Ramos rápidos, 1,6–2,3 km/s, com cortes</td><td>Não muda</td><td>Concentrados na rápida</td><td><span class="tag real">real · modos da água</span></td></tr>
+      <tr><td>Linhas finas &lt; ~700 m/s, subindo com f</td><td>Mudam de lugar</td><td>Somem na lenta</td><td><span class="tag alias">alias</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="n">5</span>As três famílias</h2>
+  <figure>
+    <div class="frame"><img src="fig/interpretacao_fc.png" alt="Imagem f-c interpretada com a curva da Scholte e as regiões de modos e alias" width="1100" height="510"></div>
+    <figcaption><b>Interpretação.</b> Magenta: Scholte fundamental, picada na janela lenta seguindo a continuidade a partir das baixas frequências.</figcaption>
+  </figure>
+
+  <h3>5.1 Scholte fundamental: a curva para inverter</h3>
+  <p>Onda de interface água–sedimento, mais lenta que a água, com energia presa ao fundo e decaindo exponencialmente para cima e para baixo. A velocidade depende principalmente do Vs do sedimento. Regras práticas de primeira ordem:</p>
+  <div class="eq">\[ \lambda = \frac{c}{f}, \qquad z_{\text{sens}} \approx \frac{\lambda}{3}, \qquad V_s(z_{\text{sens}}) \approx \frac{c}{0{,}9} \]</div>
+  <div class="tbl"><table>
+    <thead><tr><th class="num">f (Hz)</th><th class="num">c (m/s)</th><th class="num">λ (m)</th><th class="num">z ≈ λ/3 (m)</th><th class="num">Vs ≈ c/0,9 (m/s)</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0,20</td><td class="num">1270</td><td class="num">6350</td><td class="num">2120</td><td class="num">1410</td></tr>
+      <tr><td class="num">0,24</td><td class="num">1080</td><td class="num">4500</td><td class="num">1500</td><td class="num">1200</td></tr>
+      <tr><td class="num">0,28</td><td class="num">830</td><td class="num">2960</td><td class="num">990</td><td class="num">920</td></tr>
+      <tr><td class="num">0,32</td><td class="num">710</td><td class="num">2220</td><td class="num">740</td><td class="num">790</td></tr>
+      <tr><td class="num">0,36</td><td class="num">610</td><td class="num">1690</td><td class="num">570</td><td class="num">680</td></tr>
+      <tr><td class="num">0,40</td><td class="num">550</td><td class="num">1380</td><td class="num">460</td><td class="num">610</td></tr>
+      <tr><td class="num">0,44</td><td class="num">480</td><td class="num">1090</td><td class="num">360</td><td class="num">530</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">As duas últimas colunas são só uma leitura aproximada, para orientar; não substituem a inversão de Vs(z), que considera a lâmina d'água e o gradiente de velocidade. Abaixo de 0,2 Hz a resolução é ruim (λ maior que metade da abertura); acima de ~0,45 Hz a curva entra na zona de aliasing.</p>
+
+  <h3>5.2 Modos acústicos guiados na lâmina d'água</h3>
+  <p>A água é um guia de onda entre a superfície livre (\(R = -1\)) e o fundo. Pela lei de Snell, \(\operatorname{sen}\theta / V_w = 1/c\). O fundo reflete totalmente quando \(c < V_p\) (modo guiado) e parcialmente quando \(c > V_p\) (modo leaky). A onda se mantém quando a fase de uma ida e volta é múltipla de \(2\pi\):</p>
+  <div class="eq">\[ 2k_z h + \pi + \varphi_b = 2\pi n, \qquad k_z = 2\pi f\sqrt{\frac{1}{V_w^2}-\frac{1}{c^2}} \]</div>
+  <p>Com o sedimento como fluido (modelo de Pekeris):</p>
+  <div class="eq">\[ \tan(k_z h) = -\frac{\rho_2}{\rho_1}\,\frac{k_z}{\gamma}, \qquad \gamma = 2\pi f\sqrt{\frac{1}{c^2}-\frac{1}{V_p^2}} \]</div>
+  <div class="eq">\[ f_n = \frac{\left(n-\tfrac12\right)V_w}{2h\sqrt{1-V_w^2/V_p^2}}, \qquad c \to V_w \ \text{quando}\ f \to \infty, \qquad U = \frac{d\omega}{dk} < V_w < c \]</div>
+  <div class="two">
+    <figure>
+      <div class="frame"><img src="fig/modos_pekeris.png" alt="Velocidades de fase e de grupo dos modos 1 a 4" width="855" height="532"></div>
+      <figcaption><b>Modos 1–4</b> para h = 2040 m e Vp = 2000 m/s: fase (sólido), grupo (tracejado), fundo rígido (pontilhado).</figcaption>
+    </figure>
+    <figure>
+      <div class="frame"><img src="fig/modelo_vs_dados.png" alt="Modelo de modos sobre a imagem f-c medida" width="1190" height="510"></div>
+      <figcaption><b>Modelo × dados.</b> Os picos do modelo (vermelho) caem sobre os ramos medidos na janela rápida.</figcaption>
+    </figure>
+  </div>
+  <ul>
+    <li>Ajuste: <b>h ≈ 2020–2060 m</b>, <b>Vp<sub>sed</sub> ≈ 1950–2025 m/s</b>; cortes em 0,28 · 0,83 · 1,39 · 1,95 Hz.</li>
+    <li>Velocidade de grupo prevista a 1–2 Hz: 1,3–1,5 km/s. O envelope medido anda a <b>~1,4 km/s</b>.</li>
+    <li>Não são Scholte: dependem de \(h\), \(V_w\) e \(V_p\), não de \(V_s\). Podem servir para estimar o Vp do sedimento raso, mas não entram na inversão de Vs.</li>
+  </ul>
+
+  <h3>5.3 Linhas de alias</h3>
+  <p>Ficam abaixo de \(c = 2\Delta x f\), mudam de lugar quando \(\Delta x\) muda e somem na janela lenta. Pela forma, parecem ser a continuação "dobrada" da Scholte acima de 0,45 Hz, mais o alias \(c = \Delta x f/m\) da energia que chega ao mesmo tempo em todos os nós (\(\tau \approx 0\)). Não devem ser pickadas.</p>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="n">6</span>Direção de chegada: a assimetria</h2>
+  <div class="eq">\[ A = \frac{E_{+} - E_{-}}{E_{+} + E_{-}}, \qquad E_{\pm} = \sum_{\tau \in \text{janela}} C_{AB}(\pm\tau)^2 \]</div>
+  <div class="tbl"><table>
+    <thead><tr><th>Banda</th><th class="num">A mediana</th><th class="num">|A| &gt; 0,3</th><th>Leitura</th></tr></thead>
+    <tbody>
+      <tr><td>0,1–0,5 Hz (Scholte)</td><td class="num">+0,14</td><td class="num">22%</td><td>Quase simétrica: somar os lados é válido</td></tr>
+      <tr><td>0,8–2 Hz (modos da água)</td><td class="num">−0,60</td><td class="num">95%</td><td>Direcional: energia vinda do oés-noroeste (~297°)</td></tr>
+    </tbody>
+  </table></div>
+  <figure>
+    <div class="frame"><img src="fig/assimetria.png" alt="VSGs de dois lados e assimetria por par nas duas bandas" width="1190" height="770"></div>
+    <figcaption><b>Assimetria nas duas bandas.</b> Na banda alta, A é negativo e uniforme ao longo da linha: onda quase plana chegando de longe pela ponta oés-noroeste. O FPSO do mapa (NNE) não explica essa energia.</figcaption>
+  </figure>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2><span class="n">7</span>Receita resumida</h2>
+  <div class="box">
+    <p><b>1.</b> Banda 0,1–2 Hz <b>antes</b> do branqueamento; média absoluta móvel de 30 s; janelas de 120 s; lag ≥ 30–40 s.</p>
+    <p><b>2.</b> VSG de dois lados primeiro. Medir a assimetria e só somar os lados onde ela é pequena.</p>
+    <p><b>3.</b> Imagem f–c pelo phase-shift, de preferência com todos os pares (mais fold).</p>
+    <p><b>4.</b> Testar janela rápida × lenta e decimação; descartar o que estiver abaixo de \(c = 2\Delta x f\) e mudar com \(\Delta x\).</p>
+    <p><b>5.</b> Pickar a Scholte pela continuidade a partir das baixas frequências (picks manuais onde o máximo pular para um alias).</p>
+    <p><b>6.</b> Inverter Vs(z) só com a Scholte; usar os modos da água, se quiser, para estimar h e Vp do sedimento.</p>
+  </div>
+</section>
+</div>
+
+</body></html>

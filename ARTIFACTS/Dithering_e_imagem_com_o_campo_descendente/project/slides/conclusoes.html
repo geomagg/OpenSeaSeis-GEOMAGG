@@ -1,0 +1,22 @@
+<section id="conclusoes" data-transition="fade" style="background:#F4F1E8;color:#12302E;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:44px">
+<h2 style="font-family:'EB Garamond', Georgia, serif;font-size:68px;font-weight:500;line-height:1.1">Conclusões</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:28px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #C2571A;border-radius:12px">
+<h3 style="font-size:34px;font-weight:600">Sem dither, a interferência vira refletor</h3>
+<p style="font-size:27px;line-height:1.45;color:#5A6B68">O próximo pop é coerente no CRG e o PSDM o empilha. Mediana não separa: 0,47 → 0,54.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #1F5AA6;border-radius:12px">
+<h3 style="font-size:34px;font-weight:600">Com dither, ela é removível</h3>
+<p style="font-size:27px;line-height:1.45;color:#5A6B68">Mirror imaging com mediana: 0,85 → 0,13. Na correlação, o termo entre pops cai de 1,35 para 0,55.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #8A4B9A;border-radius:12px">
+<h3 style="font-size:34px;font-weight:600">O mesmo pop fica de fora</h3>
+<p style="font-size:27px;line-height:1.45;color:#5A6B68">Primário U × ghosts/múltipla D não tem atraso relativo: 0,70 do sinal, com ou sem dither.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFF;padding:40px;border-left:8px solid #2E6F6A;border-radius:12px">
+<h3 style="font-size:34px;font-weight:600">Para isso: deconvolução U/D</h3>
+<p style="font-size:27px;line-height:1.45;color:#5A6B68">Dividir pelo D inteiro (MDD), e não só correlacionar, remove os ghosts e a múltipla da fonte.</p>
+</div>
+</div>
+<aside>Resumo. Sem dithering, os pops vizinhos são coerentes no CRG e viram falsos refletores no mirror imaging; filtros de coerência não os separam do sinal. Com dithering, a mesma interferência fica incoerente e uma mediana simples a remove. Na imagem por correlação U/D, o dither também resolve os termos entre pops, mas não toca os termos do mesmo pop: o primário ascendente correlacionado com os ghosts e a múltipla do próprio pop tem atraso relativo fixo e produz eventos falsos coerentes, alguns em cima da refletividade verdadeira. Esses só saem com deconvolução U/D, isto é, dividindo pelo campo descendente inteiro, ou com predição e subtração dos ghosts. Limitação do modelo: U não inclui a reflexão do fundo R_fundo·D.</aside>
+</section>

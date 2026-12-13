@@ -1,0 +1,23 @@
+<section id="tracos" data-transition="fade" style="background:#f7f6f2">
+  <p id="e1-fpvk8p" style="position:absolute; bottom:64px; left:128px; width:1664px; font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; color:#6b7280">Registro de 10 s: entram P−1 (fonte 6), P0 (fonte 1), P+1 (fonte 2, disparo em 4,32 s) e P+2 (fonte 3, disparo em 8,64 s).</p>
+  <h2 id="pa702e4880664r0-7b34a86d" style="position:absolute; top:128px; left:128px; width:1665px; font-family:'Source Serif 4', Georgia, serif; font-size:64px; font-weight:500; line-height:1.1; color:#14213d">Traço a traço: o que o pente B não explica</h2>
+  <div id="pa702e4880664r1-7b34a86d" style="position:absolute; top:229px; left:128px; width:1665px; display:flex; flex-direction:row; gap:40px; align-items:start">
+    <img src="/_blob/11ee19dc75ec186b3acf31c5a1b80b79" alt="Três traços do blend correto de 0 a 10 s, nos offsets 0, 950 e 2400 m, com cada pulso colorido pelo pop de origem: pop anterior (fonte 6), fonte 1, próximo pop (fonte 2) e pop seguinte (fonte 3); em cinza o blend replicado e, abaixo de cada traço, a diferença correto menos replicado, também colorida pelo pop que a gera" style="width:1140px; height:700px; background:#ffffff; border-radius:12px; object-fit:contain">
+    <div style="display:flex; flex-direction:column; gap:24px; flex:1">
+      <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:26px; line-height:1.45; color:#4a5568">Cada pulso tem a cor do pop que o gerou. <span style="color:#14213d"><b>Cinza</b></span>: onde B o coloca (replicado). <span style="color:#14213d"><b>Embaixo</b></span>: a diferença, na cor do pop que a gera — o que o TSR com B não remove.</p>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; font-weight:600; color:#d62728">P0: zero · P−1: &lt; 1 ms</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4a5568">Fonte 1 é a referência. Do P−1 só sobram eventos profundos, de moveout quase plano.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; font-weight:600; color:#2ca02c">P+1: cresce com o offset</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4a5568">10 m in-line e 60 m cross-line: pequeno em 0 m, do tamanho do evento em ~1 km.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px">
+        <h3 style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:30px; font-weight:600; color:#1f77b4">P+2: forte já em 0 m</h3>
+        <p style="font-family:'IBM Plex Sans', Arial, sans-serif; font-size:24px; line-height:1.4; color:#4a5568">120 m cross-line muda a distância mesmo na vertical do nó.</p>
+      </div>
+    </div>
+  </div>
+  <aside>Corte de 10 s, cada pulso colorido pelo pop de origem: vermelho é o tiro da fonte 1 (referência), marrom a cauda do pop anterior (fonte 6), verde o próximo pop (fonte 2, disparado em 4,32 s) e azul o pop seguinte (fonte 3, disparado em 8,64 s). A faixa cinza larga é o blend replicado, onde o pente B supõe que cada pulso está. Embaixo de cada traço, a diferença entre correto e replicado, também colorida pelo pop que a gera: é exatamente o resíduo que o TSR com B deixa. A fonte 1 tem diferença zero por construção. As duas marquinhas marrons em 0,48 s e 1,88 s são os eventos profundos do P−1 (4,8 e 6,2 s menos 4,32 s); ele está a 300 m cross-line, mas esses eventos são rápidos e de moveout quase plano, então o atraso extra é menor que 1 ms. Em 0,48 s o evento marrom cai em cima do evento raso da fonte 1, por isso parece diferença da fonte 1. O P+2 já tem diferença grande em offset zero porque está 120 m cross-line: perto da vertical o atraso é Δt ≈ r²/(2v²t₀), cerca de 7 ms no evento raso. O P+1, a 60 m cross-line, tem diferença pequena em zero e cresce com o offset, quando o termo de primeira ordem (x/r)·Δx/v passa a dominar.</aside>
+</section>

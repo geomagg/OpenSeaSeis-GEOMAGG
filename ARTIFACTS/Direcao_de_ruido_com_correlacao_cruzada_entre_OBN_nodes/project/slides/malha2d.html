@@ -1,0 +1,11 @@
+<section id="malha2d">
+<p class="eyebrow">Da malha à direção</p>
+<h2>Com muitos pares, o lag vira um problema linear na vagarosidade</h2>
+<p class="formula rise" style="margin-top:56px;width:1300px">τ<sub>ij</sub> = s · (r<sub>j</sub> − r<sub>i</sub>) &nbsp;→&nbsp; resolver s = (s<sub>x</sub>, s<sub>y</sub>)</p>
+<div class="cards">
+<div class="card rise d1"><h3>Um par</h3><p>Uma equação, duas incógnitas: só cos θ, com ambiguidade de lado e sem v.</p></div>
+<div class="card rise d2"><h3>3 ou mais nodes</h3><p>Não colineares: o vetor s fica determinado. Azimute = atan2(−s<sub>x</sub>, −s<sub>y</sub>); v = 1/|s|.</p></div>
+<div class="card rise d3"><h3>A malha toda</h3><p>Centenas de pares em mínimos quadrados, com remoção de outliers (cycle skip).</p></div>
+</div>
+<aside>O sinal negativo no atan2 é porque s aponta para onde a onda vai, e o azimute que queremos é de onde ela vem. A velocidade aparente já ajuda a classificar a onda.</aside>
+</section>

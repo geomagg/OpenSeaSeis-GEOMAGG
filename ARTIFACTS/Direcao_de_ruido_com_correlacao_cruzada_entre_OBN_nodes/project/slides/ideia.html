@@ -1,0 +1,34 @@
+<section id="ideia">
+<p class="eyebrow">A ideia</p>
+<h2>O lag entre dois nodes é uma diferença de tempo de chegada</h2>
+<div class="row">
+<div class="col" style="justify-content:center">
+<p class="formula rise">τ = d · cos θ / v</p>
+<p class="rise d1">O pico da correlação cruzada entre A e B cai no atraso τ que a frente de onda leva para ir de um node ao outro.</p>
+<p class="rise d2">Com <b>um único par</b> você mede só cos θ: o lado é ambíguo e a velocidade v fica desconhecida.</p>
+</div>
+<svg aria-label="Dois nodes A e B separados por d; frentes de onda planas chegam com ângulo theta; a distância extra percorrida até A é d cos theta" viewBox="0 0 800 640" width="680" height="544">
+<line x1="426" y1="160" x2="719" y2="578" stroke="#E07A2F" stroke-width="4"/>
+<line x1="252" y1="270" x2="470" y2="580" stroke="#E07A2F" stroke-width="3" opacity="0.5"/>
+<line x1="20" y1="295" x2="219" y2="578" stroke="#E07A2F" stroke-width="3" opacity="0.5"/>
+<line x1="485" y1="245" x2="150" y2="480" stroke="#14213D" stroke-width="3" stroke-dasharray="10 8"/>
+<line x1="150" y1="520" x2="650" y2="520" stroke="#4A5568" stroke-width="2"/>
+<line x1="150" y1="508" x2="150" y2="532" stroke="#4A5568" stroke-width="2"/>
+<line x1="650" y1="508" x2="650" y2="532" stroke="#4A5568" stroke-width="2"/>
+<text x="400" y="565" font-family="Inter, Arial" font-size="28" fill="#4A5568" text-anchor="middle">d</text>
+<polygon points="128,452 172,452 150,488" fill="#14213D"/>
+<polygon points="628,452 672,452 650,488" fill="#14213D"/>
+<text x="150" y="438" font-family="Space Grotesk, Verdana" font-size="32" font-weight="700" fill="#14213D" text-anchor="middle">A</text>
+<text x="650" y="438" font-family="Space Grotesk, Verdana" font-size="32" font-weight="700" fill="#14213D" text-anchor="middle">B</text>
+<text x="250" y="330" font-family="Inter, Arial" font-size="26" fill="#14213D" transform="rotate(-35 250 330)">d·cos θ = v·τ</text>
+<line x1="780" y1="80" x2="650" y2="171" stroke="#B35A14" stroke-width="5"/>
+<polygon points="634,182 668,150 676,178" fill="#B35A14"/>
+<text x="560" y="70" font-family="Inter, Arial" font-size="26" fill="#B35A14">ruído chegando</text>
+<text x="520" y="215" font-family="Inter, Arial" font-size="24" fill="#B35A14">frente de onda</text>
+<line x1="150" y1="480" x2="650" y2="480" stroke="#4A5568" stroke-width="1.5" stroke-dasharray="4 6"/>
+<path d="M 250 480 A 100 100 0 0 0 232 423" fill="none" stroke="#4A5568" stroke-width="2"/>
+<text x="262" y="465" font-family="Inter, Arial" font-size="28" fill="#4A5568">θ</text>
+</svg>
+</div>
+<aside>A onda chega primeiro em B e depois em A. A distância extra é d·cos θ, percorrida à velocidade v. O pico da correlação mede esse τ. Um par sozinho não resolve o lado nem a velocidade.</aside>
+</section>

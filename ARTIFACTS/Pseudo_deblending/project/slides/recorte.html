@@ -1,0 +1,6 @@
+<section id="recorte" data-transition="fade">
+<h2>Pseudo-deblending: recortar em cada disparo</h2>
+<img class="fig" src="/_blob/9f0ed50970ff85de0e31eebdbacc23ac" alt="O registro contínuo recortado em três janelas, cada uma começando no disparo de um tiro; em cada janela o próprio tiro aparece em t = 0 e os vizinhos aparecem como cauda do anterior e início do seguinte" style="height:700px">
+<p class="foot">Cada tiro fica no lugar certo. Os vizinhos continuam dentro da janela: é o blending noise.</p>
+<aside>O pseudo-deblending é só isso: cortar o registro contínuo em janelas que começam no tempo de disparo de cada tiro. Na janela A, o tiro A fica no lugar certo, em t igual a zero, mas o início do tiro B entra no fim da janela. Na janela B entram a cauda do tiro A e o início do tiro C. Na janela C, a cauda do tiro B. Nada foi separado; o dado só foi realinhado.</aside>
+</section>

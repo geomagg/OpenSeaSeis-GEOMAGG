@@ -1,0 +1,22 @@
+<section id="m2-equacoes" data-transition="fade" style="background:#f6f5f0;color:#18232d;font-family:'IBM Plex Sans', Arial, sans-serif;padding:96px 128px 128px;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;letter-spacing:2px;text-transform:uppercase;color:#c2410c">Method 2 · time window + phase shift</p>
+<h2 style="font-family:'Source Serif 4', Georgia, serif;font-size:60px;font-weight:600;line-height:1.1">Separate by arrival time before the f–c image</h2>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:34px;font-weight:600;color:#18232d">f–c image (Park et al., 1998)</h3>
+<img src="/_blob/f9eef5d62d30312dfaad5ff19ba9691b" alt="E(f,c) = 1/N times the modulus of the sum over x of O(f,x)/|O(f,x)| times exp(i 2 pi f x / c)" style="width:600px;height:122px;object-fit:contain">
+<p style="font-size:28px;line-height:1.4;color:#3f4b55">Phase only: traces in phase at the right velocity sum to E → 1. Aliasing below c = 2Δx·f.</p>
+</div>
+<div style="background:#ffffff;border:1px solid #dcd9cf;border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<h3 style="font-size:34px;font-weight:600;color:#18232d">Time weight, before the FFT</h3>
+<img src="/_blob/4cb4bb2240118002a9cde8aaaa6d307e" alt="slow-window weight = 1/2 + 1/2 tanh((t - (x/v_cut + tau))/delta); fast window = 1 - slow" style="width:700px;height:63px;object-fit:contain">
+<p style="font-size:28px;line-height:1.4;color:#3f4b55">v_cut = 1200 m/s, between the group velocities (1270 and 470); margin τ = 2 s; taper δ = 0.5 s.</p>
+</div>
+</div>
+<div style="background:#fbe9df;border-radius:16px;padding:32px 40px">
+<p style="font-size:30px;line-height:1.4"><b>Alias test:</b> a real fast branch appears in the <b>fast</b> window. An alias of a slow wave has a high velocity, but its energy arrives late and falls in the <b>slow</b> window.</p>
+</div>
+<aside>Decimating the traces is not enough to identify aliases: an alias at Δx = 500 m with m = 1 coincides with the m = 2 alias at Δx = 1000 m. The window test uses the arrival time, which an alias cannot mimic. In SeaView: f-c Dispersion plugin, "Time window" option.</aside>
+</section>

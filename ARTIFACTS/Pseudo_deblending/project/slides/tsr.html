@@ -1,0 +1,15 @@
+<section id="tsr" data-transition="fade">
+<h2>O TSR é pseudo-deblending + inversão do pente</h2>
+<p class="body">Se todos os tiros tiverem a mesma resposta (Pₖ = P, fonte coincidente), Γ vira o escalar B = Σₖ e^(−iωtₖ):</p>
+<table class="t">
+<tr><th style="width:30%;text-align:left">passo</th><th style="width:30%;text-align:left">operação</th><th style="width:40%;text-align:left">no TSR</th></tr>
+<tr><td>soma das janelas do pseudo-deblending</td><td>P_bl · B*</td><td>correlação com B(1/Z)</td></tr>
+<tr style="background:#EFEBE2"><td>inversão</td><td>÷ (B B* + ε)</td><td>inverso da autocorrelação (WLI)</td></tr>
+<tr><td>resultado</td><td>P_bl / B</td><td>divisão pelo pente</td></tr>
+</table>
+<div class="row">
+<div class="card blue"><h3 class="blue">Por que funciona aí</h3><p class="body">A hipótese reduz N incógnitas a uma: o sistema fecha.</p></div>
+<div class="card red"><h3 class="red">Por que falha no dado real</h3><p class="body">Cada pop sai de outra posição: Pₖ ≠ P, e o resíduo cai nos notches do pente.</p></div>
+</div>
+<aside>A ligação com o TSR. Se se supõe que todos os tiros têm a mesma resposta, como se fossem disparados do mesmo ponto, o vetor Γ colapsa num escalar, o pente B. A multiplicação por B conjugado, que é a correlação com o pente, soma todas as janelas do pseudo-deblending num traço só. O TSR acrescenta a divisão pela autocorrelação do pente, com prewhitening, e o resultado é a divisão por B. Isso só fecha porque a hipótese reduz as incógnitas a uma. No dado real, cada pop sai de outra posição, e a hipótese não vale.</aside>
+</section>

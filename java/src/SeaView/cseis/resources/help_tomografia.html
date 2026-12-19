@@ -1,0 +1,110 @@
+<html>
+<head><title>Tomografia - ajuda</title></head>
+<body style="font-family: sans-serif; margin: 10px;">
+
+<h2>Tomografia da onda de Scholte (ruído ambiente)</h2>
+<p>Caminho para passar da inversão 1D de uma linha (Dispersão f-c &gt; Inverter Vs) para um Vs(x, y, z):</p>
+<ol>
+<li><b>Seleção de OBNs e linhas (subarranjos)</b>: escolher os nodes que entram em cada subarranjo. <i>Disponível.</i></li>
+<li><b>Correlação dos pares e supergather</b>: interferometria de todos os pares do subarranjo; as correlações, empilhadas por classe de distância, formam o supergather, onde a Scholte e a onda guiada se separam no FK e a curva de referência é picada no f-c. <i>Disponível.</i></li>
+<li><b>Pick automático da Scholte nos pares</b>: filtro casado de fase com a curva de referência do supergather (isola a Scholte em cada par) e velocidade de fase pelos cruzamentos de zero do J0. <i>Disponível.</i></li>
+<li><b>QC dos picks dos pares</b>: rever e descartar picks ruins. <i>Disponível.</i></li>
+<li>Inversão de cada curva para Vs, com o mesmo método da Dispersão f-c, e montagem do modelo pseudo-3D.</li>
+</ol>
+
+<h3>1. Seleção de OBNs e linhas</h3>
+<p>Menu <b>Tomografia &gt; Seleção de OBNs e linhas (subarranjos)...</b></p>
+<ul>
+<li><b>Pasta das linhas:</b> uma pasta com um <tt>.cseis</tt> por linha e um traço por node (por exemplo <tt>DATA/OBN</tt>). <b>Ler pasta</b> lê só os headers, então é rápido.
+  <ul>
+  <li>Linha de cada arquivo: header <tt>linenum</tt>; senão <tt>obn_id</tt>/10000; senão os dígitos depois de "L" no nome do arquivo (<tt>L1281.cseis</tt> &rarr; 1281).</li>
+  <li>Node: header <tt>rcv</tt>; senão <tt>obn_id</tt> % 10000; senão o número do traço. Coordenadas: <tt>rec_x</tt>, <tt>rec_y</tt>.</li>
+  </ul></li>
+<li><b>Avisos</b> (em vermelho na tabela e linha tracejada no mapa):
+  <ul>
+  <li><i>é link para ...: os dados são da Lnnnn</i>: o arquivo da linha é um link para a pasta de outra linha.</li>
+  <li><i>coordenadas iguais às da Lnnnn</i>: duas linhas com os mesmos nodes nas mesmas posições. Provavelmente uma delas tem os dados (ou os headers) da outra.</li>
+  <li><i>linha em mais de um arquivo</i>, <i>mais de uma linha no arquivo</i>.</li>
+  </ul>
+  Confira essas linhas antes de usá-las.</li>
+<li><b>Subarranjo:</b> conjunto de nodes com nome e cor. <b>Novo</b> cria um, e o combo escolhe o subarranjo atual. <b>Renomear</b>, <b>Cor</b>, <b>Esvaziar</b> e <b>Apagar</b> agem sobre o atual. Um node pode estar em mais de um subarranjo (blocos com superposição).</li>
+<li><b>Tabela de linhas:</b> a coluna <i>Usar</i> põe ou tira a linha inteira do subarranjo atual. <i>Nodes</i> mostra quantos nodes da linha estão nele ("12 de 30"). Selecionar linhas na tabela as destaca no mapa.</li>
+<li><b>Mapa:</b>
+  <ul>
+  <li>arrastar com o botão esquerdo: o subarranjo atual passa a ser os nodes do retângulo;</li>
+  <li><b>Ctrl</b> + arrastar soma ao subarranjo atual; <b>Shift</b> + arrastar tira dele;</li>
+  <li>clique num node: liga/desliga só esse node;</li>
+  <li>roda do mouse: zoom; botão direito arrastando: move; <b>Enquadrar</b>: mostra tudo;</li>
+  <li>parar o mouse sobre um node mostra linha, rcv, coordenadas e os subarranjos dele.</li>
+  </ul>
+  Nodes do subarranjo atual ficam cheios na cor dele, com o contorno tracejado. Os outros subarranjos aparecem como áreas com contorno contínuo, e os seus nodes com borda colorida.</li>
+<li><b>Resumo</b> do subarranjo atual: número de nodes e linhas, <b>abertura</b> (maior distância entre dois nodes), espaçamento típico (mediana da distância ao vizinho mais próximo) e número de pares.</li>
+<li><b>Salvar / Abrir:</b> arquivo de texto com a pasta das linhas e, para cada subarranjo, nome, cor e uma linha por node (linha, rcv, x, y, arquivo, traço). Ao abrir, a pasta é lida de novo. A janela reabre o último arquivo usado.</li>
+</ul>
+
+<h3>Como escolher um subarranjo</h3>
+<ul>
+<li><b>Abertura &times; frequência:</b> o comprimento de onda útil vai até ~metade da abertura (veja as dicas de picks na ajuda da Dispersão f-c). Com 11 km de abertura, &lambda; &le; ~5,5 km. Subarranjos menores dão mais resolução lateral, mas perdem as frequências baixas, que são as que enxergam fundo.</li>
+<li><b>Espaçamento:</b> limita a frequência alta (aliasing c = 2&middot;&Delta;x&middot;f). Com ~500 m entre nodes, c = 500 m/s já sofre alias acima de 0,5 Hz.</li>
+<li><b>Superposição:</b> blocos que se sobrepõem em ~50% dão um mapa mais contínuo depois da interpolação.</li>
+<li><b>Lâmina d'água:</b> a inversão usa uma lâmina por subarranjo. Evite misturar regiões com profundidades muito diferentes.</li>
+</ul>
+
+<h3>2. Correlação dos pares e supergather</h3>
+<p><b>Tomografia &gt; Correlação dos pares e supergather...</b> lê o arquivo de subarranjos (o último salvo vem aberto), o subarranjo escolhido e os traços dos nodes.</p>
+<ul>
+<li><b>Tempo comum:</b> os arquivos das linhas não têm tempo absoluto (time_samp1 = 0); supõe-se que todas as linhas começam juntas. Em LIBRA isso foi conferido em L1321 &times; L1341: a correlação entre as linhas é forte e some quando um traço é deslocado de 60 s. Linhas com durações diferentes (5 h e 6,7 h) usam só o trecho comum desde o início, com aviso.</li>
+<li><b>Correlação:</b> mesmo pré-processamento da Interferometria (janela, banda, one-bit ou média móvel, branqueamento), em todos os pares A-B. Lag &gt; 0: a onda vai de A para B. Janelas em que um dos nodes está zerado ficam de fora.</li>
+<li><b>Supergather:</b> a soma dos dois lados C(t)+C(&minus;t) de cada par, empilhada (média) em classes de distância de largura &Delta;x. Todas as classes de 0 até a maior distância viram traços (cabeçalhos <code>offset</code>, <code>fold</code>, <code>interp</code>), para o FK ter offset regular. Com linhas regulares as distâncias se agrupam a cada ~500 m: a opção <i>Preencher classes vazias</i> interpola entre as classes vizinhas (fold = 0, interp = 1), só em buracos de até 600 m (editável); buracos maiores ficam zerados, porque interpolar através de km inventa eventos. Subarranjos com poucos nodes (p.ex. 5 nodes = 10 pares) não dão um supergather útil: use blocos de várias linhas vizinhas. Para o f-c, as classes interpoladas não trazem informação nova.</li>
+<li><b>Mistura de azimutes:</b> o supergather supõe meio ~1D dentro do subarranjo. Se a Scholte variar muito no bloco, use blocos menores.</li>
+<li><b>QC por par:</b> SNR = máximo da correlação na janela de sinal (d/c máx &minus; folga ... d/c mín + folga) / RMS depois da janela; assimetria A = (E+ &minus; E&minus;)/(E+ + E&minus;) (campo difuso: A ~ 0).</li>
+</ul>
+<p><b>Saída</b> (pasta <code>TOMO/&lt;subarranjo&gt;</code> ao lado das linhas):</p>
+<ul>
+<li><code>supergather.cseis</code> &mdash; abre sozinho no SeaView ao terminar;</li>
+<li><code>pares_soma.cseis</code> &mdash; uma correlação por par (lados somados), em ordem de distância; cabeçalhos line_a, rcv_a, line_b, rcv_b, sou_x/y (A), rec_x/y (B), cmp_x/y, offset, azim, snr, asym, nwin;</li>
+<li><code>pares.cseis</code> &mdash; o mesmo com os dois lados (lag 0 no meio do traço, <code>delay_time</code> = &minus;lag máximo);</li>
+<li><code>pares.txt</code> &mdash; tabela dos pares com o QC; <code>parametros.txt</code> &mdash; parâmetros usados.</li>
+</ul>
+<p><b>No supergather:</b> Plugins &gt; FK para separar a Scholte (mutar acima da linha) da onda guiada, e Dispersão f-c para picar a curva de referência da Scholte (use o cabeçalho <code>offset</code>). Essa curva vai guiar a separação e o pick em cada par no próximo passo.</p>
+
+<h3>3. Pick automático da Scholte nos pares</h3>
+<p><b>Antes:</b> no supergather (de preferência depois do FK, mantendo a Scholte), abra <b>Plugins &gt; Dispersão f-c</b> com o cabeçalho <code>offset</code>, pique o modo fundamental da Scholte e use <b>Exportar CSV...</b> gravando <code>referencia.csv</code> na pasta do subarranjo (<code>TOMO/&lt;subarranjo&gt;</code>). A janela de pick já procura esse arquivo.</p>
+<p><b>Método</b>, para cada par de <code>pares.cseis</code>:</p>
+<ol>
+<li>Soma dos dois lados da correlação, s(t) = C(t) + C(&minus;t).</li>
+<li><b>Filtro casado de fase</b> (opcional, recomendado): multiplica o espectro por exp(+i&middot;2&pi;f&middot;r/c<sub>ref</sub>(f)). A Scholte que segue a referência é &ldquo;desdispersada&rdquo; e fica perto de t = 0; só |t| &le; janela é mantido, o que tira a onda guiada (mais rápida, cai em tempos negativos) e o ruído tardio. Depois a fase é devolvida (arquivo <code>pares_filtrados.cseis</code>).</li>
+<li>A parte real do espectro do par segue J<sub>0</sub>(2&pi;f&middot;r/c) (campo difuso; Aki 1957, Ekström et al. 2009). Em cada <b>cruzamento de zero</b> f<sub>n</sub>: c = 2&pi;f<sub>n</sub>&middot;r / z<sub>m</sub>, com z<sub>m</sub> o m-ésimo zero de J<sub>0</sub>. Há um valor de c para cada m (ambiguidade); o ramo escolhido é o mais perto da curva de referência.</li>
+<li>Picks a mais que a tolerância da referência, com r &lt; (r/&lambda; mínimo)&middot;&lambda; ou fora da faixa da referência são descartados. Os picks aceitos de cada par são interpolados (sem extrapolar) numa grade regular de frequência.</li>
+</ol>
+<p><b>Saída</b> na mesma pasta: <code>dispersao_pares.txt</code> (um par por linha: nodes, coordenadas, distância, azimute, SNR e c em cada frequência da grade, NaN = sem valor; a 2ª linha é a referência), <code>picks_pares.txt</code> (cada cruzamento aceito, com o zero de J<sub>0</sub> usado e r/&lambda;) e <code>pares_filtrados.cseis</code>.</p>
+<p><b>Cuidados:</b></p>
+<ul>
+<li>Pares mais curtos que ~1 comprimento de onda não têm cruzamentos na faixa: é normal (em LIBRA, a 0,2&ndash;0,35 Hz, &lambda; ~ 2&ndash;5 km).</li>
+<li>O filtro casado e a escolha do ramo usam a referência: uma referência errada puxa os picks para ela. Confira no QC se os pares mostram variação real (espalhamento em torno da referência) e se a referência está boa na faixa toda. A tolerância limita o quanto um par pode se afastar.</li>
+<li>Janela do filtro casado: estreita demais corta a Scholte quando a velocidade real difere da referência (atraso r&middot;|1/c &minus; 1/c<sub>ref</sub>|); larga demais deixa a onda guiada. 5 s é um começo para pares até ~10 km.</li>
+</ul>
+
+<h3>4. QC dos picks dos pares</h3>
+<p><b>Tomografia &gt; QC dos picks dos pares...</b> abre o <code>dispersao_pares.txt</code> da pasta do subarranjo.</p>
+<ul>
+<li><b>Curvas:</b> cada par em cinza, a referência em vermelho e a mediana dos pares em preto tracejado; valores descartados = x vermelho; par selecionado em azul. Clique = seleciona o par; arrastar = descarta os valores dentro do retângulo (Shift + arrastar = restaura); Ctrl + clique = liga/desliga um valor.</li>
+<li><b>c/c_ref × distância</b> na frequência escolhida, com as distâncias de 1, 2 e 3 &lambda;: valores de pares curtos costumam espalhar mais.</li>
+<li><b>Mapa</b> dos pares coloridos por c/c_ref &minus; 1 (vermelho = mais lento que a referência, azul = mais rápido). Numa linha só os caminhos se sobrepõem; com subarranjos 2D o mapa já mostra a variação lateral.</li>
+<li><b>Filtros automáticos:</b> desvio máximo da referência, N &times; MAD da mediana em cada frequência, r/&lambda; mínimo, SNR mínimo e número mínimo de valores por par.</li>
+<li><b>Tabela:</b> desmarque &ldquo;Usar&rdquo; ou use Descartar par.</li>
+<li><b>Salvar QC</b> grava <code>dispersao_pares_qc.txt</code> (valores descartados = NaN, pares descartados com status &ldquo;descartado&rdquo;) &mdash; a entrada da tomografia &mdash; e <code>qc_estado.txt</code>, que é relido quando a pasta é aberta de novo.</li>
+</ul>
+
+<h3>5. Seção ao longo da linha: c(x, f) e Vs(x, z)</h3>
+<p><b>Tomografia &gt; Seção ao longo da linha...</b> usa os pares de um subarranjo que é uma linha (lê <code>dispersao_pares_qc.txt</code>; sem QC salvo, <code>dispersao_pares.txt</code>) e o <b>modelo inicial</b> = CSV salvo pela janela Inverter Vs (lâmina d'água, camadas, Vp, densidade e o Vs 1D da linha).</p>
+<ol>
+<li><b>Eixo:</b> os nodes são projetados na direção principal; x = 0 no primeiro node (menor linha/receptor). Os triângulos no topo das seções marcam os nodes.</li>
+<li><b>Tomografia c(x, f)</b> (cada frequência separada): a linha é dividida em células; o tempo de fase de um par, r/c, é a soma de comprimento &times; vagarosidade das células entre os dois nodes. Mínimos quadrados com <i>erro dos dados</i> (peso), <i>suavização</i> (curvatura entre células vizinhas) e <i>amortecimento</i> (distância à referência). Células com menos pares que o mínimo ficam em branco. A barra mostra o RMS dos tempos com a referência e com a tomografia.</li>
+<li><b>Inverter Vs nas células:</b> a curva c(f) de cada célula é invertida (mesmo método da Dispersão f-c), partindo do Vs 1D; Vp, densidade e camadas ficam fixos.</li>
+</ol>
+<p><b>Leitura:</b> clique numa célula para ver a curva (pontos = tomografia, número = pares; vermelho = modelo da célula; cinza = referência) e o perfil Vs(z) comparado ao 1D. Na seção Vs, a parte esmaecida está abaixo de &lambda;<sub>máx</sub>/2 da célula (pouca sensibilidade). A cor &ldquo;Vs &minus; Vs 1D&rdquo; destaca a variação lateral.</p>
+<p><b>Cuidados:</b> com pares só ao longo da linha, a resolução lateral é da ordem do comprimento de onda (vários km nas frequências baixas) e as pontas da linha têm menos pares. Se o modelo não ajusta as frequências mais baixas (curva vermelha abaixo dos pontos), o modelo inicial é raso ou o Vp é baixo demais para o Vs necessário (Vs &lt; Vp/1,2): gere na janela Inverter Vs um modelo mais profundo e/ou com Vp na base maior, salve o CSV e rode de novo.</p>
+<p><b>Salvar resultados</b> grava <code>secao_c.txt</code> e <code>secao_vs.txt</code> (com coordenadas UTM de cada célula); <b>Salvar PNG</b> grava a figura.</p>
+</body>
+</html>

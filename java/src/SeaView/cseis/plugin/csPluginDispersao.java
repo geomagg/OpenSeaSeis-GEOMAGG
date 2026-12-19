@@ -50,13 +50,8 @@ public class csPluginDispersao implements csISeaViewPlugin {
     if( ctx.getHeaderIndex( myOffHdr ) < 0 ) myOffHdr = names[0];
 
     // lag 0: from the VSG title ("lag 0 em ... ms"); VSG with both sides summed starts at lag 0
-    double lag0ms = csDispersionFC.lag0FromTitle( ctx.getTitle() );
-    boolean summedVsg = ctx.getTitle() != null && ctx.getTitle().contains( "lados somados" );
-    // VSG written by the SeaSeis module INTERFEROMETRIA: headers lag0_ms and xc_sides
-    int ihLag0 = ctx.getHeaderIndex( "lag0_ms" ), ihSides = ctx.getHeaderIndex( "xc_sides" );
-    if( ihLag0 >= 0 ) lag0ms = buf.headerValues( 0 )[ihLag0].doubleValue();
-    if( ihSides >= 0 && buf.headerValues( 0 )[ihSides].intValue() == 1 ) summedVsg = true;
-    if( lag0ms < 0 ) lag0ms = 0;
+    double lag0ms = lag0Ms( ctx );
+    boolean summedVsg = isSummed( ctx );
     if( myParams.fmax <= 0 || myParams.fmax > 0.5 / dt ) myParams.fmax = Math.min( 2.5, 0.5 / dt );
 
     JComboBox<String> comboOff = new JComboBox<String>( names );
@@ -151,6 +146,19 @@ public class csPluginDispersao implements csISeaViewPlugin {
     }
   }
 
+  /** Lag 0 [ms] of the VSG in the active pane: header lag0_ms (SeaSeis module INTERFEROMETRIA) or pane title; 0 if unknown */
+  static double lag0Ms( csIPluginContext ctx ) {
+    int ih = ctx.getHeaderIndex( "lag0_ms" );
+    double v = ih >= 0 ? ctx.getTraceBuffer().headerValues( 0 )[ih].doubleValue() : csDispersionFC.lag0FromTitle( ctx.getTitle() );
+    return Math.max( 0, v );
+  }
+  /** true if the VSG in the active pane has only lags >= 0 (both sides summed) */
+  static boolean isSummed( csIPluginContext ctx ) {
+    int ih = ctx.getHeaderIndex( "xc_sides" );
+    if( ih >= 0 && ctx.getTraceBuffer().headerValues( 0 )[ih].intValue() == 1 ) return true;
+    return ctx.getTitle() != null && ctx.getTitle().contains( "lados somados" );
+  }
+
   static csDispersionFC.Params copyParams( csDispersionFC.Params a ) {
     csDispersionFC.Params b = new csDispersionFC.Params();
     b.lag0 = a.lag0; b.side = a.side; b.oneSided = a.oneSided; b.tmax = a.tmax; b.fmin = a.fmin; b.fmax = a.fmax;
@@ -188,11 +196,11 @@ public class csPluginDispersao implements csISeaViewPlugin {
     f.setVisible( true );
   }
 
-  private static double num( JTextField t ) { return Double.parseDouble( t.getText().trim().replace( ',', '.' ) ); }
+  static double num( JTextField t ) { return Double.parseDouble( t.getText().trim().replace( ',', '.' ) ); }
   private static void error( csIPluginContext ctx, String text ) {
     JOptionPane.showMessageDialog( ctx.getParentFrame(), text, "Dispersão f-c", JOptionPane.ERROR_MESSAGE );
   }
-  private static int addRow( JPanel p, int row, String label, JComponent c1, JComponent c2, JComponent c3 ) {
+  static int addRow( JPanel p, int row, String label, JComponent c1, JComponent c2, JComponent c3 ) {
     GridBagConstraints g = new GridBagConstraints();
     g.insets = new Insets( 3, 4, 3, 4 );
     g.anchor = GridBagConstraints.WEST;

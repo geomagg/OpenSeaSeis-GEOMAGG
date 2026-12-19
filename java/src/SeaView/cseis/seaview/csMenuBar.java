@@ -109,6 +109,7 @@ public class csMenuBar extends JMenuBar {
   private JMenuItem menuHelpInterf;
   private JMenuItem menuHelpSpec;
   private JMenuItem menuHelpDisp;  
+  private JMenuItem menuHelpFK;  
   private JMenuItem menuImage;
   private JMenuItem menuImageAs;
 
@@ -223,6 +224,7 @@ public class csMenuBar extends JMenuBar {
     menuHelpSpec = new JMenuItem("Espectrograma...");
     menuHelpInterf = new JMenuItem("Interferometria (VSG) e assimetria...");
     menuHelpDisp = new JMenuItem("Dispersão f-c (phase-shift)...");
+    menuHelpFK = new JMenuItem("FK e velocidade x período (VSG)...");
     menuHelpDifusividade = new JMenuItem("Difusividade do campo (SPAC, f-k, simetria, atrasos)...");   
 
     menuHighlight    = new JCheckBoxMenuItem("Highlight trace", false);
@@ -344,6 +346,7 @@ public class csMenuBar extends JMenuBar {
     menuHelp.add(menuHelpSpec);
     menuHelp.add(menuHelpInterf);
     menuHelp.add(menuHelpDisp);
+    menuHelp.add(menuHelpFK);
     menuHelp.add(menuHelpDifusividade);
     menuHelp.addSeparator();
     menuHelp.add(menuAbout);
@@ -735,6 +738,7 @@ public class csMenuBar extends JMenuBar {
     menuHelpSpec.addActionListener( e -> cseis.plugin.csClockHelp.showEspectrograma( mySeaView ) );
     menuHelpInterf.addActionListener( e -> cseis.plugin.csClockHelp.showInterferometria( mySeaView ) );
     menuHelpDisp.addActionListener( e -> cseis.plugin.csClockHelp.showDispersao( mySeaView ) );
+    menuHelpFK.addActionListener( e -> cseis.plugin.csClockHelp.showFK( mySeaView ) );
     menuHelpDifusividade.addActionListener( e -> cseis.plugin.csClockHelp.showDifusividade( mySeaView ) );
     menuAbout.addActionListener( new ActionListener() {
       @Override

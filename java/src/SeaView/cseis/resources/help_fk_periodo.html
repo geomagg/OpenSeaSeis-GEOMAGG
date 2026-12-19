@@ -1,0 +1,60 @@
+<html>
+<head><title>FK e velocidade x período - ajuda</title></head>
+<body style="font-family: sans-serif; font-size: 11pt; margin: 10px">
+<h2>FK e velocidade de fase × período do VSG</h2>
+<p>Menu <b>Plugins &gt; FK e velocidade x período (VSG)...</b>. Rode com o <b>VSG</b> no painel ativo. Ele precisa do
+cabeçalho <tt>offset</tt> = distância à fonte virtual (opção da <i>Interferometria</i>, com <tt>rec_x</tt> e <tt>rec_y</tt>).</p>
+
+<h3>1. Aba FK</h3>
+<p style="margin-left: 30px"><b>P(k,f) = | &Sigma;<sub>x</sub> O(f,x) exp(i 2&pi; k x) | / N</b></p>
+<ul>
+<li>Uma onda com velocidade de fase c aparece em <b>k = f/c</b>. Quanto mais lenta, mais longe do centro.</li>
+<li><b>k &gt; 0:</b> lags positivos (onda saindo da fonte virtual). <b>k &lt; 0:</b> lags negativos. Lados com forças diferentes = ruído vindo mais de uma direção.</li>
+<li>VSG com os lados somados: só aparece k &ge; 0.</li>
+<li>Energia perto de <b>k = 0</b>: chegada quase simultânea em todos os receptores (velocidade aparente muito alta).</li>
+<li>Os offsets não precisam ser regulares.</li>
+<li>Linhas laranja: velocidades mínima e máxima do diálogo. Linhas vermelhas: Nyquist espacial, 1/(2&Delta;x). Perto ou além dela a energia pode ser <i>alias</i>.</li>
+</ul>
+
+<h3>2. Aba Velocidade de fase × período</h3>
+<p>O mesmo cálculo da <i>Dispersão f-c</i> (phase-shift), com T = 1/f no eixo horizontal. E vai de 0 a 1; 1 = todos os traços em fase.</p>
+<ul>
+<li>Abaixo da curva <b>vermelha</b>, c = 2&Delta;x/T, a velocidade é ambígua (aliasing).</li>
+<li>Acima da curva <b>laranja</b>, c = x<sub>max</sub>/T, o comprimento de onda é maior que o offset máximo: a velocidade tem pouca resolução.</li>
+<li>Períodos maiores que ~metade do lag máximo do VSG também têm pouca resolução.</li>
+</ul>
+
+<h3>3. Parâmetros e botões</h3>
+<table border="1" cellpadding="4" cellspacing="0">
+<tr><td><b>Período mín/máx</b></td><td>Faixa das duas abas (no FK, f = 1/T).</td></tr>
+<tr><td><b>Lado</b></td><td>Só para velocidade × período. O FK mostra sempre os dois.</td></tr>
+<tr><td><b>k máx</b></td><td>0 = até o Nyquist espacial.</td></tr>
+<tr><td><b>Igualar a amplitude dos traços</b></td><td>Divide cada traço pelo seu RMS, para os traços próximos não dominarem o FK.</td></tr>
+<tr><td><b>f [Hz] mín / máx</b></td><td>Faixa de frequência <b>mostrada</b> nas duas abas (no período, T = 1/f), dentro da faixa calculada. Enter aplica e <b>Tudo</b> volta à faixa inteira. Não recalcula nada: para calcular outra faixa, mude o Período mín/máx no diálogo.</td></tr>
+<tr><td><b>Normalizar por frequência</b></td><td>Máximo = 1 em cada frequência. Desligue para ver em que frequências está a energia.</td></tr>
+<tr><td><b>Picks</b></td><td>Clique esquerdo marca, direito apaga. O mesmo pick aparece nas duas abas (no FK, do lado k &gt; 0).</td></tr>
+<tr><td><b>Exportar CSV</b></td><td>Curva de dispersão: período, frequência, velocidade e E dos picks e do máximo em cada período.</td></tr>
+</table>
+
+<h3>4. Filtro: Scholte ou onda guiada na água</h3>
+<p>A onda de <b>Scholte</b> é lenta (mais lenta que a água, |k| grande no FK: fica <b>abaixo</b> da linha). A <b>onda guiada na água</b> é rápida (c acima de ~1500 m/s, |k| pequeno: fica <b>acima</b> da linha). A <b>linha</b> vale para k &gt; 0 e k &lt; 0 e aparece em <b>ciano</b> no FK e na velocidade × período (ligue <b>Linha do filtro</b>).</p>
+<ul>
+<li><b>c corte</b>: sem pontos desenhados, a linha é a reta |k| = f/c. O padrão é 1500 m/s, a velocidade da água.</li>
+<li><b>Desenhar linha</b>: no FK, o clique esquerdo põe um ponto e o direito apaga o ponto mais perto. Os pontos são ligados por retas, e depois do primeiro e do último ponto a linha segue com a velocidade daquele ponto. Com um ponto só, é a reta de velocidade que passa por ele. <b>Limpar linha</b> volta para a reta do c corte.</li>
+<li><b>borda</b>: largura da transição suave do filtro, em % do |k| da linha. O padrão é 20%: de -10% a +10%.</li>
+<li><b>Manter</b>:
+  <ul>
+  <li><b>Scholte</b>: muta acima da linha.</li>
+  <li><b>Onda guiada na água</b>: muta abaixo da linha.</li>
+  <li><b>As duas</b>: abre os dois painéis.</li>
+  </ul>
+<b>Filtrar</b> abre o resultado num painel novo, com os mesmos cabeçalhos e limitado à banda de períodos usada. Scholte + onda guiada = o VSG original nessa banda.</li>
+</ul>
+<p><b>Como é feito.</b> Em cada frequência, os traços nos seus offsets (o espaçamento pode ser irregular) são decompostos em ondas planas. A grade de k vai até o Nyquist espacial, 1/(2&Delta;x). A decomposição é por mínimos quadrados esparsos (3 reponderações, como na Radon de alta resolução), o que concentra cada onda no seu k e reduz o vazamento através da linha. No teste sintético, com 40 traços a ~90 m, uma Scholte de 300–450 m/s, um modo de 2000 m/s e corte em 1000 m/s, só 0.1% da energia de cada onda foi para o lado errado.</p>
+<p><b>Limites.</b></p>
+<ul>
+<li>Onde a linha passa do Nyquist espacial (frequências altas com &Delta;x grande), não dá para separar: ali tudo fica na onda guiada. A mensagem diz a partir de que frequência isso acontece.</li>
+<li>Em baixa frequência a resolução em k é 1/abertura. Se os dois modos estão mais perto que isso no FK, eles se misturam.</li>
+</ul>
+</body>
+</html>

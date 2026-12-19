@@ -47,6 +47,7 @@ não é coerente entre receptores, e o VSG fica fraco. Escolha a banda da onda q
 <table border="1" cellpadding="4" cellspacing="0">
 <tr><td><b>Fonte virtual: cabeçalho = valor</b></td><td>Traço de referência (ex.: <tt>rcv = 1</tt>).</td></tr>
 <tr><td><b>Parear pelo cabeçalho</b></td><td>Cada traço é correlacionado com a referência que tem o mesmo valor deste cabeçalho (ex.: <tt>chan</tt>: componente com componente).</td></tr>
+<tr><td><b>Trecho do dado [s]</b></td><td>Usa só este intervalo dos traços, contado da primeira amostra (ex.: 300 a 600). O padrão é o dado inteiro. Serve para comparar períodos ou evitar um trecho ruim. As <i>janelas p/ empilhar</i> são cortadas dentro dele.</td></tr>
 <tr><td><b>Normalização temporal, janela</b></td><td>Veja a seção 2.</td></tr>
 <tr><td><b>Banda, branqueamento</b></td><td>Veja a seção 2.</td></tr>
 <tr><td><b>Lag máximo [s]</b></td><td>Até onde a correlação é guardada. Precisa cobrir a distância máxima dividida pela velocidade mais lenta, mais a duração do pulso (ex.: 11 km / 450 m/s &asymp; 25 s; use 30-40 s).</td></tr>

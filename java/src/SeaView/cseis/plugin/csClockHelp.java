@@ -35,6 +35,9 @@ public class csClockHelp {
   public static void showDispersao( Component parent ) {
     show( parent, "Ajuda - Dispersão f-c (phase-shift)", "help_dispersao.html" );
   }
+  public static void showFK( Component parent ) {
+    show( parent, "Ajuda - FK e velocidade x período do VSG", "help_fk_periodo.html" );
+  }
   public static void showEspectrograma( Component parent ) {
     show( parent, "Ajuda - Espectrograma", "help_espectrograma.html" );
   }

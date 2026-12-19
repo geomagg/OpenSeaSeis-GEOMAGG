@@ -34,6 +34,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
@@ -71,6 +72,7 @@ public final class csDispersionFC {
     public int    nc = 300;
     public double dmin = 0, dmax = 1.0e30;
     public int    timeWindow = WIN_ALL;  // WIN_ALL, WIN_FAST (t < x/vcut + pad) or WIN_SLOW (t > x/vcut + pad)
+    public int    zeroPad = 1;           // extra zero padding of the spectra (finer frequency step, same resolution)
     public double vcut = 1200, pad = 2.0, edge = 0.5;   // [m/s], [s], half-width of the smooth boundary [s]
   }
 
@@ -105,7 +107,7 @@ public final class csDispersionFC {
         + "Se o VSG já tem os lados somados, use lag 0 = 0. Se é de dois lados, o lag 0 fica no meio do traço (ex.: %.4g s).",
         n, p.lag0 * dt, p.lag0, ns, SIDES[p.side], ( ns - 1 ) / 2 * dt ) );
     int nfft = 1;
-    while( nfft < 2 * n ) nfft *= 2;
+    while( nfft < 2 * n * Math.max( 1, p.zeroPad ) ) nfft *= 2;
     double df = 1.0 / ( nfft * dt );
     double fNyq = 0.5 / dt;
     double fmax = Math.min( p.fmax > 0 ? p.fmax : fNyq, fNyq );
@@ -267,23 +269,43 @@ public final class csDispersionFC {
     private final JComboBox<String> myCmap = new JComboBox<String>( COLORMAPS );
     private int[] myLut = colormapLut( "viridis" );
     private final Plot myPlot = new Plot();
+    private final JTextField myFa = new JTextField( 5 ), myFb = new JTextField( 5 );
+    private double myViewA, myViewB;            // frequency range shown [Hz]
+    private double[][] myModelCurve;             // {f[], c[]} of the Vs inversion (null = none)
+    private csInversionVsFrame myInvFrame;
 
     public Frame( Image img, String title, String info ) {
       super( "Dispersão f-c — " + title );
       myImg = img;
       myTitle = title;
       myMax = maxPerFrequency( img );
+      myViewA = fA(); myViewB = fB();
       setDefaultCloseOperation( DISPOSE_ON_CLOSE );
       JLabel lInfo = new JLabel( "<html>" + info + "</html>" );
       lInfo.setBorder( BorderFactory.createEmptyBorder( 3, 8, 3, 8 ) );
       JPanel row1 = new JPanel( new FlowLayout( FlowLayout.LEFT, 6, 1 ) );
       row1.add( myNormF ); row1.add( myShowMax ); row1.add( myShowAlias );
       row1.add( new JLabel( "Cores:" ) ); row1.add( myCmap );
+      JButton bAll = new JButton( "Tudo" );
+      row1.add( new JLabel( "   f [Hz] mín" ) ); row1.add( myFa ); row1.add( new JLabel( "máx" ) ); row1.add( myFb ); row1.add( bAll );
+      myFa.setText( fmt( myViewA ) ); myFb.setText( fmt( myViewB ) );
+      myFa.setToolTipText( "Faixa de frequência mostrada (Enter aplica). Vazio = até o fim do que foi calculado" );
+      myFb.setToolTipText( myFa.getToolTipText() );
+      bAll.setToolTipText( "Volta a mostrar toda a faixa calculada" );
+      java.awt.event.ActionListener apply = e -> {
+        double[] r = viewRange( this, myFa, myFb, fA(), fB() );
+        if( r == null ) return;
+        myViewA = r[0]; myViewB = r[1]; myPlot.myKey = ""; myPlot.repaint();
+      };
+      myFa.addActionListener( apply ); myFb.addActionListener( apply );
+      bAll.addActionListener( e -> { myFa.setText( "" ); myFb.setText( "" ); apply.actionPerformed( e ); } );
       JButton bPng = new JButton( "Salvar PNG..." ), bCsv = new JButton( "Exportar CSV..." ), bClr = new JButton( "Limpar picks" );
+      JButton bInv = new JButton( "Inverter Vs..." );
+      bInv.setToolTipText( "Inverte os picks (modo fundamental de Scholte/Rayleigh) para Vs por camada, com Vp e densidade fixos" );
       JPanel row2 = new JPanel( new FlowLayout( FlowLayout.LEFT, 6, 1 ) );
       JButton bHelp = new JButton( "Ajuda" );
       bHelp.addActionListener( e -> csClockHelp.showDispersao( this ) );
-      row2.add( bHelp ); row2.add( bPng ); row2.add( bCsv ); row2.add( bClr );
+      row2.add( bHelp ); row2.add( bPng ); row2.add( bCsv ); row2.add( bClr ); row2.add( bInv );
       row2.add( new JLabel( "  Clique esquerdo: pick   direito: apaga pick  |" ) );
       row2.add( myCursor );
       JPanel top = new JPanel();
@@ -302,7 +324,20 @@ public final class csDispersionFC {
       bPng.addActionListener( e -> savePng() );
       bCsv.addActionListener( e -> saveCsv() );
       bClr.addActionListener( e -> { myPicks.clear(); myPlot.repaint(); } );
+      bInv.addActionListener( e -> openInversion() );
       pack();
+    }
+
+    private void openInversion() {
+      if( myInvFrame != null && myInvFrame.isDisplayable() ) { myInvFrame.toFront(); return; }
+      if( myPicks.size() < 3 ) {
+        JOptionPane.showMessageDialog( this, "Faça pelo menos 3 picks do modo fundamental (clique esquerdo na imagem) antes de inverter.", "Inversão de Vs", JOptionPane.INFORMATION_MESSAGE );
+        return;
+      }
+      myInvFrame = new csInversionVsFrame( myTitle, () -> new ArrayList<double[]>( myPicks ),
+          c -> { myModelCurve = c; myPlot.repaint(); } );
+      myInvFrame.setLocationRelativeTo( this );
+      myInvFrame.setVisible( true );
     }
 
     double fA() { return myImg.freqs[0]; }
@@ -413,9 +448,9 @@ public final class csDispersionFC {
       }
       int pw() { return Math.max( 20, getWidth() - ML - MR ); }
       int ph() { return Math.max( 20, getHeight() - MT - MB ); }
-      double fAt( int x ) { return fA() + ( x - ML + 0.5 ) / pw() * ( fB() - fA() ); }
+      double fAt( int x ) { return myViewA + ( x - ML + 0.5 ) / pw() * ( myViewB - myViewA ); }
       double cAt( int y ) { return cB() - ( y - MT + 0.5 ) / ph() * ( cB() - cA() ); }
-      int xOf( double f ) { return ML + (int)Math.round( ( f - fA() ) / ( fB() - fA() ) * pw() ); }
+      int xOf( double f ) { return ML + (int)Math.round( Math.max( -1e4, Math.min( 1e4, ( f - myViewA ) / ( myViewB - myViewA ) ) ) * pw() ); }
       int yOf( double c ) { return MT + (int)Math.round( ( cB() - c ) / ( cB() - cA() ) * ph() ); }
       boolean inPlot( int x, int y ) { return x >= ML && x < ML + pw() && y >= MT && y < MT + ph(); }
 
@@ -472,13 +507,22 @@ public final class csDispersionFC {
         if( myShowAlias.isSelected() && myImg.dx > 0 ) {
           g.setColor( new Color( 255, 60, 60 ) );
           g.setStroke( new BasicStroke( 1.5f, BasicStroke.CAP_BUTT, BasicStroke.JOIN_MITER, 10f, new float[]{ 6f, 4f }, 0f ) );
-          g.drawLine( xOf( fA() ), yOf( 2 * myImg.dx * fA() ), xOf( fB() ), yOf( 2 * myImg.dx * fB() ) );
+          g.drawLine( xOf( myViewA ), yOf( 2 * myImg.dx * myViewA ), xOf( myViewB ), yOf( 2 * myImg.dx * myViewB ) );
         }
         if( myShowMax.isSelected() ) {
           g.setColor( Color.white );
           for( int j = 0; j < myImg.freqs.length; j++ ) {
             int x = xOf( myImg.freqs[j] ), y = yOf( myImg.vels[myMax[j]] );
             g.fillOval( x - 2, y - 2, 4, 4 );
+          }
+        }
+        if( myModelCurve != null ) {
+          g.setColor( new Color( 255, 40, 40 ) );
+          g.setStroke( new BasicStroke( 2f ) );
+          double[] mf = myModelCurve[0], mc = myModelCurve[1];
+          for( int i = 1; i < mf.length; i++ ) {
+            if( Double.isNaN( mc[i - 1] ) || Double.isNaN( mc[i] ) ) continue;
+            g.drawLine( xOf( mf[i - 1] ), yOf( mc[i - 1] ), xOf( mf[i] ), yOf( mc[i] ) );
           }
         }
         g.setStroke( new BasicStroke( 1.5f ) );
@@ -491,7 +535,7 @@ public final class csDispersionFC {
         g.setStroke( new BasicStroke( 1f ) );
         g.setColor( Color.darkGray );
         g.drawRect( ML, MT, pw, ph );
-        for( double f : ticks( fA(), fB(), Math.max( 2, pw / 80 ) ) ) {
+        for( double f : ticks( myViewA, myViewB, Math.max( 2, pw / 80 ) ) ) {
           int x = xOf( f );
           g.drawLine( x, MT + ph, x, MT + ph + 4 );
           String s = fmt( f );
@@ -526,6 +570,26 @@ public final class csDispersionFC {
         g.drawString( "E", cbx + 3, MT - 2 );
       }
     }
+  }
+
+  /**
+   * Frequency range typed in a window ("f mín/máx [Hz]"), clipped to [lo, hi]; empty = the end of the data.
+   * Returns null (after a message) when invalid.
+   */
+  static double[] viewRange( java.awt.Component parent, JTextField ta, JTextField tb, double lo, double hi ) {
+    double a, b;
+    try {
+      a = ta.getText().trim().isEmpty() ? lo : Double.parseDouble( ta.getText().trim().replace( ',', '.' ) );
+      b = tb.getText().trim().isEmpty() ? hi : Double.parseDouble( tb.getText().trim().replace( ',', '.' ) );
+    }
+    catch( NumberFormatException e ) { a = b = Double.NaN; }
+    a = Math.max( lo, a ); b = Math.min( hi, b );
+    if( !( b > a ) ) {
+      javax.swing.JOptionPane.showMessageDialog( parent, String.format( Locale.US, "Frequência: mín < máx, dentro de %s a %s Hz (a faixa calculada)", fmt( lo ), fmt( hi ) ), "Frequência", javax.swing.JOptionPane.ERROR_MESSAGE );
+      return null;
+    }
+    ta.setText( fmt( a ) ); tb.setText( fmt( b ) );
+    return new double[]{ a, b };
   }
 
   static double[] ticks( double a, double b, int maxTicks ) {

@@ -39,6 +39,7 @@ largos em baixa frequência (&lambda; grande) e estreitos em alta.</p>
 
 <h3>3. A janela da imagem</h3>
 <ul>
+<li><b>f [Hz] mín / máx:</b> faixa de frequência <b>mostrada</b>, dentro da faixa calculada. Enter aplica e <b>Tudo</b> volta à faixa inteira. Não recalcula: para calcular outra faixa, mude a Frequência no diálogo.</li>
 <li><b>Normalizar por frequência:</b> cada coluna dividida pelo seu máximo. Mostra a curva em todas as frequências, mesmo onde há pouca energia; desligado, mostra onde está a energia.</li>
 <li><b>Máximo por frequência:</b> pontos no pico de cada coluna.</li>
 <li><b>Limite de aliasing:</b> a linha <b>c = 2&middot;&Delta;x&middot;f</b> (&Delta;x = espaçamento típico dos offsets). Abaixo dela, a onda anda mais de meio comprimento de onda entre traços vizinhos e a velocidade fica ambígua.</li>
@@ -46,6 +47,7 @@ largos em baixa frequência (&lambda; grande) e estreitos em alta.</p>
 <li><b>Picks:</b> clique esquerdo marca um ponto, clique direito apaga o mais próximo, e <i>Limpar picks</i> apaga todos.</li>
 <li><b>Exportar CSV...</b> grava os picks e os máximos por frequência (tipo, f, c, E, E máximo), e no arquivo <tt>_matriz.csv</tt> a imagem inteira.</li>
 <li><b>Salvar PNG...</b> grava a imagem.</li>
+<li><b>Inverter Vs...</b> abre a inversão dos picks para Vs (seção 7). A curva calculada pelo modelo invertido aparece em vermelho sobre a imagem.</li>
 </ul>
 
 <h3>4. Alias ou modo superior?</h3>
@@ -79,10 +81,46 @@ suficiente sozinho: um alias de &Delta;x = 500 m com m = 1 coincide com o de m =
 <li><b>Curva só em parte das frequências:</b> limite da banda da Interferometria, do aliasing (linha) ou do lag máximo (aviso em vermelho).</li>
 </ul>
 
+<h3>7. Inversão de Vs (Vp e densidade fixos)</h3>
+<p>Transforma os picks do <b>modo fundamental</b> num perfil de Vs abaixo do fundo do mar. Só o Vs de cada camada é invertido; espessuras, Vp e densidade ficam como estão na tabela.</p>
+<ol>
+<li>Marque os picks do modo fundamental na imagem: a curva mais lenta, de preferência de ponta a ponta na banda útil. Em frequência alta (&lambda; pequeno perto da lâmina d'água) a Scholte é mais lenta que a água; em frequência baixa (&lambda; &gt;&gt; lâmina) o modo fundamental sente sobretudo o sólido, tende à velocidade Rayleigh do sedimento/embasamento e pode passar de 1500 m/s. Isso é normal e entra na inversão (a coluna d'água é fechada pela superfície livre, o modo não vaza). Não marque os ramos dos modos guiados na água (modos superiores).
+<p><b>Dicas para os picks:</b></p>
+<ul>
+<li><b>Frequência mais baixa confiável:</b> pique só onde &lambda; = c/f &le; ~metade da abertura (maior offset menos o menor). O cursor mostra &lambda;. Exemplo com abertura de 11 km (&lambda; &le; 5,5 km): c &asymp; 1000 m/s &rarr; f &ge; 0,18 Hz; c &asymp; 1400 m/s &rarr; f &ge; 0,25 Hz; c &asymp; 1600 m/s &rarr; f &ge; 0,30 Hz. Abaixo disso a faixa de energia fica larga e quase vertical e o máximo sai deslocado para cima.</li>
+<li><b>Pique no centro da faixa de energia</b>, não na borda. Onde a faixa fica larga ou borrada, pule.</li>
+<li><b>Frequências altas:</b> siga o ramo enquanto ele estiver acima da linha de aliasing; são esses picks que definem os primeiros metros abaixo do fundo. Pare onde a faixa encosta na linha.</li>
+<li><b>Evite saltos:</b> se a curva pula de repente (por exemplo de 1160 para 930 m/s entre 0,22 e 0,235 Hz), provavelmente mudou de modo ou é artefato. Não pique dos dois lados do salto.</li>
+<li><b>Quantidade:</b> 10 a 15 picks bem distribuídos na banda valem mais que muitos picks juntos.</li>
+<li>As frequências baixas dão a informação funda. Onde elas não forem confiáveis, aceite que o Vs abaixo de ~&lambda;<sub>máx</sub>/3 vem sobretudo do modelo inicial.</li>
+</ul></li>
+<li>Clique em <b>Inverter Vs...</b>. Na janela:
+<ul>
+<li><b>Lâmina d'água, Vp água, &rho; água:</b> coluna d'água sobre o fundo. Com lâmina 0 o cálculo é de onda Rayleigh (superfície livre).</li>
+<li><b>Modelo inicial:</b> número de camadas, profundidade do topo do semi-espaço (padrão &lambda;<sub>máx</sub>/3 dos picks), Vp e &rho; iguais para todas as camadas, e <b>Vp na base</b>: o Vp cresce linearmente do valor de <i>Vp</i> no fundo do mar até este no topo do semi-espaço (vazio = automático: igual ao Vp ou, se ele não permitir um Vs maior que o pick mais rápido, 1,5 &times; esse pick). O Vp continua fixo na inversão; um Vp único para tudo só serve se os picks forem lentos, porque o Vs de cada camada fica abaixo de Vp/1,2. <b>Gerar modelo inicial</b> faz camadas finas no topo (a 1ª &asymp; &lambda;<sub>mín</sub>/4) que engrossam com a profundidade, com Vs inicial &asymp; c/0,9 na profundidade &lambda;/2,5.</li>
+<li><b>Tabela:</b> edite à vontade espessura, Vp, &rho; e Vs inicial de cada camada (por exemplo um Vp por camada). A coluna <i>Vs invertido</i> é o resultado.</li>
+<li><b>Iterações, Suavização, Vs mín/máx:</b> a suavização pesa a diferença de ln Vs entre camadas vizinhas (padrão 0,1; 0 = nenhuma; maior = perfil mais liso, ajuste pior). Se aparecer uma camada fina muito mais rápida ou mais lenta que as vizinhas, quase sempre é um pick ruim (alias, modo superior): apague o pick ou aumente a suavização. O Vs fica dentro de [Vs mín, Vs máx] e abaixo de Vp/1,2.</li>
+</ul></li>
+<li><b>Inverter</b> roda em segundo plano. O <b>erro RMS</b> na linha de status é a raiz da média de ((c<sub>pick</sub> &minus; c<sub>calculado</sub>)/c<sub>pick</sub>)&sup2;: até ~3&ndash;5% é um bom ajuste; acima disso, procure picks ruins (alias, modo superior, frequência baixa demais). Se o Vs de várias camadas fundas ficar igual a Vp/1,2, ele bateu no teto: aumente o <i>Vp na base</i>. A inversão leva de alguns segundos a dezenas de segundos e mostra a cada iteração o erro RMS relativo, os picks com as curvas inicial e invertida, e o perfil de Vs. <b>Parar</b> interrompe e fica com a melhor iteração até ali.</li>
+<li><b>Salvar CSV...</b> grava o modelo (topo, base, espessura, Vp, &rho;, Vs inicial e invertido) e a curva (f, c do pick, c inicial, c calculada).</li>
+</ol>
+<p><b>Método.</b> Cálculo direto: modo fundamental de Scholte para água sobre camadas elásticas sobre semi-espaço, pelo vetor movimento-tensão P-SV com as soluções do semi-espaço levadas ao fundo como menores 2&times;2 (matriz composta, estável em camadas grossas). A condição no fundo é a da coluna d'água com superfície livre. A velocidade é a primeira raiz da função secular, refinada por bisseção. Conferido contra o <i>disba</i> (Luu, 2021) em 4 modelos (semi-espaço sem água, água 2000 m sobre semi-espaço, gradiente e camada de baixa velocidade) e em mais 3 com o modo fundamental passando de 1500 m/s em baixa frequência (até 2250 m/s): diferença máxima 0,0001%. Inversão: Gauss-Newton amortecido (Levenberg-Marquardt) em ln Vs, minimizando o resíduo relativo (c<sub>pick</sub> &minus; c)/c<sub>pick</sub> mais a suavização; jacobiano por diferenças finitas.</p>
+<p><b>Teste sintético</b> (lâmina 2000 m, Vs de 120 a 900 m/s em 6 camadas, 30 picks de 0,12 a 3 Hz com 1% de ruído, invertido com Vp 1700 e &rho; 1800 constantes, diferentes dos verdadeiros): suavização 0,1 (padrão), erro RMS final 0,9%; erro no Vs de 9% em média e no máximo 19% nas 13 camadas. As camadas finas oscilam um pouco acima e abaixo do verdadeiro, porque a curva não resolve camadas tão finas: leia a tendência do perfil, não cada degrau.</p>
+<p><b>Limites.</b></p>
+<ul>
+<li>A solução não é única: picks em poucas frequências, ou só em alta frequência, não determinam o Vs profundo. Abaixo de cerca de &lambda;<sub>máx</sub>/3 o perfil vem quase só do modelo inicial e da suavização.</li>
+<li>Vp e densidade errados mudam pouco o Vs (a velocidade de Scholte depende sobretudo do Vs), mas mudam alguma coisa: use valores razoáveis para o sedimento.</li>
+<li>Só o modo fundamental. Se os picks pularem para um modo superior em parte da banda, o ajuste fica ruim nessas frequências: apague esses picks.</li>
+<li>O pick mais rápido precisa de um semi-espaço com Vs maior que ele, e o Vs fica abaixo de Vp/1,2: com picks de 1600 m/s, Vp = 1500 não serve. Use Vp coerente nas camadas fundas (Vp &asymp; 1,7&ndash;2 &times; Vs em sedimento consolidado); a janela avisa quando o Vp não permite.</li>
+<li>"Frequência(s) sem modo fundamental": o modelo não tem raiz ali (por exemplo, pick mais rápido que o Vs do semi-espaço). Aumente o Vs inicial do semi-espaço, o Vp das camadas fundas ou o Vs máx.</li>
+</ul>
+
 <h3>Referências</h3>
 <ul>
 <li>Park, C. B., Miller, R. D., Xia, J. (1998). Imaging dispersion curves of surface waves on multi-channel record. <i>SEG Expanded Abstracts</i>, 1377-1380.</li>
 <li>Park, C. B., Miller, R. D., Xia, J. (1999). Multichannel analysis of surface waves. <i>Geophysics</i> 64, 800-808.</li>
+<li>Dunkin, J. W. (1965). Computation of modal solutions in layered, elastic media at high frequencies. <i>BSSA</i> 55, 335-358.</li>
+<li>Luu, K. (2021). disba: Numba-accelerated computation of surface wave dispersion. Zenodo, doi:10.5281/zenodo.3987395.</li>
 </ul>
 </body>
 </html>

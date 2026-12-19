@@ -29,7 +29,7 @@ import javax.swing.JTextField;
  * temporal normalization (none, one-bit, running absolute mean), spectral whitening (optional),
  * then C(tau) = IFFT( conj(R) X ), stacked over the windows. tau &gt; 0: the trace lags the reference.
  * Output: lags -maxlag..+maxlag (lag 0 at sample maxlag), or the sum of both sides C(tau)+C(-tau),
- * tau = 0..maxlag. Headers are copied; optionally 'offset' = distance to the reference (rec_x, rec_y).
+ * tau = 0..maxlag. Only the chosen time interval of the traces is used. Headers are copied; optionally 'offset' = distance to the reference (rec_x, rec_y).
  */
 public class csPluginInterferometria implements csISeaViewPlugin {
   static final String NONE = "(nenhum)";
@@ -38,6 +38,7 @@ public class csPluginInterferometria implements csISeaViewPlugin {
   private final Params myParams = new Params();
   private String myRefHdr = null, myRefVal = null, myPairHdr = null;
   private boolean myDisp = false;
+  private double myT0 = 0.0, myT1 = 0.0;        // time interval of the data to use [s]; myT1 <= 0: to the end
   private boolean myAsym = false;
   private final csAssimetria.Params myAsymParams = new csAssimetria.Params();
 
@@ -90,6 +91,8 @@ public class csPluginInterferometria implements csISeaViewPlugin {
     if( myRefVal == null ) myRefVal = buf.headerValues(0)[ ctx.getHeaderIndex( myRefHdr ) ].toString();
     if( myPairHdr == null ) myPairHdr = ( ctx.getHeaderIndex("chan") >= 0 ) ? "chan" : NONE;
     if( myParams.fmax <= 0 || myParams.fmax > fnyq ) myParams.fmax = fnyq;
+    double length = ns * dt;
+    if( myT0 >= length || myT1 > length ) { myT0 = 0.0; myT1 = 0.0; }   // interval of other, longer data
 
     JComboBox<String> comboRef  = new JComboBox<String>( names );
     JTextField textRefVal       = new JTextField( myRefVal, 8 );
@@ -99,6 +102,12 @@ public class csPluginInterferometria implements csISeaViewPlugin {
     JCheckBox  boxWhiten  = new JCheckBox( "Branqueamento espectral", myParams.whiten );
     JTextField textFmin   = new JTextField( fmt( myParams.fmin ), 6 );
     JTextField textFmax   = new JTextField( fmt( myParams.fmax ), 6 );
+    String textEnd        = fmtTime( length );
+    JTextField textT0     = new JTextField( fmtTime( myT0 ), 8 );
+    JTextField textT1     = new JTextField( myT1 > 0 ? fmtTime( myT1 ) : textEnd, 8 );
+    String tipT = "Usa só este trecho dos traços, em segundos a partir da primeira amostra (o dado tem " + textEnd + " s). As janelas p/ empilhar são cortadas dentro dele";
+    textT0.setToolTipText( tipT );
+    textT1.setToolTipText( tipT );
     JTextField textLag    = new JTextField( fmt( Math.min( myParams.maxLag, (ns-1)*dt ) ), 6 );
     JTextField textWin    = new JTextField( fmt( myParams.winLen ), 6 );
     JTextField textOverlap = new JTextField( fmt( myParams.overlap ), 6 );
@@ -136,6 +145,7 @@ public class csPluginInterferometria implements csISeaViewPlugin {
     int row = 0;
     row = addRow( p, row, "Fonte virtual: cabeçalho", comboRef, new JLabel(" = "), textRefVal );
     row = addRow( p, row, "Parear pelo cabeçalho", comboPair, new JLabel("(mesmo componente)"), null );
+    row = addRow( p, row, "Trecho do dado [s]  de", textT0, new JLabel(" até"), textT1 );
     row = addRow( p, row, "Normalização temporal", comboNorm, new JLabel(" janela [s]"), textRam );
     row = addRow( p, row, "Banda [Hz]  fmin", textFmin, new JLabel(" fmax"), textFmax );
     row = addRow( p, row, "", boxWhiten, null, null );
@@ -161,7 +171,12 @@ public class csPluginInterferometria implements csISeaViewPlugin {
     if( option != JOptionPane.OK_OPTION ) return;
 
     //--- Read parameters
+    double t0, t1;
     try {
+      t0 = Double.parseDouble( textT0.getText().trim().replace( ',', '.' ) );
+      String s1 = textT1.getText().trim().replace( ',', '.' );
+      // empty or unchanged: the end of the data
+      t1 = ( s1.isEmpty() || s1.equals( textEnd ) ) ? length : Double.parseDouble( s1 );
       myParams.maxLag = Double.parseDouble( textLag.getText().trim() );
       myParams.fmin   = Double.parseDouble( textFmin.getText().trim() );
       myParams.fmax   = Double.parseDouble( textFmax.getText().trim() );
@@ -188,6 +203,11 @@ public class csPluginInterferometria implements csISeaViewPlugin {
     myAsym = boxAsym.isSelected();
     if( myAsym && ( myAsymParams.cmin <= 0 || myAsymParams.cmax <= myAsymParams.cmin ) ) { error( ctx, "Assimetria: 0 < c mín < c máx" ); return; }
 
+    int i0 = (int)Math.round( t0 / dt ), i1 = (int)Math.min( ns, Math.round( t1 / dt ) );
+    if( t0 < 0 || i1 - i0 < 4 ) { error( ctx, "Trecho do dado: 0 <= início < fim <= " + textEnd + " s" ); return; }
+    myT0 = t0;
+    myT1 = i1 < ns ? t1 : 0.0;
+    boolean isCut = i0 > 0 || i1 < ns;
     if( myParams.maxLag <= 0 ) { error( ctx, "O lag máximo deve ser > 0" ); return; }
     if( myParams.overlap < 0 || myParams.overlap > 90 ) { error( ctx, "A sobreposição deve estar entre 0 e 90%" ); return; }
     if( myParams.fmax <= myParams.fmin ) { error( ctx, "fmax deve ser > fmin" ); return; }
@@ -214,7 +234,7 @@ public class csPluginInterferometria implements csISeaViewPlugin {
 
     //--- Compute
     float[][] samples = new float[ntr][];
-    for( int i = 0; i < ntr; i++ ) samples[i] = buf.samples( i );
+    for( int i = 0; i < ntr; i++ ) samples[i] = isCut ? Arrays.copyOfRange( buf.samples( i ), i0, i1 ) : buf.samples( i );
     Result res;
     csAssimetria.Result asym = null;
     if( myAsym ) {
@@ -276,13 +296,16 @@ public class csPluginInterferometria implements csISeaViewPlugin {
       out.addTrace( res.corr[i], hout );
     }
     ourCounter++;
-    String title = String.format( Locale.US, "VSG%d %s (fonte %s=%s, %s%s%s, %.4g-%.4g Hz, %s)", ourCounter, ctx.getTitle(), myRefHdr, myRefVal,
+    String title = String.format( Locale.US, "VSG%d %s (fonte %s=%s, %s%s%s%s, %.4g-%.4g Hz, %s)", ourCounter, ctx.getTitle(), myRefHdr, myRefVal,
+        isCut ? "trecho " + fmtTime( i0*dt ) + "-" + fmtTime( i1*dt ) + " s, " : "",
         myParams.tempNorm == 0 ? "" : NORMS[myParams.tempNorm] + ", ", myParams.whiten ? "branqueado, " : "",
         myParams.symmetric ? "lados somados" : "dois lados", myParams.fmin, myParams.fmax,
         myParams.symmetric ? "lag 0 em 0 ms" : String.format( Locale.US, "lag 0 em %.0f ms", res.nl * dt * 1000.0 ) );
     ctx.openNewPane( reader, title );
 
     StringBuilder msg = new StringBuilder();
+    if( isCut ) msg.append( "Trecho do dado: " + fmtTime( i0*dt ) + " a " + fmtTime( i1*dt ) + " s (de " + textEnd + " s).\n" );
+    if( myParams.winLen > ( i1 - i0 ) * dt ) msg.append( "Atenção: a janela p/ empilhar é maior que o trecho; foi usada uma janela só.\n" );
     msg.append( String.format( Locale.US, "%d correlações, %d janela(s) de %.4g s empilhada(s) (início a cada %.4g s, sobreposição %.0f%%), lag máximo %.4g s.%n",
         ntr, res.nWindows, res.winSamples * dt, res.hopSamples * dt, res.nWindows > 1 ? 100.0 * ( 1.0 - (double)res.hopSamples / res.winSamples ) : 0.0, res.nl * dt ) );
     msg.append( myParams.symmetric ? "Lados somados: eixo de tempo = lag 0 ... lag máximo.\n"
@@ -371,6 +394,10 @@ public class csPluginInterferometria implements csISeaViewPlugin {
   }
   private static void error( csIPluginContext ctx, String text ) {
     JOptionPane.showMessageDialog( ctx.getParentFrame(), text, "Interferometria", JOptionPane.ERROR_MESSAGE );
+  }
+  /** Time [s] with ms resolution, without trailing zeros */
+  private static String fmtTime( double v ) {
+    return new java.math.BigDecimal( v ).setScale( 3, java.math.RoundingMode.HALF_UP ).stripTrailingZeros().toPlainString();
   }
   private static String fmt( double v ) {
     if( v == Math.rint( v ) ) return String.valueOf( (long)v );

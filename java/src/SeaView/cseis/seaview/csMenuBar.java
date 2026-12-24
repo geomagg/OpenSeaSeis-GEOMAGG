@@ -104,6 +104,7 @@ public class csMenuBar extends JMenuBar {
   private JMenuItem menuSelection;
   
   private JMenuItem menuAbout;
+  private JMenuItem menuHelpModules;
   private JMenuItem menuHelpClock;
   private JMenuItem menuHelpDifusividade;
   private JMenuItem menuHelpInterf;
@@ -222,13 +223,16 @@ public class csMenuBar extends JMenuBar {
     menuSEGYSetup = new JMenuItem("Segy/SU setup...");
 
     menuAbout   = new JMenuItem("About");
+    menuHelpModules = new JMenuItem("Módulos SeaSeis (HTML)...");
+    menuHelpModules.setToolTipText("Abre no navegador a ajuda de todos os módulos do SeaSeis (seaseis -html)");
     menuHelpClock = new JMenuItem("Clock dos nodes (OBN)...");
     menuHelpSpec = new JMenuItem("Espectrograma...");
     menuHelpInterf = new JMenuItem("Interferometria (VSG) e assimetria...");
     menuHelpDisp = new JMenuItem("Dispersão f-c (phase-shift)...");
     menuHelpFK = new JMenuItem("FK e velocidade x período (VSG)...");
-    menuHelpTomo = new JMenuItem("Tomografia (subarranjos, pick e QC)...");
-    menuTomo = new JMenu("Tomografia");
+    menuHelpTomo = new JMenuItem("SW Tomografia (subarranjos, pick e QC)...");
+    menuTomo = new JMenu("SW Tomografia");
+    menuTomo.setToolTipText("Tomografia da onda de Scholte (Scholte Wave) por ruído ambiente");
     menuTomoSelect = new JMenuItem("Seleção de OBNs e linhas (subarranjos)...");
     menuTomoXcorr = new JMenuItem("Correlação dos pares e supergather...");
     menuTomoXcorr.setToolTipText("Interferometria de todos os pares de nodes de um subarranjo e supergather (classes de offset) para separar a Scholte da onda guiada");
@@ -366,6 +370,8 @@ public class csMenuBar extends JMenuBar {
     menuSEGY.add(menuSEGYCharHdr);
     menuSEGY.add(menuSEGYBinHdr);
 
+    menuHelp.add(menuHelpModules);
+    menuHelp.addSeparator();
     menuHelp.add(menuHelpClock);
     menuHelp.add(menuHelpSpec);
     menuHelp.add(menuHelpInterf);
@@ -774,6 +780,7 @@ public class csMenuBar extends JMenuBar {
     menuTomoQC.addActionListener( e -> cseis.plugin.csTomoQCFrame.showFrame( mySeaView ) );
     menuTomoPick.addActionListener( e -> cseis.plugin.csTomoPickFrame.showFrame( mySeaView, f -> mySeaView.openFile( f.getPath() ) ) );
     menuHelpDifusividade.addActionListener( e -> cseis.plugin.csClockHelp.showDifusividade( mySeaView ) );
+    menuHelpModules.addActionListener( e -> openModulesHelp() );
     menuAbout.addActionListener( new ActionListener() {
       @Override
       public void actionPerformed( ActionEvent e ) {
@@ -868,6 +875,61 @@ public class csMenuBar extends JMenuBar {
     boolean isSEGY = ( bundle != null && bundle.getFileFormat() == SeaView.FORMAT_SEGY );
     menuSEGYCharHdr.setEnabled(isSEGY);
     menuSEGYBinHdr.setEnabled(isSEGY);
+  }
+
+  /**
+   * Help > Módulos SeaSeis: opens doc/SeaSeis_help.html of the installation (the self-documentation of all
+   * modules, written by 'seaseis -html' when SeaSeis is built) in the web browser. The installation is the
+   * folder above the one with SeaView.jar, else $CSEISDIR. When the file is missing it is made now with
+   * bin/seaseis -html in a temporary file.
+   */
+  private void openModulesHelp() {
+    java.util.List<java.io.File> roots = new java.util.ArrayList<java.io.File>();
+    try {
+      java.io.File jar = new java.io.File( csMenuBar.class.getProtectionDomain().getCodeSource().getLocation().toURI() );
+      if( jar.getParentFile() != null && jar.getParentFile().getParentFile() != null ) roots.add( jar.getParentFile().getParentFile() );
+    }
+    catch( Exception e ) { }
+    String env = System.getenv( "CSEISDIR" );
+    if( env != null && !env.isEmpty() ) roots.add( new java.io.File( env ) );
+    java.io.File doc = null;
+    for( java.io.File r : roots ) {
+      java.io.File f = new java.io.File( new java.io.File( r, "doc" ), "SeaSeis_help.html" );
+      if( f.isFile() ) { doc = f; break; }
+    }
+    if( doc == null ) {
+      for( java.io.File r : roots ) {
+        java.io.File bin = new java.io.File( new java.io.File( r, "bin" ), "seaseis" );
+        if( !bin.canExecute() ) continue;
+        try {
+          java.io.File tmp = java.io.File.createTempFile( "SeaSeis_help", ".html" );
+          tmp.deleteOnExit();
+          Process pr = new ProcessBuilder( bin.getPath(), "-html" ).redirectOutput( tmp ).redirectErrorStream( false ).start();
+          if( pr.waitFor() == 0 && tmp.length() > 0 ) { doc = tmp; break; }
+        }
+        catch( Exception e ) { }
+      }
+    }
+    if( doc == null ) {
+      JOptionPane.showMessageDialog( mySeaView, "Não encontrei doc/SeaSeis_help.html nem o programa seaseis para gerá-lo.\n" +
+          "Procurei em: " + roots + "\nGere com:  seaseis -html > $CSEISDIR/doc/SeaSeis_help.html",
+          "Módulos SeaSeis", JOptionPane.WARNING_MESSAGE );
+      return;
+    }
+    final java.io.File page = doc;
+    new Thread( () -> {
+      try {
+        if( System.getProperty( "os.name", "" ).toLowerCase().contains( "linux" ) ) {
+          new ProcessBuilder( "xdg-open", page.getPath() ).start();
+          return;
+        }
+        java.awt.Desktop.getDesktop().browse( page.toURI() );
+      }
+      catch( Exception e ) {
+        javax.swing.SwingUtilities.invokeLater( () -> JOptionPane.showMessageDialog( mySeaView,
+            "Não consegui abrir o navegador. Abra o arquivo:\n" + page.getPath(), "Módulos SeaSeis", JOptionPane.WARNING_MESSAGE ) );
+      }
+    } ).start();
   }
 }
 

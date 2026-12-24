@@ -1,5 +1,5 @@
 <html>
-<head><title>Tomografia - ajuda</title></head>
+<head><title>SW Tomografia - ajuda</title></head>
 <body style="font-family: sans-serif; margin: 10px;">
 
 <h2>Tomografia da onda de Scholte (ruído ambiente)</h2>
@@ -13,7 +13,7 @@
 </ol>
 
 <h3>1. Seleção de OBNs e linhas</h3>
-<p>Menu <b>Tomografia &gt; Seleção de OBNs e linhas (subarranjos)...</b></p>
+<p>Menu <b>SW Tomografia &gt; Seleção de OBNs e linhas (subarranjos)...</b></p>
 <ul>
 <li><b>Pasta das linhas:</b> uma pasta com um <tt>.cseis</tt> por linha e um traço por node (por exemplo <tt>DATA/OBN</tt>). <b>Ler pasta</b> lê só os headers, então é rápido.
   <ul>
@@ -51,7 +51,7 @@
 </ul>
 
 <h3>2. Correlação dos pares e supergather</h3>
-<p><b>Tomografia &gt; Correlação dos pares e supergather...</b> lê o arquivo de subarranjos (o último salvo vem aberto), o subarranjo escolhido e os traços dos nodes.</p>
+<p><b>SW Tomografia &gt; Correlação dos pares e supergather...</b> lê o arquivo de subarranjos (o último salvo vem aberto), o subarranjo escolhido e os traços dos nodes.</p>
 <ul>
 <li><b>Tempo comum:</b> os arquivos das linhas não têm tempo absoluto (time_samp1 = 0); supõe-se que todas as linhas começam juntas. Em LIBRA isso foi conferido em L1321 &times; L1341: a correlação entre as linhas é forte e some quando um traço é deslocado de 60 s. Linhas com durações diferentes (5 h e 6,7 h) usam só o trecho comum desde o início, com aviso.</li>
 <li><b>Correlação:</b> mesmo pré-processamento da Interferometria (janela, banda, one-bit ou média móvel, branqueamento), em todos os pares A-B. Lag &gt; 0: a onda vai de A para B. Janelas em que um dos nodes está zerado ficam de fora.</li>
@@ -86,7 +86,7 @@
 </ul>
 
 <h3>4. QC dos picks dos pares</h3>
-<p><b>Tomografia &gt; QC dos picks dos pares...</b> abre o <code>dispersao_pares.txt</code> da pasta do subarranjo.</p>
+<p><b>SW Tomografia &gt; QC dos picks dos pares...</b> abre o <code>dispersao_pares.txt</code> da pasta do subarranjo.</p>
 <ul>
 <li><b>Curvas:</b> cada par em cinza, a referência em vermelho e a mediana dos pares em preto tracejado; valores descartados = x vermelho; par selecionado em azul. Clique = seleciona o par; arrastar = descarta os valores dentro do retângulo (Shift + arrastar = restaura); Ctrl + clique = liga/desliga um valor.</li>
 <li><b>c/c_ref × distância</b> na frequência escolhida, com as distâncias de 1, 2 e 3 &lambda;: valores de pares curtos costumam espalhar mais.</li>
@@ -97,7 +97,7 @@
 </ul>
 
 <h3>5. Seção ao longo da linha: c(x, f) e Vs(x, z)</h3>
-<p><b>Tomografia &gt; Seção ao longo da linha...</b> usa os pares de um subarranjo que é uma linha (lê <code>dispersao_pares_qc.txt</code>; sem QC salvo, <code>dispersao_pares.txt</code>) e o <b>modelo inicial</b> = CSV salvo pela janela Inverter Vs (lâmina d'água, camadas, Vp, densidade e o Vs 1D da linha).</p>
+<p><b>SW Tomografia &gt; Seção ao longo da linha...</b> usa os pares de um subarranjo que é uma linha (lê <code>dispersao_pares_qc.txt</code>; sem QC salvo, <code>dispersao_pares.txt</code>) e o <b>modelo inicial</b> = CSV salvo pela janela Inverter Vs (lâmina d'água, camadas, Vp, densidade e o Vs 1D da linha).</p>
 <ol>
 <li><b>Eixo:</b> os nodes são projetados na direção principal; x = 0 no primeiro node (menor linha/receptor). Os triângulos no topo das seções marcam os nodes.</li>
 <li><b>Tomografia c(x, f)</b> (cada frequência separada): a linha é dividida em células; o tempo de fase de um par, r/c, é a soma de comprimento &times; vagarosidade das células entre os dois nodes. Mínimos quadrados com <i>erro dos dados</i> (peso), <i>suavização</i> (curvatura entre células vizinhas) e <i>amortecimento</i> (distância à referência). Células com menos pares que o mínimo ficam em branco. A barra mostra o RMS dos tempos com a referência e com a tomografia.</li>
@@ -107,7 +107,7 @@
 <p><b>Cuidados:</b> com pares só ao longo da linha, a resolução lateral é da ordem do comprimento de onda (vários km nas frequências baixas) e as pontas da linha têm menos pares. Se o modelo não ajusta as frequências mais baixas (curva vermelha abaixo dos pontos), o modelo inicial é raso ou o Vp é baixo demais para o Vs necessário (Vs &lt; Vp/1,2): gere na janela Inverter Vs um modelo mais profundo e/ou com Vp na base maior, salve o CSV e rode de novo.</p>
 <p><b>Salvar resultados</b> grava <code>secao_c.txt</code> e <code>secao_vs.txt</code> (com coordenadas UTM de cada célula); <b>Salvar PNG</b> grava a figura.</p>
 <h3>6. Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)</h3>
-<p><b>Tomografia &gt; Mapas do bloco de linhas...</b> é a versão 3D do item 5, para um subarranjo de <b>várias linhas vizinhas</b>. Os passos 1&ndash;4 são os mesmos: selecione as linhas do bloco, correlacione, faça a referência no supergather (FK, f-c e Inverter Vs; salve <code>inversao_vs.csv</code> na pasta do bloco), rode o pick dos pares e salve o QC.</p>
+<p><b>SW Tomografia &gt; Mapas do bloco de linhas...</b> é a versão 3D do item 5, para um subarranjo de <b>várias linhas vizinhas</b>. Os passos 1&ndash;4 são os mesmos: selecione as linhas do bloco, correlacione, faça a referência no supergather (FK, f-c e Inverter Vs; salve <code>inversao_vs.csv</code> na pasta do bloco), rode o pick dos pares e salve o QC.</p>
 <ol>
 <li><b>Grade:</b> células quadradas alinhadas com as linhas (eixo u ao longo das linhas, v transversal). Use célula &ge; espaçamento das linhas e dos nodes (~500 m); a janela avisa se for menor.</li>
 <li><b>Tomografia c(x, y, f)</b>: raios retos entre os dois nodes de cada par; cada frequência é resolvida separadamente, com erro dos dados, suavização (laplaciano entre células vizinhas) e amortecimento. Os pares entre linhas diferentes dão a resolução na direção transversal.</li>

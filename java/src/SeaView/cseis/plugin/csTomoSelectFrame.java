@@ -85,7 +85,7 @@ public final class csTomoSelectFrame extends JFrame {
   }
 
   private csTomoSelectFrame() {
-    super( "Tomografia — seleção de OBNs e linhas (subarranjos)" );
+    super( "SW Tomografia — seleção de OBNs e linhas (subarranjos)" );
     setDefaultCloseOperation( DO_NOTHING_ON_CLOSE );
     addWindowListener( new WindowAdapter() {
       @Override public void windowClosing( WindowEvent e ) { if( confirmDiscard() ) dispose(); }
@@ -192,7 +192,7 @@ public final class csTomoSelectFrame extends JFrame {
 
   /** Reads the folder in the background; then 'after' (may be null) on the EDT */
   private void readDir( File dir, Runnable after ) {
-    if( !dir.isDirectory() ) { JOptionPane.showMessageDialog( this, "Pasta não encontrada:\n" + dir, "Tomografia", JOptionPane.WARNING_MESSAGE ); return; }
+    if( !dir.isDirectory() ) { JOptionPane.showMessageDialog( this, "Pasta não encontrada:\n" + dir, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); return; }
     myStatus.setText( "Lendo " + dir + " ..." );
     setCursor( java.awt.Cursor.getPredefinedCursor( java.awt.Cursor.WAIT_CURSOR ) );
     Thread th = new Thread( () -> {
@@ -258,7 +258,7 @@ public final class csTomoSelectFrame extends JFrame {
   }
   private void deleteSub() {
     if( myCur == null ) return;
-    if( JOptionPane.showConfirmDialog( this, "Apagar o subarranjo \"" + myCur.name + "\" (" + myCur.keys.size() + " nodes)?", "Tomografia", JOptionPane.YES_NO_OPTION ) != JOptionPane.YES_OPTION ) return;
+    if( JOptionPane.showConfirmDialog( this, "Apagar o subarranjo \"" + myCur.name + "\" (" + myCur.keys.size() + " nodes)?", "SW Tomografia", JOptionPane.YES_NO_OPTION ) != JOptionPane.YES_OPTION ) return;
     mySubs.remove( myCur );
     mySubCombo.removeItem( myCur );
     myCur = (csTomo.Subarray)mySubCombo.getSelectedItem();
@@ -284,7 +284,7 @@ public final class csTomoSelectFrame extends JFrame {
       myStats.setText( String.format( Locale.US, "  %d nodes, %d linhas, abertura %.1f km, espaçamento típico %.0f m, %d pares%s",
           ns.size(), (int)st[0], st[1] / 1000, st[2], ns.size() * ( ns.size() - 1 ) / 2, missing > 0 ? String.format( ", %d fora da pasta lida", missing ) : "" ) );
     }
-    setTitle( "Tomografia — seleção de OBNs e linhas (subarranjos)" + ( myFile != null ? " — " + myFile.getName() : "" ) + ( myDirty ? " *" : "" ) );
+    setTitle( "SW Tomografia — seleção de OBNs e linhas (subarranjos)" + ( myFile != null ? " — " + myFile.getName() : "" ) + ( myDirty ? " *" : "" ) );
     myMap.repaint();
   }
   private List<csTomo.Node> curNodes() {
@@ -296,7 +296,7 @@ public final class csTomoSelectFrame extends JFrame {
   //------------------------------------------------------------------ file
   private boolean confirmDiscard() {
     if( !myDirty ) return true;
-    int r = JOptionPane.showConfirmDialog( this, "Os subarranjos foram alterados. Salvar antes?", "Tomografia", JOptionPane.YES_NO_CANCEL_OPTION );
+    int r = JOptionPane.showConfirmDialog( this, "Os subarranjos foram alterados. Salvar antes?", "SW Tomografia", JOptionPane.YES_NO_CANCEL_OPTION );
     if( r == JOptionPane.CANCEL_OPTION || r == JOptionPane.CLOSED_OPTION ) return false;
     return r == JOptionPane.NO_OPTION || save( false );
   }

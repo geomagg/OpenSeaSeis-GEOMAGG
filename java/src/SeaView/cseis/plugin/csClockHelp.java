@@ -39,7 +39,7 @@ public class csClockHelp {
     show( parent, "Ajuda - FK e velocidade x período do VSG", "help_fk_periodo.html" );
   }
   public static void showTomografia( Component parent ) {
-    show( parent, "Ajuda - Tomografia (subarranjos, pick e QC)", "help_tomografia.html" );
+    show( parent, "Ajuda - SW Tomografia (Scholte: subarranjos, pick e QC)", "help_tomografia.html" );
   }
   public static void showEspectrograma( Component parent ) {
     show( parent, "Ajuda - Espectrograma", "help_espectrograma.html" );

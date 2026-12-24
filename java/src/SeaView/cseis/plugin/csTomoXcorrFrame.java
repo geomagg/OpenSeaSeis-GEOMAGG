@@ -82,7 +82,7 @@ public final class csTomoXcorrFrame extends JFrame {
   }
 
   private csTomoXcorrFrame( Consumer<File> opener ) {
-    super( "Tomografia — correlação dos pares e supergather" );
+    super( "SW Tomografia — correlação dos pares e supergather" );
     myOpener = opener;
     setDefaultCloseOperation( DISPOSE_ON_CLOSE );
 
@@ -295,7 +295,7 @@ public final class csTomoXcorrFrame extends JFrame {
     }
     File out = new File( fOut.getText().trim() );
     if( new File( out, "pares.cseis" ).exists() &&
-        JOptionPane.showConfirmDialog( this, "A pasta já tem resultados:\n" + out + "\nSobrescrever?", "Tomografia", JOptionPane.OK_CANCEL_OPTION ) != JOptionPane.OK_OPTION ) return;
+        JOptionPane.showConfirmDialog( this, "A pasta já tem resultados:\n" + out + "\nSobrescrever?", "SW Tomografia", JOptionPane.OK_CANCEL_OPTION ) != JOptionPane.OK_OPTION ) return;
     if( !miss.isEmpty() ) append( "Atenção: " + miss.size() + " node(s) do subarranjo não estão na pasta: " + miss );
 
     myStop = false;
@@ -350,7 +350,7 @@ public final class csTomoXcorrFrame extends JFrame {
     b.append( String.format( Locale.US, "Supergather: %d classes de %.0f m, %d com pares, %d interpoladas.%n", r.fold.length, r.dx, filled, interp ) );
     for( String w : r.warnings ) b.append( "Aviso: " ).append( w ).append( '\n' );
     b.append( "Gravado em " ).append( out ).append( ":\n  supergather.cseis, pares_soma.cseis (lados somados), pares.cseis (2 lados, lag 0 no meio), pares.txt (QC), parametros.txt\n" );
-    b.append( "Próximo passo: no supergather, Plugins > FK (separar Scholte e onda guiada) e Dispersão f-c: pique a Scholte e Exportar CSV como referencia.csv nesta pasta; depois Tomografia > Pick automático da Scholte nos pares." );
+    b.append( "Próximo passo: no supergather, Plugins > FK (separar Scholte e onda guiada) e Dispersão f-c: pique a Scholte e Exportar CSV como referencia.csv nesta pasta; depois SW Tomografia > Pick automático da Scholte nos pares." );
     return b.toString();
   }
 
@@ -360,7 +360,7 @@ public final class csTomoXcorrFrame extends JFrame {
     log.setCaretPosition( log.getDocument().getLength() );
   }
   private void error( String s ) {
-    JOptionPane.showMessageDialog( this, s, "Tomografia", JOptionPane.WARNING_MESSAGE );
+    JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE );
   }
   private static double num( JTextField f, String what ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }

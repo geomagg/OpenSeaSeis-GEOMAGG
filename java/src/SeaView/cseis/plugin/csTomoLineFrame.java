@@ -71,7 +71,7 @@ public final class csTomoLineFrame extends JFrame {
   }
 
   private csTomoLineFrame() {
-    super( "Tomografia — seção ao longo da linha: c(x, f) e Vs(x, z)" );
+    super( "SW Tomografia — seção ao longo da linha: c(x, f) e Vs(x, z)" );
     setDefaultCloseOperation( DISPOSE_ON_CLOSE );
     JPanel r1 = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
     JButton bDir = new JButton( "Escolher..." ), bMod = new JButton( "Escolher..." ), bLoad = new JButton( "Ler" ), bHelp = new JButton( "Ajuda" );
@@ -164,7 +164,7 @@ public final class csTomoLineFrame extends JFrame {
     lInfo.setText( String.format( Locale.US, "Dados: %s (%d pares, %d frequências %.3f-%.3f Hz)%s%s", myData.file.getName(), myData.pairs.size(), myData.f.length,
         myData.f[0], myData.f[myData.f.length - 1], myData.file.getName().contains( "_qc" ) ? "" : " — sem QC salvo", ms ) );
     bInv.setEnabled( false );
-    setTitle( "Tomografia — seção ao longo da linha — " + dir.getName() );
+    setTitle( "SW Tomografia — seção ao longo da linha — " + dir.getName() );
     runTomo();
   }
 
@@ -243,7 +243,7 @@ public final class csTomoLineFrame extends JFrame {
 
   private void repaintAll() { pC.repaint(); pVs.repaint(); pCurve.repaint(); pProf.repaint(); }
   private void select( int k ) { mySel = k; repaintAll(); }
-  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "Tomografia", JOptionPane.WARNING_MESSAGE ); }
+  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); }
   private static double num( JTextField f ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }
     catch( NumberFormatException e ) { throw new NumberFormatException( "Valor inválido: " + f.getText() ); }

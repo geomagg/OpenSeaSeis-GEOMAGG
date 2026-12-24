@@ -107,7 +107,7 @@ public final class csTomoQCFrame extends JFrame {
   }
 
   private csTomoQCFrame() {
-    super( "Tomografia — QC dos picks dos pares" );
+    super( "SW Tomografia — QC dos picks dos pares" );
     setDefaultCloseOperation( DO_NOTHING_ON_CLOSE );
     addWindowListener( new WindowAdapter() {
       @Override public void windowClosing( WindowEvent e ) { if( confirm() ) dispose(); }
@@ -180,7 +180,7 @@ public final class csTomoQCFrame extends JFrame {
   private void load() {
     if( !confirm() ) return;
     File dir = new File( fDir.getText().trim() ), f = new File( dir, "dispersao_pares.txt" );
-    if( !f.isFile() ) { error( "Não encontrei " + f + "\nRode antes Tomografia > Pick automático da Scholte nos pares." ); return; }
+    if( !f.isFile() ) { error( "Não encontrei " + f + "\nRode antes SW Tomografia > Pick automático da Scholte nos pares." ); return; }
     myPairs.clear();
     try( BufferedReader r = Files.newBufferedReader( f.toPath(), StandardCharsets.UTF_8 ) ) {
       String s;
@@ -242,7 +242,7 @@ public final class csTomoQCFrame extends JFrame {
     cFreq.setSelectedIndex( best );
     mySel = null;
     myDirty = false;
-    setTitle( "Tomografia — QC dos picks dos pares — " + dir.getName() );
+    setTitle( "SW Tomografia — QC dos picks dos pares — " + dir.getName() );
     changed();
     myDirty = false;
     myCurves.fit();
@@ -302,7 +302,7 @@ public final class csTomoQCFrame extends JFrame {
     myDirty = true;
     int nu = 0, nvals = 0, nwith = 0;
     for( P p : myPairs ) { if( countValid( p ) > 0 ) nwith++; if( p.use && nOk( p ) > 0 ) { nu++; nvals += nOk( p ); } }
-    setTitle( "Tomografia — QC dos picks dos pares — " + ( myDir != null ? myDir.getName() : "" ) + String.format( "  (%d de %d pares com valores em uso, %d valores)", nu, nwith, nvals ) );
+    setTitle( "SW Tomografia — QC dos picks dos pares — " + ( myDir != null ? myDir.getName() : "" ) + String.format( "  (%d de %d pares com valores em uso, %d valores)", nu, nwith, nvals ) );
     myModel.fireTableDataChanged();
     repaintAll();
   }
@@ -353,12 +353,12 @@ public final class csTomoQCFrame extends JFrame {
 
   private boolean confirm() {
     if( !myDirty || myDir == null ) return true;
-    int a = JOptionPane.showConfirmDialog( this, "Salvar o QC antes?", "Tomografia", JOptionPane.YES_NO_CANCEL_OPTION );
+    int a = JOptionPane.showConfirmDialog( this, "Salvar o QC antes?", "SW Tomografia", JOptionPane.YES_NO_CANCEL_OPTION );
     if( a == JOptionPane.CANCEL_OPTION || a == JOptionPane.CLOSED_OPTION ) return false;
     if( a == JOptionPane.YES_OPTION ) save();
     return true;
   }
-  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "Tomografia", JOptionPane.WARNING_MESSAGE ); }
+  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); }
   private static double num( JTextField f ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }
     catch( NumberFormatException e ) { throw new NumberFormatException( "Valor inválido: " + f.getText() ); }

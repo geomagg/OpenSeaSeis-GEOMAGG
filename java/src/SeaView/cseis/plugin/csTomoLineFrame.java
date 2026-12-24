@@ -193,6 +193,7 @@ public final class csTomoLineFrame extends JFrame {
   private void runInv() {
     if( mySec == null || myStart == null ) { error( "Rode a tomografia e escolha o modelo inicial (CSV salvo pela janela Inverter Vs)" ); return; }
     csInversionVs.Settings s = new csInversionVs.Settings();
+    s.smoothChange = true;
     try { s.iters = (int)num( fIt ); s.alpha = num( fAlpha ); myParams = params(); }
     catch( NumberFormatException e ) { error( e.getMessage() ); return; }
     myStop.set( false );
@@ -485,7 +486,7 @@ public final class csTomoLineFrame extends JFrame {
         g.drawLine( L, py( -zs ), getWidth() - R, py( -zs ) );
         g.drawString( String.format( Locale.US, "λ_máx/2 = %.0f m", zs ), L + 6, py( -zs ) - 4 );
       }
-      else g.drawString( "célula não invertida (poucas frequências)", L + 10, T + 20 );
+      else g.drawString( mySec.vs == null ? "Vs da célula: clique em \"2. Inverter Vs nas células\"" : "célula não invertida (poucas frequências)", L + 10, T + 20 );
     }
     private void step( Graphics2D g, csScholte.Model m, Color c, double zm ) {
       g.setColor( c );

@@ -196,7 +196,15 @@ public final class csTomoPickFrame extends JFrame {
       b.append( String.format( Locale.US, "  %6.3f  %5d  %7.0f %5.0f %5.0f %5.0f%n", r.freqs[g], v.size(), v.get( v.size() / 2 ), r.ref.at( r.freqs[g] ),
           v.get( v.size() / 10 ), v.get( Math.min( v.size() - 1, v.size() * 9 / 10 ) ) ) );
     }
-    b.append( "Gravado em " + dir + ": dispersao_pares.txt (c na grade, um par por linha), picks_pares.txt (cada cruzamento), pares_filtrados.cseis\n" );
+    double[][] sec = csTomoPick.asymBySector( r );
+    boolean any = false;
+    for( double v : sec[1] ) if( v > 0 ) any = true;
+    if( any ) {
+      b.append( "Assimetria causal x acausal da Scholte (filtro casado; 0 = simétrico, + = a energia chega dessa direção):\n " );
+      for( int k = 0; k < 12; k++ ) b.append( String.format( Locale.US, " %d°:%s", 30 * k + 15, Double.isNaN( sec[0][k] ) ? "—" : String.format( Locale.US, "%+.2f", sec[0][k] ) ) );
+      b.append( '\n' );
+    }
+    b.append( "Gravado em " + dir + ": dispersao_pares.txt (c na grade, um par por linha), picks_pares.txt (cada cruzamento), pares_filtrados.cseis" + ( any ? ", assimetria_pares.txt" : "" ) + "\n" );
     b.append( "Os pares mais curtos que ~1 comprimento de onda não dão picks: isso é esperado." );
     return b.toString();
   }

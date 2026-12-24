@@ -19,6 +19,10 @@ public final class csInversionVs {
   public static final class Settings {
     public int iters = 15;
     public double alpha = 0.1, vsMin = 30, vsMax = 4000;
+    /** true: the smoothing acts on the change from the start model (log Vs - log Vs_start), not on the profile itself.
+     *  Used for the cells of the tomography, whose start model is the 1D reference: neighbouring layers can no longer
+     *  trade +x% / -x% against each other, while the reference structure is kept. */
+    public boolean smoothChange = false;
   }
   public static final class Result {
     public csScholte.Model model;
@@ -84,8 +88,9 @@ public final class csInversionVs {
       lo[i] = Math.min( Math.log( s.vsMin ), hi[i] );
       p[i] = clamp( Math.log( m.b[i] ), lo[i], hi[i] );
     }
+    final double[] ref = s.smoothChange ? p.clone() : new double[nv];
     Result cur = evaluate( m, p, f, cObs, null );
-    double phi = objective( cur, p, s.alpha, np );
+    double phi = objective( cur, p, ref, s.alpha, np );
     if( prog != null ) prog.step( 0, cur );
     double mu = 0.01;
     int it = 0;
@@ -118,7 +123,7 @@ public final class csInversionVs {
       double wr = s.alpha * s.alpha / Math.max( 1, nv - 1 );
       for( int a = 0; a + 1 < nv; a++ ) {       // D^T D, D = first differences
         A[a][a] += wr; A[a + 1][a + 1] += wr; A[a][a + 1] -= wr; A[a + 1][a] -= wr;
-        double d = p[a + 1] - p[a];
+        double d = ( p[a + 1] - ref[a + 1] ) - ( p[a] - ref[a] );
         g[a] -= wr * d; g[a + 1] += wr * d;       // -(D^T D p)
       }
       boolean accepted = false;
@@ -136,7 +141,7 @@ public final class csInversionVs {
         double sc = dmax > 0.5 ? 0.5 / dmax : 1;          // at most a factor ~1.65 in Vs per iteration
         for( int a = 0; a < nv; a++ ) pn[a] = clamp( p[a] + sc * d[a], lo[a], hi[a] );
         Result trial = evaluate( m, pn, f, cObs, cur.cCalc );
-        double phiN = objective( trial, pn, s.alpha, np );
+        double phiN = objective( trial, pn, ref, s.alpha, np );
         if( trial.nMissing <= cur.nMissing && phiN < phi ) {
           double gain = ( phi - phiN ) / phi;
           p = pn; cur = trial; phi = phiN; accepted = true;
@@ -167,9 +172,9 @@ public final class csInversionVs {
     r.rms = Math.sqrt( s / Math.max( 1, f.length - r.nMissing ) );
     return r;
   }
-  private static double objective( Result r, double[] p, double alpha, int np ) {
+  private static double objective( Result r, double[] p, double[] ref, double alpha, int np ) {
     double s = r.rms * r.rms * ( np - r.nMissing ) + 0.25 * r.nMissing, d = 0;   // a missing frequency costs a 50% residual
-    for( int a = 0; a + 1 < p.length; a++ ) d += ( p[a + 1] - p[a] ) * ( p[a + 1] - p[a] );
+    for( int a = 0; a + 1 < p.length; a++ ) { double e = ( p[a + 1] - ref[a + 1] ) - ( p[a] - ref[a] ); d += e * e; }
     return s / Math.max( 1, np ) + alpha * alpha * d / Math.max( 1, p.length - 1 );
   }
   private static double[] residual( double[] c, double[] cObs ) {

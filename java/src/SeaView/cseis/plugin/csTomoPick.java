@@ -29,7 +29,11 @@ import java.util.stream.IntStream;
  *    At each zero crossing f_n of R: c = 2&pi; f_n r / z_m, z_m = m-th zero of J0. The branch (m = n + shift)
  *    is the one closest to the reference curve; crossings farther than the tolerance from the reference,
  *    with r &lt; (min r/&lambda;)&middot;&lambda; or outside the reference band are discarded.<br>
- * 4. The accepted crossings of a pair are interpolated (linear, no extrapolation) on a regular frequency grid.
+ * 4. The accepted crossings of a pair are interpolated (linear, no extrapolation) on a regular frequency grid.<br>
+ * 5. With the phase-matched filter: Scholte asymmetry A = (E+ - E-)/(E+ + E-), with E+ / E- the energy in |t| &lt;= Tw of
+ *    the causal / acausal side, each one filtered alone. A time window r/c_max..r/c_min would not do: the guided modes have
+ *    phase velocity above the water velocity but group velocity below it (c U ~ c_w^2), so their envelope falls in the
+ *    Scholte time window. A &gt; 0: the wave goes from A to B (arrives from azim + 180). Diffuse field: A ~ 0.
  */
 public final class csTomoPick {
   private csTomoPick() {}
@@ -99,6 +103,8 @@ public final class csTomoPick {
     public int trc, lineA, rcvA, lineB, rcvB, nwin;
     public double ax, ay, bx, by, dist, azim, snr;
     public float[] sym, filtered;
+    float[] anti;                                               // C(t) - C(-t), t >= 0; freed after the measurement
+    public double asym = Double.NaN;                            // Scholte asymmetry (phase-matched filter), NaN = not measured
     public List<double[]> cross = new ArrayList<double[]>();   // accepted: f, c, m
     public int nCross;                                         // all zero crossings in the band
     public int shift;
@@ -155,6 +161,10 @@ public final class csTomoPick {
         pp.sym = new float[nl + 1];
         pp.sym[0] = s[nl];
         for( int l = 1; l <= nl; l++ ) pp.sym[l] = s[nl + l] + s[nl - l];
+        if( p.pmf ) {
+          pp.anti = new float[nl + 1];
+          for( int l = 1; l <= nl; l++ ) pp.anti[l] = s[nl + l] - s[nl - l];
+        }
         res.pairs.add( pp );
       }
     }
@@ -184,6 +194,10 @@ public final class csTomoPick {
   }
 
   static void measure( PairPick pp, Result res, Params p ) {
+    try { measure0( pp, res, p ); }
+    finally { pp.anti = null; }
+  }
+  private static void measure0( PairPick pp, Result res, Params p ) {
     if( pp.snr < p.minSnr ) { pp.skipped = "SNR"; return; }
     if( pp.nwin == 0 || pp.dist <= 0 ) { pp.skipped = "sem dado"; return; }
     double dt = res.dt, r = pp.dist;
@@ -191,6 +205,10 @@ public final class csTomoPick {
     int nfft = 1;
     while( nfft < 8 * n ) nfft *= 2;
     double df = 1.0 / ( nfft * dt );
+    if( p.pmf && pp.anti != null ) {
+      double ep = pmEnergy( pp.sym, pp.anti, +1, nfft, dt, r, res.ref, p.tw ), em = pmEnergy( pp.sym, pp.anti, -1, nfft, dt, r, res.ref, p.tw );
+      if( ep + em > 0 ) pp.asym = ( ep - em ) / ( ep + em );
+    }
     double[] re = new double[nfft], im = new double[nfft];
     for( int l = 0; l < n; l++ ) re[l] = pp.sym[l];
     csClockXcorr.fft( re, im );
@@ -284,6 +302,48 @@ public final class csTomoPick {
     else if( pp.cross.isEmpty() ) pp.skipped = "longe da referência";
   }
 
+  /** Energy in |t| <= tw of one side (sign +1 causal, -1 acausal) after the phase-matched filter of the Scholte reference */
+  private static double pmEnergy( float[] sym, float[] anti, int sign, int nfft, double dt, double r, Ref ref, double tw ) {
+    int n = sym.length;
+    double df = 1.0 / ( nfft * dt );
+    double[] re = new double[nfft], im = new double[nfft];
+    re[0] = sym[0];
+    for( int l = 1; l < n; l++ ) re[l] = 0.5 * ( sym[l] + sign * anti[l] );
+    csClockXcorr.fft( re, im );
+    double f0 = Math.max( df, ref.fmin() ), f1 = ref.fmax();
+    for( int k = 0; k <= nfft / 2; k++ ) {
+      double f = k * df;
+      double w = band( f, f0, f1, 0.1 * ( f1 - f0 ) );
+      double ph = ( f > 0 ) ? 2 * Math.PI * f * r / ref.at( f ) : 0.0;
+      double cr = Math.cos( ph ) * w, ci = Math.sin( ph ) * w;
+      double a = re[k], b = im[k];
+      re[k] = a * cr - b * ci; im[k] = a * ci + b * cr;
+      if( k > 0 && k < nfft / 2 ) { re[nfft - k] = re[k]; im[nfft - k] = -im[k]; }
+    }
+    im[0] = 0; im[nfft / 2] = 0;
+    csClockXcorr.ifft( re, im );
+    int iw = (int)Math.round( tw / dt );
+    double e = 0;
+    for( int j = 0; j <= iw; j++ ) e += re[j] * re[j];
+    for( int j = 1; j <= iw; j++ ) e += re[nfft - j] * re[nfft - j];
+    return e;
+  }
+
+  /** Mean Scholte asymmetry by direction of arrival (12 sectors of 30 deg, centre 15, 45, ...; NaN = no pair).
+   *  Each pair counts twice: A at azim + 180 and -A at azim. Only pairs with accepted picks. [0] mean, [1] count */
+  public static double[][] asymBySector( Result res ) {
+    double[] s = new double[12], c = new double[12];
+    for( PairPick pp : res.pairs ) {
+      if( Double.isNaN( pp.asym ) || pp.cross.isEmpty() ) continue;
+      int k1 = (int)Math.floor( ( ( pp.azim + 180 ) % 360 + 360 ) % 360 / 30 ) % 12, k2 = (int)Math.floor( ( pp.azim % 360 + 360 ) % 360 / 30 ) % 12;
+      s[k1] += pp.asym; c[k1]++;
+      s[k2] -= pp.asym; c[k2]++;
+    }
+    double[][] o = new double[2][12];
+    for( int k = 0; k < 12; k++ ) { o[0][k] = c[k] > 0 ? s[k] / c[k] : Double.NaN; o[1][k] = c[k]; }
+    return o;
+  }
+
   private static double band( double f, double f0, double f1, double w ) {
     if( f < f0 - w || f > f1 + w ) return 0.0;
     if( f < f0 ) return 0.5 - 0.5 * Math.cos( Math.PI * ( f - ( f0 - w ) ) / w );
@@ -321,6 +381,18 @@ public final class csTomoPick {
       }
     }
     if( p.pmf ) {
+      double[][] sec = asymBySector( res );
+      try( PrintWriter w = new PrintWriter( new File( dir, "assimetria_pares.txt" ), "UTF-8" ) ) {
+        w.println( "# Assimetria causal x acausal da onda Scholte: A = (E+ - E-)/(E+ + E-), energia em |t| <= Tw de cada lado" );
+        w.println( String.format( Locale.US, "# depois do filtro casado com a referência (Tw %.1f s, banda da referência). A > 0: onda de A para B, chega de azim+180.", p.tw ) );
+        w.println( "# Campo difuso: A ~ 0 (necessário, não suficiente). Média por direção de chegada (pares com picks aceitos; cada par conta nos dois sentidos):" );
+        for( int k = 0; k < 12; k++ )
+          w.println( String.format( Locale.US, "#   chega de %3d-%3d graus: A medio %s  (%d)", 30 * k, 30 * k + 30, Double.isNaN( sec[0][k] ) ? "  NaN" : String.format( Locale.US, "%+.2f", sec[0][k] ), (int)sec[1][k] ) );
+        w.println( "par\tlinha_a\trcv_a\tlinha_b\trcv_b\tdist_m\tazim_graus\tsnr\tpicks\tassimetria_scholte" );
+        for( PairPick pp : res.pairs )
+          w.println( String.format( Locale.US, "%d\t%d\t%d\t%d\t%d\t%.1f\t%.1f\t%.2f\t%d\t%s", pp.trc, pp.lineA, pp.rcvA, pp.lineB, pp.rcvB, pp.dist, pp.azim,
+              Double.isInfinite( pp.snr ) ? 0.0 : pp.snr, pp.cross.size(), Double.isNaN( pp.asym ) ? "NaN" : String.format( Locale.US, "%.3f", pp.asym ) ) );
+      }
       String[][] hd = { { "1", "trcno", "Número do par" }, { "1", "line_a", "Linha A" }, { "1", "rcv_a", "Receptor A" }, { "1", "line_b", "Linha B" }, { "1", "rcv_b", "Receptor B" },
                         { "3", "offset", "Distância A-B [m]" }, { "2", "snr", "SNR" }, { "1", "npick", "Picks aceitos" } };
       try( csTomoXcorr.CSeisWriter w = new csTomoXcorr.CSeisWriter( new File( dir, "pares_filtrados.cseis" ), res.nl + 1, (float)( res.dt * 1000 ), hd ) ) {

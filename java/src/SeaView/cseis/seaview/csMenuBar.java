@@ -111,7 +111,7 @@ public class csMenuBar extends JMenuBar {
   private JMenuItem menuHelpDisp;  
   private JMenuItem menuHelpFK;  
   private JMenu menuTomo;
-  private JMenuItem menuTomoSelect, menuTomoXcorr, menuTomoLine, menuTomoPick, menuTomoQC, menuTomoHelp, menuHelpTomo;
+  private JMenuItem menuTomoSelect, menuTomoXcorr, menuTomoLine, menuTomoMap, menuTomoPick, menuTomoQC, menuTomoHelp, menuHelpTomo;
   private JMenuItem menuImage;
   private JMenuItem menuImageAs;
 
@@ -238,12 +238,15 @@ public class csMenuBar extends JMenuBar {
     menuTomoHelp = new JMenuItem("Ajuda da tomografia...");
     menuTomoLine = new JMenuItem("Seção ao longo da linha: c(x, f) e Vs(x, z)...");
     menuTomoLine.setToolTipText("Tomografia 1D da velocidade de fase ao longo de uma linha (pares após o QC) e inversão de Vs em cada célula");
+    menuTomoMap = new JMenuItem("Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)...");
+    menuTomoMap.setToolTipText("Tomografia 2D da velocidade de fase num subarranjo de várias linhas (pares após o QC), teste do xadrez e inversão de Vs em cada célula");
     menuTomo.add(menuTomoSelect);
     menuTomo.add(menuTomoXcorr);
     menuTomo.addSeparator();
     menuTomo.add(menuTomoPick);
     menuTomo.add(menuTomoQC);
     menuTomo.add(menuTomoLine);
+    menuTomo.add(menuTomoMap);
     menuTomo.addSeparator();
     menuTomo.add(menuTomoHelp);
     menuHelpDifusividade = new JMenuItem("Difusividade do campo (SPAC, f-k, simetria, atrasos)...");   
@@ -767,6 +770,7 @@ public class csMenuBar extends JMenuBar {
     menuTomoSelect.addActionListener( e -> cseis.plugin.csTomoSelectFrame.showFrame( mySeaView ) );
     menuTomoXcorr.addActionListener( e -> cseis.plugin.csTomoXcorrFrame.showFrame( mySeaView, f -> mySeaView.openFile( f.getPath() ) ) );
     menuTomoLine.addActionListener( e -> cseis.plugin.csTomoLineFrame.showFrame( mySeaView ) );
+    menuTomoMap.addActionListener( e -> cseis.plugin.csTomoMapFrame.showFrame( mySeaView ) );
     menuTomoQC.addActionListener( e -> cseis.plugin.csTomoQCFrame.showFrame( mySeaView ) );
     menuTomoPick.addActionListener( e -> cseis.plugin.csTomoPickFrame.showFrame( mySeaView, f -> mySeaView.openFile( f.getPath() ) ) );
     menuHelpDifusividade.addActionListener( e -> cseis.plugin.csClockHelp.showDifusividade( mySeaView ) );

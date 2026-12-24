@@ -9,7 +9,7 @@
 <li><b>Correlação dos pares e supergather</b>: interferometria de todos os pares do subarranjo; as correlações, empilhadas por classe de distância, formam o supergather, onde a Scholte e a onda guiada se separam no FK e a curva de referência é picada no f-c. <i>Disponível.</i></li>
 <li><b>Pick automático da Scholte nos pares</b>: filtro casado de fase com a curva de referência do supergather (isola a Scholte em cada par) e velocidade de fase pelos cruzamentos de zero do J0. <i>Disponível.</i></li>
 <li><b>QC dos picks dos pares</b>: rever e descartar picks ruins. <i>Disponível.</i></li>
-<li>Inversão de cada curva para Vs, com o mesmo método da Dispersão f-c, e montagem do modelo pseudo-3D.</li>
+<li><b>Seção ao longo da linha</b> (uma linha) ou <b>Mapas do bloco de linhas</b> (várias linhas): tomografia da velocidade de fase e inversão de Vs em cada célula. <i>Disponível.</i></li>
 </ol>
 
 <h3>1. Seleção de OBNs e linhas</h3>
@@ -106,5 +106,29 @@
 <p><b>Leitura:</b> clique numa célula para ver a curva (pontos = tomografia, número = pares; vermelho = modelo da célula; cinza = referência) e o perfil Vs(z) comparado ao 1D. Na seção Vs, a parte esmaecida está abaixo de &lambda;<sub>máx</sub>/2 da célula (pouca sensibilidade). A cor &ldquo;Vs &minus; Vs 1D&rdquo; destaca a variação lateral.</p>
 <p><b>Cuidados:</b> com pares só ao longo da linha, a resolução lateral é da ordem do comprimento de onda (vários km nas frequências baixas) e as pontas da linha têm menos pares. Se o modelo não ajusta as frequências mais baixas (curva vermelha abaixo dos pontos), o modelo inicial é raso ou o Vp é baixo demais para o Vs necessário (Vs &lt; Vp/1,2): gere na janela Inverter Vs um modelo mais profundo e/ou com Vp na base maior, salve o CSV e rode de novo.</p>
 <p><b>Salvar resultados</b> grava <code>secao_c.txt</code> e <code>secao_vs.txt</code> (com coordenadas UTM de cada célula); <b>Salvar PNG</b> grava a figura.</p>
+<h3>6. Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)</h3>
+<p><b>Tomografia &gt; Mapas do bloco de linhas...</b> é a versão 3D do item 5, para um subarranjo de <b>várias linhas vizinhas</b>. Os passos 1&ndash;4 são os mesmos: selecione as linhas do bloco, correlacione, faça a referência no supergather (FK, f-c e Inverter Vs; salve <code>inversao_vs.csv</code> na pasta do bloco), rode o pick dos pares e salve o QC.</p>
+<ol>
+<li><b>Grade:</b> células quadradas alinhadas com as linhas (eixo u ao longo das linhas, v transversal). Use célula &ge; espaçamento das linhas e dos nodes (~500 m); a janela avisa se for menor.</li>
+<li><b>Tomografia c(x, y, f)</b>: raios retos entre os dois nodes de cada par; cada frequência é resolvida separadamente, com erro dos dados, suavização (laplaciano entre células vizinhas) e amortecimento. Os pares entre linhas diferentes dão a resolução na direção transversal.</li>
+<li><b>Teste do xadrez</b> (marque e clique em Tomografia): teste de <b>resolução</b>, que mostra o que a tomografia consegue enxergar com a <i>sua</i> geometria de pares. Rode-o <b>antes</b> de interpretar os mapas.
+<ol type="a">
+<li>Inventa-se um modelo &ldquo;verdadeiro&rdquo; em tabuleiro de xadrez: blocos alternados de +A% e &minus;A% na velocidade (campo <i>&plusmn; %</i>, padrão 5%). O tamanho dos blocos é o campo <i>blocos de N células</i>.</li>
+<li>Calculam-se os tempos que <b>os seus pares reais</b> (mesmos nodes, mesmos raios) teriam nesse modelo e soma-se um ruído do tamanho do campo <i>erro [%]</i> (padrão 5%, próximo do resíduo dos dados reais).</li>
+<li>Roda-se a mesma tomografia, com a mesma suavização e o mesmo amortecimento.</li>
+<li>Compara-se o mapa recuperado com o xadrez verdadeiro (contornos dos blocos no mapa; curva verde = valor verdadeiro na célula).</li>
+</ol>
+<b>Leitura:</b> onde o xadrez volta nítido, anomalias desse tamanho são confiáveis naquela frequência; onde ele borra ou some, a geometria não resolve esse tamanho e uma anomalia parecida nos dados reais pode ser artefato. O teste não usa as velocidades medidas: só a geometria dos pares e o ruído. Teste blocos de 2, 4 e 6 células. Exemplo (bloco de 3 linhas, células de 500 m): 1 km não resolve; 2 km resolve acima de ~0,3 Hz; 3&ndash;4 km resolve na maior parte das frequências; na direção transversal a resolução é pobre, pois 3 linhas cobrem só ~1,5 km. Depois do teste, <b>desmarque</b> o xadrez e rode a tomografia de novo com os dados (o botão &ldquo;2. Inverter Vs&rdquo; fica desabilitado enquanto a última tomografia for do xadrez).</li>
+<li><b>Inverter Vs nas células</b>: igual ao item 5, uma inversão 1D por célula (a janela mostra o tempo que falta; ~2 s por célula com 12 núcleos). Nas células (aqui e no item 5) a <i>suavização</i> age sobre a <b>mudança em relação ao Vs 1D</b>, não sobre o perfil: a estrutura da referência fica, e camadas vizinhas não podem trocar +x% / &minus;x% entre si (a onda Scholte vê uma média em profundidade e não distingue esse zigue-zague). Use 0,3&ndash;0,5. Teste no bloco de 9 linhas: com 0,3 o RMS ficou em 1,4%, as trocas de sinal entre camadas caíram de 89 para 6 e a variação lateral (~10%) foi mantida.</li>
+</ol>
+<p><b>Leitura:</b> o mapa de cima mostra c/c<sub>ref</sub> &minus; 1 na frequência escolhida (o título dá o comprimento de onda). Embaixo: <i>fatia</i> de Vs numa profundidade, ou <i>seção</i> vertical ao longo das linhas ou transversal, passando pela célula clicada. A parte esmaecida está abaixo de &lambda;<sub>máx</sub>/2.</p>
+<p><b>Cuidados físicos:</b></p>
+<ul>
+<li>As linhas do bloco precisam ter <b>gravado ao mesmo tempo</b>. Confira no <code>pares.txt</code> se os pares entre linhas têm SNR parecido com os pares da mesma linha; se o SNR cai muito, as linhas não são simultâneas e o bloco não serve.</li>
+<li>Raios retos valem para perturbações de ~10%. A <b>anisotropia azimutal</b> não é modelada: se existir, aparece como falsa variação lateral (pares numa direção mais rápidos que na outra).</li>
+<li>Cada célula é invertida como um meio 1D local; uma perturbação de c igual em todas as frequências pode virar camadas alternadas rápida/lenta se o modelo inicial tiver camadas demais: aumente a suavização ou use menos camadas.</li>
+</ul>
+<p><b>Salvar resultados</b> grava <code>mapa_c.txt</code> e <code>mapa_vs.txt</code> (com UTM de cada célula; no teste do xadrez, <code>xadrez_mapa_c.txt</code>); <b>Salvar PNG</b> grava a figura.</p>
+<p><b>SEG-Y (OpendTect)...</b> grava o Vs em três cubos 3D em profundidade, um traço por célula: <code>vs_3d.sgy</code> (Vs, m/s), <code>vs_rel_3d.sgy</code> (Vs &minus; Vs 1D, %) e <code>vs_sens_3d.sgy</code> (1 acima de &lambda;<sub>máx</sub>/2, 0 abaixo, para mascarar a parte sem sensibilidade). Na importação do OpendTect: inline no byte 189, crossline no 193, X/Y nos bytes 181/185 (escalar &minus;100); domínio <i>profundidade</i>, intervalo = dz em metros (o cabeçalho guarda dz como &ldquo;ms&rdquo;) e primeira amostra no fundo do mar (lâmina d'água do modelo inicial). Inline = fileira transversal às linhas, crossline = posição ao longo das linhas.</p>
 </body>
 </html>

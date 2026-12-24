@@ -47,6 +47,7 @@ public final class csTomoXcorrFrame extends JFrame {
   private final Consumer<File> myOpener;
   private File mySubFile, myDataDir;
   private final List<csTomo.Subarray> mySubs = new ArrayList<csTomo.Subarray>();
+  private long mySubTime;
   private final Map<Long,csTomo.Node> myNodes = new HashMap<Long,csTomo.Node>();
   private volatile boolean myStop;
   private Thread myThread;
@@ -63,7 +64,7 @@ public final class csTomoXcorrFrame extends JFrame {
   private final JTextField fLag = new JTextField( "0", 5 );
   private final JTextField fDx = new JTextField( "100", 5 ), fDmin = new JTextField( "0", 5 );
   private final JCheckBox bFill = new JCheckBox( "Preencher classes vazias, buracos até [m]:", true );
-  private final JTextField fGap = new JTextField( "600", 5 );
+  private final JTextField fGap = new JTextField( "600", 5 ), fMinFold = new JTextField( "3", 3 );
   private final JTextField fCmin = new JTextField( "200", 5 ), fCmax = new JTextField( "5000", 5 ), fPad = new JTextField( "3", 4 );
   private final JProgressBar bar = new JProgressBar();
   private final JTextArea log = new JTextArea( 10, 70 );
@@ -98,7 +99,7 @@ public final class csTomoXcorrFrame extends JFrame {
     r = row( p, r, "Normalização temporal:", pair( cNorm, new JLabel( "janela da média móvel [s]" ), fRam ), bWhite );
     r = row( p, r, "Lag máximo [s] (0 = automático):", fLag, new JLabel( "automático = maior distância / 200 m/s + 10 s" ) );
     r = sep( p, r, "Supergather" );
-    r = row( p, r, "Classe de offset [m] / distância mínima [m]:", pair( fDx, new JLabel( "/" ), fDmin ), pair( bFill, fGap, null ) );
+    r = row( p, r, "Classe de offset [m] / distância mínima [m]:", pair( fDx, new JLabel( "/" ), fDmin ), pair( bFill, fGap, pair( new JLabel( " fold mín.:" ), fMinFold, null ) ) );
     r = sep( p, r, "QC dos pares (janela de sinal: d/c máx − folga ... d/c mín + folga)" );
     r = row( p, r, "c mín / c máx [m/s], folga [s]:", pair( fCmin, new JLabel( "/" ), fCmax ), pair( new JLabel( "folga" ), fPad, null ) );
     r = sep( p, r, "Saída" );
@@ -112,6 +113,7 @@ public final class csTomoXcorrFrame extends JFrame {
     fDmin.setToolTipText( "Pares mais próximos que isto ficam fora do supergather" );
     bFill.setToolTipText( "O FK precisa de offsets regulares: classes sem par entre duas classes com pares recebem a interpolação linear (cabeçalho interp = 1, fold = 0), só se as duas estiverem a no máximo esta distância. Buracos maiores ficam zerados" );
     fGap.setToolTipText( bFill.getToolTipText() );
+    fMinFold.setToolTipText( "Classes com menos pares que isto são tratadas como vazias: um ou dois pares não empilham o ruído e aparecem como traços tremidos no supergather" );
     cNorm.setSelectedIndex( 1 );
 
     JPanel buttons = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
@@ -175,6 +177,7 @@ public final class csTomoXcorrFrame extends JFrame {
     catch( Exception e ) { error( "Não foi possível ler " + f + ":\n" + e.getMessage() ); return; }
     if( L.subs.isEmpty() ) { error( "O arquivo não tem subarranjos: " + f ); return; }
     mySubFile = f;
+    mySubTime = f.lastModified();
     fFile.setText( f.getPath() );
     myDataDir = L.dataDir != null ? L.dataDir : f.getParentFile();
     mySubs.clear();
@@ -248,7 +251,27 @@ public final class csTomoXcorrFrame extends JFrame {
   }
 
   //------------------------------------------------------------------
+  /** The subarray file was saved again (e.g. a node removed in the selection window): re-read it, keeping the chosen subarray */
+  private void reloadIfChanged() {
+    if( mySubFile == null || mySubFile.lastModified() == mySubTime ) return;
+    try {
+      csTomo.Loaded L = csTomo.load( mySubFile );
+      if( L.subs.isEmpty() ) return;
+      String name = currentSub() != null ? currentSub().name : null;
+      mySubTime = mySubFile.lastModified();
+      mySubs.clear();
+      mySubs.addAll( L.subs );
+      cSub.removeAllItems();
+      int sel = 0;
+      for( int i = 0; i < mySubs.size(); i++ ) { cSub.addItem( mySubs.get( i ).name ); if( mySubs.get( i ).name.equals( name ) ) sel = i; }
+      cSub.setSelectedIndex( sel );
+      append( "Arquivo de subarranjos mudou desde que foi lido: relido (" + mySubFile.getName() + ")" );
+    }
+    catch( Exception e ) { append( "Não foi possível reler " + mySubFile + ": " + e.getMessage() ); }
+  }
+
   private void run() {
+    reloadIfChanged();
     csTomo.Subarray s = currentSub();
     if( s == null ) { error( "Escolha o arquivo de subarranjos e o subarranjo" ); return; }
     List<String> miss = new ArrayList<String>();
@@ -263,7 +286,7 @@ public final class csTomoXcorrFrame extends JFrame {
       p.whiten = bWhite.isSelected();
       p.maxLag = num( fLag, "lag máximo" );
       p.dx = num( fDx, "classe de offset" ); p.dmin = num( fDmin, "distância mínima" );
-      p.fillGaps = bFill.isSelected(); p.maxGap = num( fGap, "buraco máximo" );
+      p.fillGaps = bFill.isSelected(); p.maxGap = num( fGap, "buraco máximo" ); p.minFold = (int)num( fMinFold, "fold mínimo" );
       p.qcCmin = num( fCmin, "c mín" ); p.qcCmax = num( fCmax, "c máx" ); p.qcPad = num( fPad, "folga" );
     }
     catch( NumberFormatException e ) { error( e.getMessage() ); return; }

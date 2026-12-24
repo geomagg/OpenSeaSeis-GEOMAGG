@@ -55,6 +55,7 @@ public final class csTomoXcorr {
     public double dmin = 0.0;                   // pairs closer than this are not used in the supergather [m]
     public boolean fillGaps = true;             // empty offset classes between two filled ones: linear interpolation
     public double maxGap = 600.0;               // ... only if the filled classes are at most this far apart [m]
+    public int minFold = 3;                     // classes with fewer pairs are treated as empty (a stack of 1-2 pairs is single-pair noise)
     public double qcCmin = 200.0, qcCmax = 5000.0, qcPad = 3.0;   // signal window of the QC
   }
 
@@ -233,11 +234,18 @@ public final class csTomoXcorr {
       r.fold[k]++;
     }
     for( int k = 0; k < nbin; k++ ) if( r.fold[k] > 0 ) for( int l = 0; l <= nl; l++ ) r.superTraces[k][l] /= r.fold[k];
+    boolean[] use = new boolean[nbin];
+    int nLow = 0;
+    for( int k = 0; k < nbin; k++ ) {
+      use[k] = r.fold[k] >= Math.max( 1, p.minFold );
+      if( r.fold[k] > 0 && !use[k] ) { java.util.Arrays.fill( r.superTraces[k], 0f ); nLow++; }
+    }
+    if( nLow > 0 ) r.warnings.add( nLow + " classe(s) de offset com menos de " + p.minFold + " pares tratadas como vazias" );
     r.interp = new boolean[nbin];
     if( p.fillGaps ) {
       int prev = -1;
       for( int k = 0; k < nbin; k++ ) {
-        if( r.fold[k] == 0 ) continue;
+        if( !use[k] ) continue;
         if( prev >= 0 && k - prev > 1 && ( k - prev ) * p.dx <= p.maxGap + 1e-6 ) {
           for( int m = prev + 1; m < k; m++ ) {
             float w = (float)( m - prev ) / ( k - prev );
@@ -347,7 +355,7 @@ public final class csTomoXcorr {
           r.dt, p.t0, p.t0 + r.nsUsed * r.dt, r.winSamples * r.dt, p.overlap, r.nWindows, p.fmin, p.fmax ) );
       w.println( "normalizacao\t" + csPluginInterferometria.NORMS[p.tempNorm] + ( p.tempNorm == 2 ? " " + p.ramWin + " s" : "" ) );
       w.println( "branqueamento\t" + ( p.whiten ? "sim" : "nao" ) );
-      w.println( String.format( Locale.US, "lag_max_s\t%g%nclasse_offset_m\t%g%ndist_min_m\t%g%npreencher_vazias\t" + ( p.fillGaps ? "sim, buracos ate " + p.maxGap + " m" : "nao" ) + "%nqc_cmin\t%g%nqc_cmax\t%g%nqc_folga_s\t%g",
+      w.println( String.format( Locale.US, "lag_max_s\t%g%nclasse_offset_m\t%g%ndist_min_m\t%g%npreencher_vazias\t" + ( p.fillGaps ? "sim, buracos ate " + p.maxGap + " m, fold minimo " + p.minFold : "nao" ) + "%nqc_cmin\t%g%nqc_cmax\t%g%nqc_folga_s\t%g",
           r.nl * r.dt, p.dx, p.dmin, p.qcCmin, p.qcCmax, p.qcPad ) );
       for( String s : r.warnings ) w.println( "aviso\t" + s );
     }

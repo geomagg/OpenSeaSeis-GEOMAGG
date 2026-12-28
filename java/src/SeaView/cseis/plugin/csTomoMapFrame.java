@@ -78,7 +78,7 @@ public final class csTomoMapFrame extends JFrame {
   }
 
   private csTomoMapFrame() {
-    super( "SW Tomografia — mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)" );
+    super( "SW Inversion — mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)" );
     setDefaultCloseOperation( DISPOSE_ON_CLOSE );
     JPanel r1 = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
     JButton bDir = new JButton( "Escolher..." ), bMod = new JButton( "Escolher..." ), bLoad = new JButton( "Ler" ), bHelp = new JButton( "Ajuda" );
@@ -159,6 +159,21 @@ public final class csTomoMapFrame extends JFrame {
     if( !d.isEmpty() ) { setDir( new File( d ) ); load(); }
   }
 
+  /** Colour scales of the maps and sections */
+  static Color diverging( double t ) {   // -1 red (slow) .. 0 light gray .. +1 blue (fast)
+    t = Math.max( -1, Math.min( 1, t ) );
+    double a = Math.abs( t );
+    int[] e = ( t < 0 ) ? new int[]{ 200, 20, 30 } : new int[]{ 25, 75, 200 };
+    return new Color( (int)( 235 + a * ( e[0] - 235 ) ), (int)( 235 + a * ( e[1] - 235 ) ), (int)( 235 + a * ( e[2] - 235 ) ) );
+  }
+  static Color rainbow( double t ) {     // 0 red (slow) .. 1 blue (fast)
+    double[][] st = { { 0.65, 0.0, 0.15 }, { 0.96, 0.43, 0.26 }, { 1.0, 0.88, 0.55 }, { 0.67, 0.85, 0.91 }, { 0.27, 0.46, 0.71 }, { 0.19, 0.21, 0.58 } };
+    t = Math.max( 0, Math.min( 1, t ) ) * ( st.length - 1 );
+    int i = Math.min( st.length - 2, (int)t );
+    double w = t - i;
+    return new Color( (float)( st[i][0] + w * ( st[i+1][0] - st[i][0] ) ), (float)( st[i][1] + w * ( st[i+1][1] - st[i][1] ) ), (float)( st[i][2] + w * ( st[i+1][2] - st[i][2] ) ) );
+  }
+
   private void setDir( File d ) {
     fDir.setText( d.getPath() );
     File m = new File( d, "inversao_vs.csv" );
@@ -177,6 +192,9 @@ public final class csTomoMapFrame extends JFrame {
         PREFS.put( "tomoMapModel", fModel.getText().trim() );
         fAlpha.setText( fmt( myStart.alpha ) );
         ms = String.format( Locale.US, "  |  modelo inicial: lâmina %.0f m, %d camadas até %.0f m", myStart.model.hw, myStart.model.n(), csInversionVs.depth( myStart.model ) );
+        File mf = new File( fModel.getText().trim() ).getAbsoluteFile();
+        if( mf.getParentFile() != null && !mf.getParentFile().equals( dir.getAbsoluteFile() ) )
+          ms += "  —  ATENÇÃO: modelo de outra pasta (" + mf.getParentFile().getName() + "/" + mf.getName() + "); o Vs − Vs 1D é relativo a ele";
       }
       catch( Exception e ) { ms = "  |  " + e.getMessage(); }
     }
@@ -191,7 +209,7 @@ public final class csTomoMapFrame extends JFrame {
     lInfo.setText( String.format( Locale.US, "Dados: %s (%d pares, %d linhas, %d frequências %.3f-%.3f Hz)%s%s", myData.file.getName(), myData.pairs.size(), lines.size(), myData.f.length,
         myData.f[0], myData.f[myData.f.length - 1], myData.file.getName().contains( "_qc" ) ? "" : " — sem QC salvo", ms ) );
     bInv.setEnabled( false );
-    setTitle( "SW Tomografia — mapas do bloco — " + dir.getName() );
+    setTitle( "SW Inversion — mapas do bloco — " + dir.getName() );
     runTomo();
   }
 
@@ -307,7 +325,7 @@ public final class csTomoMapFrame extends JFrame {
 
   private void repaintAll() { pC.repaint(); pVs.repaint(); pCurve.repaint(); pProf.repaint(); }
   private void select( int k ) { mySel = k; repaintAll(); }
-  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); }
+  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Inversion", JOptionPane.WARNING_MESSAGE ); }
   private static double num( JTextField f ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }
     catch( NumberFormatException e ) { throw new NumberFormatException( "Valor inválido: " + f.getText() ); }
@@ -332,7 +350,7 @@ public final class csTomoMapFrame extends JFrame {
     return l / 2;
   }
   private Color vsColor( double v, double z, double lo, double hi ) {
-    return cVs.getSelectedIndex() == 1 ? csTomoLineFrame.diverging( ( v / vsAt( myStart.model, z ) - 1 ) / 0.2 ) : csTomoLineFrame.rainbow( ( v - lo ) / Math.max( 1, hi - lo ) );
+    return cVs.getSelectedIndex() == 1 ? diverging( ( v / vsAt( myStart.model, z ) - 1 ) / 0.2 ) : rainbow( ( v - lo ) / Math.max( 1, hi - lo ) );
   }
   private double[] vsRange() {
     double lo = Double.MAX_VALUE, hi = 0;
@@ -432,7 +450,7 @@ public final class csTomoMapFrame extends JFrame {
       for( int k = 0; k < myGrid.n(); k++ ) {
         double c = myGrid.c[k][gg];
         if( Double.isNaN( c ) ) continue;
-        g.setColor( csTomoLineFrame.diverging( ( c / myData.ref[gg] - 1 ) / amp ) );
+        g.setColor( diverging( ( c / myData.ref[gg] - 1 ) / amp ) );
         Polygon p = cellPoly( k );
         g.fillPolygon( p ); g.drawPolygon( p );
       }
@@ -445,7 +463,7 @@ public final class csTomoMapFrame extends JFrame {
       frame( g, myGrid.checker ? String.format( Locale.US, "TESTE DO XADREZ — recuperado a %.3f Hz (λ ≈ %.0f m)", myGrid.f[gg], myData.ref[gg] / myGrid.f[gg] )
                                : String.format( Locale.US, "c / c_ref − 1 a %.3f Hz (λ ≈ %.0f m; vermelho = lento, azul = rápido)", myGrid.f[gg], myData.ref[gg] / myGrid.f[gg] ),
              "UTM x [m]", "UTM y [m]", false );
-      colorbar( g, "%", -100 * amp, 100 * amp, t -> csTomoLineFrame.diverging( 2 * t - 1 ) );
+      colorbar( g, "%", -100 * amp, 100 * amp, t -> diverging( 2 * t - 1 ) );
       overlay( g );
     }
   }
@@ -505,8 +523,8 @@ public final class csTomoMapFrame extends JFrame {
         frame( g, String.format( Locale.US, "Vs: seção %s pela célula %d%s  (esmaecido: abaixo de λ_máx/2)", alongU ? "ao longo das linhas" : "transversal às linhas", mySel + 1, rel ? " — diferença ao Vs 1D" : "" ),
                alongU ? "distância ao longo das linhas, u [m]" : "distância transversal, v [m]", "profundidade [m]", true );
       }
-      if( rel ) colorbar( g, "%", -20, 20, t -> csTomoLineFrame.diverging( 2 * t - 1 ) );
-      else colorbar( g, "m/s", r[0], r[1], t -> csTomoLineFrame.rainbow( t ) );
+      if( rel ) colorbar( g, "%", -20, 20, t -> diverging( 2 * t - 1 ) );
+      else colorbar( g, "m/s", r[0], r[1], t -> rainbow( t ) );
     }
   }
 

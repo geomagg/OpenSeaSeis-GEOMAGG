@@ -28,6 +28,8 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.io.IOException;
+import java.nio.file.Files;
 import java.util.Map;
 import java.util.prefs.Preferences;
 import javax.swing.BorderFactory;
@@ -55,6 +57,9 @@ import javax.swing.table.DefaultTableCellRenderer;
  * Menu Tomografia &gt; Seleção de OBNs e linhas: reads the lines of a folder (one .cseis per line, one trace per
  * node), shows the nodes on a map and lets the user build named subarrays: whole lines (table) or nodes picked
  * on the map (drag a rectangle: replaces; Ctrl: adds; Shift: removes; click: toggles one node). Saved as text.
+ * <p>Dated lines folder (LINHAS/&lt;ANO-DIA-HORA-MIN-SEG&gt;, the new layout): no shared file -- every arranjo is a
+ * folder SUPERGATHER/&lt;name&gt;/ with its node list (subarranjo.txt) and its whole inversion; Salvar writes those
+ * files, Apagar deletes the folder, Abrir imports the subarrays of an old file, Salvar como exports all to one file.
  */
 public final class csTomoSelectFrame extends JFrame {
   private static csTomoSelectFrame ourFrame;
@@ -66,6 +71,9 @@ public final class csTomoSelectFrame extends JFrame {
   private csTomo.Subarray myCur;
   private File myDataDir, myFile;
   private boolean myDirty;
+  /** dated folder: folder name on disk and saved nodes of each arranjo (rename / changed nodes on Salvar) */
+  private final Map<csTomo.Subarray,String> myDirOf = new java.util.IdentityHashMap<csTomo.Subarray,String>();
+  private final Map<csTomo.Subarray,java.util.Set<Long>> mySaved = new java.util.IdentityHashMap<csTomo.Subarray,java.util.Set<Long>>();
 
   private final JTextField myDirField = new JTextField( 40 );
   private final JComboBox<csTomo.Subarray> mySubCombo = new JComboBox<csTomo.Subarray>();
@@ -85,7 +93,7 @@ public final class csTomoSelectFrame extends JFrame {
   }
 
   private csTomoSelectFrame() {
-    super( "SW Tomografia — seleção de OBNs e linhas (subarranjos)" );
+    super( "SW Inversion — seleção de OBNs e linhas (subarranjos)" );
     setDefaultCloseOperation( DO_NOTHING_ON_CLOSE );
     addWindowListener( new WindowAdapter() {
       @Override public void windowClosing( WindowEvent e ) { if( confirmDiscard() ) dispose(); }
@@ -175,8 +183,10 @@ public final class csTomoSelectFrame extends JFrame {
 
     pack();
     String last = PREFS.get( "file", "" );
-    if( !last.isEmpty() && new File( last ).isFile() ) loadFile( new File( last ) );
-    else if( !myDirField.getText().trim().isEmpty() && new File( myDirField.getText().trim() ).isDirectory() ) readDir( new File( myDirField.getText().trim() ), null );
+    File d0 = new File( myDirField.getText().trim() );
+    if( !myDirField.getText().trim().isEmpty() && csTomo.isDated( d0 ) && d0.isDirectory() ) readDir( d0, null );
+    else if( !last.isEmpty() && new File( last ).isFile() ) loadFile( new File( last ) );
+    else if( !myDirField.getText().trim().isEmpty() && d0.isDirectory() ) readDir( d0, null );
   }
   private static JPanel row() { return new JPanel( new FlowLayout( FlowLayout.LEFT, 6, 1 ) ); }
 
@@ -184,7 +194,7 @@ public final class csTomoSelectFrame extends JFrame {
   private void chooseDir() {
     JFileChooser fc = new JFileChooser( myDirField.getText().trim().isEmpty() ? null : new File( myDirField.getText().trim() ) );
     fc.setFileSelectionMode( JFileChooser.DIRECTORIES_ONLY );
-    fc.setDialogTitle( "Pasta com um .cseis por linha (ex.: DATA/OBN)" );
+    fc.setDialogTitle( "Pasta com um .cseis por linha (ex.: DATA/LINHAS/2019-045-12-00-00)" );
     if( fc.showOpenDialog( this ) != JFileChooser.APPROVE_OPTION ) return;
     myDirField.setText( fc.getSelectedFile().getAbsolutePath() );
     readDir( fc.getSelectedFile(), null );
@@ -192,7 +202,8 @@ public final class csTomoSelectFrame extends JFrame {
 
   /** Reads the folder in the background; then 'after' (may be null) on the EDT */
   private void readDir( File dir, Runnable after ) {
-    if( !dir.isDirectory() ) { JOptionPane.showMessageDialog( this, "Pasta não encontrada:\n" + dir, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); return; }
+    if( !dir.isDirectory() ) { JOptionPane.showMessageDialog( this, "Pasta não encontrada:\n" + dir, "SW Inversion", JOptionPane.WARNING_MESSAGE ); return; }
+    if( after == null && csTomo.isDated( dir ) && !confirmDiscard() ) return;
     myStatus.setText( "Lendo " + dir + " ..." );
     setCursor( java.awt.Cursor.getPredefinedCursor( java.awt.Cursor.WAIT_CURSOR ) );
     Thread th = new Thread( () -> {
@@ -216,6 +227,7 @@ public final class csTomoSelectFrame extends JFrame {
         myStatus.setText( String.format( "%d linhas, %d nodes em %s%s%s", myLines.size(), nn, dir.getName(),
             nw > 0 ? String.format( "  —  %d linha(s) com aviso (em vermelho na tabela)", nw ) : "",
             err.isEmpty() ? "" : "  —  " + err.size() + " arquivo(s) não lido(s): " + String.join( "; ", err ) ) );
+        if( after == null && csTomo.isDated( dir ) ) loadArranjos();
         myMap.fit();
         refresh();
         if( after != null ) after.run();
@@ -225,11 +237,42 @@ public final class csTomoSelectFrame extends JFrame {
     th.start();
   }
 
+  private boolean dated() { return csTomo.isDated( myDataDir ); }
+
+  /** Dated folder: the arranjos of SUPERGATHER become the subarrays of the window */
+  private void loadArranjos() {
+    List<String> err = new ArrayList<String>();
+    List<csTomo.Subarray> l = csTomo.loadArranjos( myDataDir, err );
+    mySubs.clear(); mySubCombo.removeAllItems(); myDirOf.clear(); mySaved.clear();
+    for( csTomo.Subarray s : l ) {
+      mySubs.add( s ); mySubCombo.addItem( s );
+      myDirOf.put( s, s.name ); mySaved.put( s, new java.util.HashSet<Long>( s.keys ) );
+    }
+    myCur = mySubs.isEmpty() ? null : mySubs.get( 0 );
+    if( myCur != null ) mySubCombo.setSelectedItem( myCur );
+    myFile = null;
+    myDirty = false;
+    myStatus.setText( myStatus.getText() + "  —  " + mySubs.size() + " arranjo(s) em " + csTomo.resultsDir( myDataDir ).getName()
+        + ( err.isEmpty() ? "" : "  —  não lidos: " + String.join( "; ", err ) ) );
+  }
+  /** A new name: unique among the subarrays and, in a dated folder, a free folder name */
+  private String freeName( String base ) {
+    String b = dated() ? csTomo.safeName( base ) : base, n = b;
+    for( int k = 2; nameTaken( n, null ); k++ ) n = b + "_" + k;
+    return n;
+  }
+  private boolean nameTaken( String n, csTomo.Subarray self ) {
+    for( csTomo.Subarray s : mySubs ) if( s != self && s.name.equals( n ) ) return true;
+    return dated() && new File( csTomo.resultsDir( myDataDir ), n ).exists() && !( self != null && n.equals( myDirOf.get( self ) ) );
+  }
+
   //------------------------------------------------------------------ subarrays
   private void newSub() {
-    String name = JOptionPane.showInputDialog( this, "Nome do subarranjo:", "S" + ( mySubs.size() + 1 ) );
+    String name = JOptionPane.showInputDialog( this, "Nome do subarranjo:", freeName( "S" + ( mySubs.size() + 1 ) ) );
     if( name == null || name.trim().isEmpty() ) return;
-    csTomo.Subarray s = new csTomo.Subarray( name.trim(), csTomo.COLORS[mySubs.size() % csTomo.COLORS.length] );
+    name = dated() ? csTomo.safeName( name ) : name.trim();
+    if( nameTaken( name, null ) ) { JOptionPane.showMessageDialog( this, "Já existe o subarranjo (ou a pasta) \"" + name + "\"." ); return; }
+    csTomo.Subarray s = new csTomo.Subarray( name, csTomo.COLORS[mySubs.size() % csTomo.COLORS.length] );
     mySubs.add( s );
     mySubCombo.addItem( s );
     mySubCombo.setSelectedItem( s );
@@ -237,7 +280,7 @@ public final class csTomoSelectFrame extends JFrame {
   }
   private csTomo.Subarray ensureSub() {
     if( myCur == null ) {
-      csTomo.Subarray s = new csTomo.Subarray( "S" + ( mySubs.size() + 1 ), csTomo.COLORS[mySubs.size() % csTomo.COLORS.length] );
+      csTomo.Subarray s = new csTomo.Subarray( freeName( "S" + ( mySubs.size() + 1 ) ), csTomo.COLORS[mySubs.size() % csTomo.COLORS.length] );
       mySubs.add( s ); mySubCombo.addItem( s ); mySubCombo.setSelectedItem( s );
       myCur = s;
     }
@@ -245,9 +288,20 @@ public final class csTomoSelectFrame extends JFrame {
   }
   private void renameSub() {
     if( myCur == null ) return;
+    if( dated() && myDirOf.containsKey( myCur ) ) {
+      File d = new File( csTomo.resultsDir( myDataDir ), myDirOf.get( myCur ) );
+      String[] fs = d.list();
+      if( fs != null && !( fs.length == 0 || ( fs.length == 1 && fs[0].equals( csTomo.SUB_FILE ) ) ) ) {
+        JOptionPane.showMessageDialog( this, "O arranjo \"" + myCur.name + "\" já tem resultados em\n" + d
+            + "\ne os arquivos guardam esse caminho: para outro nome, crie um arranjo novo." );
+        return;
+      }
+    }
     String name = JOptionPane.showInputDialog( this, "Novo nome:", myCur.name );
     if( name == null || name.trim().isEmpty() ) return;
-    myCur.name = name.trim();
+    name = dated() ? csTomo.safeName( name ) : name.trim();
+    if( dated() && nameTaken( name, myCur ) ) { JOptionPane.showMessageDialog( this, "Já existe o subarranjo (ou a pasta) \"" + name + "\"." ); return; }
+    myCur.name = name;
     mySubCombo.repaint();
     changed();
   }
@@ -258,11 +312,20 @@ public final class csTomoSelectFrame extends JFrame {
   }
   private void deleteSub() {
     if( myCur == null ) return;
-    if( JOptionPane.showConfirmDialog( this, "Apagar o subarranjo \"" + myCur.name + "\" (" + myCur.keys.size() + " nodes)?", "SW Tomografia", JOptionPane.YES_NO_OPTION ) != JOptionPane.YES_OPTION ) return;
+    File d = dated() && myDirOf.containsKey( myCur ) ? new File( csTomo.resultsDir( myDataDir ), myDirOf.get( myCur ) ) : null;
+    String txt = "Apagar o subarranjo \"" + myCur.name + "\" (" + myCur.keys.size() + " nodes)?";
+    if( d != null && d.isDirectory() ) txt += String.format( Locale.US, "\n\nApaga a pasta do arranjo (nodes, correlação, supergather, filtro, curva, inversão, picks, mapas):\n  %s (%.1f MB)\n\nIsso não pode ser desfeito.",
+        d, csTomo.treeSize( d ) / 1048576.0 );
+    if( JOptionPane.showConfirmDialog( this, txt, "SW Inversion", JOptionPane.YES_NO_OPTION ) != JOptionPane.YES_OPTION ) return;
+    if( d != null && d.isDirectory() ) {
+      try { csTomo.deleteTree( d ); }
+      catch( IOException e ) { JOptionPane.showMessageDialog( this, "Não foi possível apagar " + d + ":\n" + e.getMessage() ); return; }
+    }
+    myDirOf.remove( myCur ); mySaved.remove( myCur );
     mySubs.remove( myCur );
     mySubCombo.removeItem( myCur );
     myCur = (csTomo.Subarray)mySubCombo.getSelectedItem();
-    changed();
+    if( d != null ) refresh(); else changed();
   }
 
   /** Adds (add = true) or removes the nodes in the current subarray */
@@ -284,7 +347,8 @@ public final class csTomoSelectFrame extends JFrame {
       myStats.setText( String.format( Locale.US, "  %d nodes, %d linhas, abertura %.1f km, espaçamento típico %.0f m, %d pares%s",
           ns.size(), (int)st[0], st[1] / 1000, st[2], ns.size() * ( ns.size() - 1 ) / 2, missing > 0 ? String.format( ", %d fora da pasta lida", missing ) : "" ) );
     }
-    setTitle( "SW Tomografia — seleção de OBNs e linhas (subarranjos)" + ( myFile != null ? " — " + myFile.getName() : "" ) + ( myDirty ? " *" : "" ) );
+    setTitle( "SW Inversion — seleção de OBNs e linhas (subarranjos)" + ( dated() ? " — " + myDataDir.getName() + "/" + csTomo.SUPER_DIR
+        : myFile != null ? " — " + myFile.getName() : "" ) + ( myDirty ? " *" : "" ) );
     myMap.repaint();
   }
   private List<csTomo.Node> curNodes() {
@@ -296,11 +360,12 @@ public final class csTomoSelectFrame extends JFrame {
   //------------------------------------------------------------------ file
   private boolean confirmDiscard() {
     if( !myDirty ) return true;
-    int r = JOptionPane.showConfirmDialog( this, "Os subarranjos foram alterados. Salvar antes?", "SW Tomografia", JOptionPane.YES_NO_CANCEL_OPTION );
+    int r = JOptionPane.showConfirmDialog( this, "Os subarranjos foram alterados. Salvar antes?", "SW Inversion", JOptionPane.YES_NO_CANCEL_OPTION );
     if( r == JOptionPane.CANCEL_OPTION || r == JOptionPane.CLOSED_OPTION ) return false;
     return r == JOptionPane.NO_OPTION || save( false );
   }
   private boolean save( boolean ask ) {
+    if( dated() ) return ask ? exportAll() : saveDated();
     if( mySubs.isEmpty() ) { JOptionPane.showMessageDialog( this, "Não há subarranjos para salvar." ); return false; }
     File f = myFile;
     if( ask || f == null ) {
@@ -320,7 +385,71 @@ public final class csTomoSelectFrame extends JFrame {
     refresh();
     return true;
   }
+  /** Dated folder: every arranjo -&gt; SUPERGATHER/&lt;name&gt;/subarranjo.txt (a renamed one moves its folder, which holds only its node list) */
+  private boolean saveDated() {
+    File root = csTomo.resultsDir( myDataDir );
+    List<String> stale = new ArrayList<String>();
+    try {
+      for( csTomo.Subarray s : mySubs ) {
+        String old = myDirOf.get( s );
+        if( old != null && !old.equals( s.name ) && new File( root, old ).isDirectory() )
+          Files.move( new File( root, old ).toPath(), new File( root, s.name ).toPath() );
+        java.util.Set<Long> sv = mySaved.get( s );
+        if( sv != null && !sv.equals( new java.util.HashSet<Long>( s.keys ) ) && new File( new File( root, s.name ), "pares.cseis" ).isFile() ) stale.add( s.name );
+        csTomo.saveArranjo( myDataDir, s, myNodes );
+        myDirOf.put( s, s.name ); mySaved.put( s, new java.util.HashSet<Long>( s.keys ) );
+      }
+    }
+    catch( Exception e ) { JOptionPane.showMessageDialog( this, "Erro ao salvar:\n" + e.getMessage() ); return false; }
+    myDirty = false;
+    myStatus.setText( "Salvo: " + mySubs.size() + " arranjo(s) em " + root );
+    refresh();
+    if( !stale.isEmpty() ) JOptionPane.showMessageDialog( this, "Os nodes de " + String.join( ", ", stale ) + " mudaram, mas a pasta já tem correlação:\n"
+        + "pares, supergather e o que veio depois são dos nodes antigos. Refaça a correlação." );
+    return true;
+  }
+  /** Dated folder, Salvar como: all arranjos in one file (the old format), beside the lines */
+  private boolean exportAll() {
+    if( mySubs.isEmpty() ) { JOptionPane.showMessageDialog( this, "Não há subarranjos para salvar." ); return false; }
+    JFileChooser fc = new JFileChooser( myDataDir );
+    fc.setDialogTitle( "Exportar todos os subarranjos num arquivo" );
+    fc.setFileFilter( new FileNameExtensionFilter( "Subarranjos (*.txt)", "txt" ) );
+    fc.setSelectedFile( new File( myDataDir, "subarranjos_todos.txt" ) );
+    if( fc.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION ) return false;
+    File f = fc.getSelectedFile();
+    if( !f.getName().toLowerCase( Locale.ROOT ).endsWith( ".txt" ) ) f = new File( f.getPath() + ".txt" );
+    if( !saveDated() ) return false;
+    try { csTomo.save( f, myDataDir, mySubs, myNodes ); }
+    catch( Exception e ) { JOptionPane.showMessageDialog( this, "Erro ao salvar:\n" + e.getMessage() ); return false; }
+    myStatus.setText( "Exportado: " + f );
+    return true;
+  }
+  /** Dated folder, Abrir: the subarrays of an old file become new arranjos of this folder */
+  private void importFile( File f ) {
+    csTomo.Loaded L;
+    try { L = csTomo.load( f ); }
+    catch( Exception e ) { JOptionPane.showMessageDialog( this, "Erro ao abrir " + f.getName() + ":\n" + e.getMessage() ); return; }
+    List<String> names = new ArrayList<String>();
+    for( csTomo.Subarray s : L.subs ) {
+      s.name = freeName( s.name );
+      mySubs.add( s ); mySubCombo.addItem( s );
+      names.add( s.name );
+    }
+    if( names.isEmpty() ) { JOptionPane.showMessageDialog( this, "Nenhum subarranjo em " + f.getName() ); return; }
+    myCur = L.subs.get( 0 );
+    mySubCombo.setSelectedItem( myCur );
+    changed();
+    JOptionPane.showMessageDialog( this, names.size() + " subarranjo(s) de " + f.getName() + ": " + String.join( ", ", names )
+        + "\n\nSalvar grava cada um em " + csTomo.resultsDir( myDataDir ) + "/<nome>/" + csTomo.SUB_FILE );
+  }
   private void openFile() {
+    if( dated() ) {
+      JFileChooser fc = new JFileChooser( myDataDir );
+      fc.setDialogTitle( "Importar subarranjos de um arquivo" );
+      fc.setFileFilter( new FileNameExtensionFilter( "Subarranjos (*.txt)", "txt" ) );
+      if( fc.showOpenDialog( this ) == JFileChooser.APPROVE_OPTION ) importFile( fc.getSelectedFile() );
+      return;
+    }
     if( !confirmDiscard() ) return;
     JFileChooser fc = new JFileChooser( myFile != null ? myFile.getParentFile() : myDataDir );
     fc.setFileFilter( new FileNameExtensionFilter( "Subarranjos (*.txt)", "txt" ) );

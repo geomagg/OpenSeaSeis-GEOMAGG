@@ -307,9 +307,10 @@ public final class csInversionVsFrame extends JFrame {
 
   private void saveCsv() {
     if( myResult == null ) { JOptionPane.showMessageDialog( this, "Rode a inversão primeiro." ); return; }
-    JFileChooser fc = new JFileChooser();
+    File dir = csTomo.saveDir();               // folder of the supergather the curve came from
+    JFileChooser fc = new JFileChooser( dir );
     fc.setFileFilter( new FileNameExtensionFilter( "CSV (*.csv)", "csv" ) );
-    fc.setSelectedFile( new File( "inversao_vs.csv" ) );
+    fc.setSelectedFile( new File( dir, "inversao_vs.csv" ) );
     if( fc.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION ) return;
     File file = fc.getSelectedFile();
     if( !file.getName().toLowerCase().endsWith( ".csv" ) ) file = new File( file.getPath() + ".csv" );

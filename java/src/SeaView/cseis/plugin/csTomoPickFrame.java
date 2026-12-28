@@ -59,7 +59,7 @@ public final class csTomoPickFrame extends JFrame {
   }
 
   private csTomoPickFrame( Consumer<File> opener ) {
-    super( "SW Tomografia — pick automático da Scholte nos pares" );
+    super( "SW Inversion — pick automático da Scholte nos pares" );
     myOpener = opener;
     setDefaultCloseOperation( DISPOSE_ON_CLOSE );
     JPanel p = new JPanel( new GridBagLayout() );
@@ -81,7 +81,7 @@ public final class csTomoPickFrame extends JFrame {
     JPanel buttons = new JPanel( new FlowLayout( FlowLayout.LEFT ) );
     JButton bHelp = new JButton( "Ajuda" ), bClose = new JButton( "Fechar" ), bQC = new JButton( "QC dos picks..." );
     for( JButton b : new JButton[]{ bRun, bOpenF, bQC, bHelp, bClose } ) buttons.add( b );
-    bQC.setToolTipText( "Abre a janela de QC (SW Tomografia > QC dos picks dos pares) nesta pasta" );
+    bQC.setToolTipText( "Abre a janela de QC (SW Inversion > QC dos picks dos pares) nesta pasta" );
     bQC.addActionListener( e -> {
       File d = new File( fDir.getText().trim() );
       if( !new File( d, "dispersao_pares.txt" ).isFile() ) { error( "Rode o pick (Calcular) antes do QC" ); return; }
@@ -128,8 +128,9 @@ public final class csTomoPickFrame extends JFrame {
 
   private void setDir( File d ) {
     fDir.setText( d.getPath() );
-    File ref = new File( d, "referencia.csv" ), inv = new File( d, "inversao_vs.csv" );
+    File ref = new File( d, "referencia.csv" ), fc = new File( d, "dispersao_fc.csv" ), inv = new File( d, "inversao_vs.csv" );
     if( ref.isFile() ) fRef.setText( ref.getPath() );
+    else if( fc.isFile() ) fRef.setText( fc.getPath() );        // the curve picked in Dispersão f-c of this arranjo
     else if( inv.isFile() ) fRef.setText( inv.getPath() );
     else if( fRef.getText().trim().isEmpty() || !new File( fRef.getText().trim() ).isFile() ) fRef.setText( ref.getPath() );
     bOpenF.setEnabled( new File( d, "pares_filtrados.cseis" ).isFile() );
@@ -137,7 +138,7 @@ public final class csTomoPickFrame extends JFrame {
 
   private void run() {
     File dir = new File( fDir.getText().trim() ), pairs = new File( dir, "pares.cseis" ), refF = new File( fRef.getText().trim() );
-    if( !pairs.isFile() ) { error( "Não encontrei " + pairs + "\nRode antes SW Tomografia > Correlação dos pares e supergather." ); return; }
+    if( !pairs.isFile() ) { error( "Não encontrei " + pairs + "\nRode antes SW Inversion > Correlação dos pares e supergather." ); return; }
     if( !refF.isFile() ) { error( "Curva de referência não encontrada:\n" + refF + "\n\nNo supergather: Plugins > Dispersão f-c, pique a Scholte e Exportar CSV..." ); return; }
     csTomoPick.Ref ref;
     csTomoPick.Params p = new csTomoPick.Params();
@@ -153,6 +154,9 @@ public final class csTomoPickFrame extends JFrame {
     bRun.setEnabled( false );
     setCursor( Cursor.getPredefinedCursor( Cursor.WAIT_CURSOR ) );
     log.append( String.format( Locale.US, "--- %s, referência %s (%d picks, %.3f-%.3f Hz)%n", dir.getName(), refF.getName(), ref.f.length, ref.fmin(), ref.fmax() ) );
+    File rp = refF.getAbsoluteFile().getParentFile();
+    if( rp != null && !rp.equals( dir.getAbsoluteFile() ) )
+      log.append( "ATENÇÃO: a referência é de outra pasta (" + refF.getAbsolutePath() + "); a deste arranjo seria " + new File( dir, "dispersao_fc.csv" ) + "\n" );
     new Thread( () -> {
       String msg;
       try {
@@ -209,7 +213,7 @@ public final class csTomoPickFrame extends JFrame {
     return b.toString();
   }
 
-  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE ); }
+  private void error( String s ) { JOptionPane.showMessageDialog( this, s, "SW Inversion", JOptionPane.WARNING_MESSAGE ); }
   private static double num( JTextField f, String what ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }
     catch( NumberFormatException e ) { throw new NumberFormatException( "Valor inválido em " + what + ": " + f.getText() ); }

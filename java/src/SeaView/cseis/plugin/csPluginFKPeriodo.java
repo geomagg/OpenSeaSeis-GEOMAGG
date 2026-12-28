@@ -37,6 +37,7 @@ public class csPluginFKPeriodo implements csISeaViewPlugin {
 
   @Override
   public void run( csIPluginContext ctx ) {
+    csTomo.saveDir( ctx );                     // the save dialogs open in the folder of this pane's file
     csISeismicTraceBuffer buf = ctx.getTraceBuffer();
     csHeaderDef[] defs = ctx.getHeaderDef();
     if( buf == null || buf.numTraces() < 2 || defs == null ) { error( ctx, "São necessários pelo menos 2 traços no painel ativo" ); return; }

@@ -1,5 +1,5 @@
 <html>
-<head><title>SW Tomografia - ajuda</title></head>
+<head><title>SW Inversion - ajuda</title></head>
 <body style="font-family: sans-serif; margin: 10px;">
 
 <h2>Tomografia da onda de Scholte (ruído ambiente)</h2>
@@ -9,11 +9,11 @@
 <li><b>Correlação dos pares e supergather</b>: interferometria de todos os pares do subarranjo; as correlações, empilhadas por classe de distância, formam o supergather, onde a Scholte e a onda guiada se separam no FK e a curva de referência é picada no f-c. <i>Disponível.</i></li>
 <li><b>Pick automático da Scholte nos pares</b>: filtro casado de fase com a curva de referência do supergather (isola a Scholte em cada par) e velocidade de fase pelos cruzamentos de zero do J0. <i>Disponível.</i></li>
 <li><b>QC dos picks dos pares</b>: rever e descartar picks ruins. <i>Disponível.</i></li>
-<li><b>Seção ao longo da linha</b> (uma linha) ou <b>Mapas do bloco de linhas</b> (várias linhas): tomografia da velocidade de fase e inversão de Vs em cada célula. <i>Disponível.</i></li>
+<li><b>Mapas do bloco de linhas</b>: tomografia da velocidade de fase c(x, y, f) e inversão de Vs em cada célula. <i>Disponível.</i></li>
 </ol>
 
 <h3>1. Seleção de OBNs e linhas</h3>
-<p>Menu <b>SW Tomografia &gt; Seleção de OBNs e linhas (subarranjos)...</b></p>
+<p>Menu <b>SW Inversion &gt; Seleção de OBNs e linhas (subarranjos)...</b></p>
 <ul>
 <li><b>Pasta das linhas:</b> uma pasta com um <tt>.cseis</tt> por linha e um traço por node (por exemplo <tt>DATA/OBN</tt>). <b>Ler pasta</b> lê só os headers, então é rápido.
   <ul>
@@ -40,7 +40,21 @@
   Nodes do subarranjo atual ficam cheios na cor dele, com o contorno tracejado. Os outros subarranjos aparecem como áreas com contorno contínuo, e os seus nodes com borda colorida.</li>
 <li><b>Resumo</b> do subarranjo atual: número de nodes e linhas, <b>abertura</b> (maior distância entre dois nodes), espaçamento típico (mediana da distância ao vizinho mais próximo) e número de pares.</li>
 <li><b>Salvar / Abrir:</b> arquivo de texto com a pasta das linhas e, para cada subarranjo, nome, cor e uma linha por node (linha, rcv, x, y, arquivo, traço). Ao abrir, a pasta é lida de novo. A janela reabre o último arquivo usado.</li>
+<li><b>Pasta datada</b> (estrutura nova, abaixo): não há arquivo único. Cada arranjo é uma pasta <code>SUPERGATHER/&lt;nome&gt;/</code> com os nodes em <code>subarranjo.txt</code>; <b>Salvar</b> grava esses arquivos, <b>Apagar</b> apaga a pasta inteira do arranjo, <b>Abrir...</b> importa os subarranjos de um arquivo antigo e <b>Salvar como...</b> exporta todos num arquivo só. Renomear só antes da correlação (depois os arquivos guardam o caminho).</li>
 </ul>
+
+<h3>Organização das pastas</h3>
+<pre>
+DATA/LINHAS/
+  2019-045-12-00-00/      janela de tempo em que as linhas foram lidas (ANO-DIA-HORA-MIN-SEG, dia juliano)
+    L1361.cseis ...       um .cseis por linha, um traço por node
+    SUPERGATHER/
+      S1/                 cada arranjo com a sua sequência da inversão:
+        subarranjo.txt    nodes do arranjo
+        pares.cseis, pares_soma.cseis, supergather.cseis, parametros.txt
+        dispersao_fc.csv, inversao_vs.csv, picks_pares.txt, dispersao_pares.txt, mapas, SEG-Y
+</pre>
+<p>Escolha a pasta datada em <b>Seleção de OBNs e linhas</b>. A correlação grava em <code>SUPERGATHER/&lt;arranjo&gt;</code>, e os diálogos de salvar do FK, da Dispersão f-c e da Inversão de Vs abrem na pasta do supergather analisado (no Scholte filtrado, na do supergather de onde ele veio). O pick dos pares procura <code>referencia.csv</code>, depois <code>dispersao_fc.csv</code>, na pasta do arranjo e avisa se a referência for de outra pasta; os mapas avisam se o modelo inicial for de outra pasta. Pasta não datada: tudo como antes, em <code>TOMO/&lt;subarranjo&gt;</code> dentro da pasta das linhas.</p>
 
 <h3>Como escolher um subarranjo</h3>
 <ul>
@@ -51,7 +65,7 @@
 </ul>
 
 <h3>2. Correlação dos pares e supergather</h3>
-<p><b>SW Tomografia &gt; Correlação dos pares e supergather...</b> lê o arquivo de subarranjos (o último salvo vem aberto), o subarranjo escolhido e os traços dos nodes.</p>
+<p><b>SW Inversion &gt; Correlação dos pares e supergather...</b> lê o arquivo de subarranjos (o último salvo vem aberto), o subarranjo escolhido e os traços dos nodes.</p>
 <ul>
 <li><b>Tempo comum:</b> os arquivos das linhas não têm tempo absoluto (time_samp1 = 0); supõe-se que todas as linhas começam juntas. Em LIBRA isso foi conferido em L1321 &times; L1341: a correlação entre as linhas é forte e some quando um traço é deslocado de 60 s. Linhas com durações diferentes (5 h e 6,7 h) usam só o trecho comum desde o início, com aviso.</li>
 <li><b>Correlação:</b> mesmo pré-processamento da Interferometria (janela, banda, one-bit ou média móvel, branqueamento), em todos os pares A-B. Lag &gt; 0: a onda vai de A para B. Janelas em que um dos nodes está zerado ficam de fora.</li>
@@ -59,7 +73,7 @@
 <li><b>Mistura de azimutes:</b> o supergather supõe meio ~1D dentro do subarranjo. Se a Scholte variar muito no bloco, use blocos menores.</li>
 <li><b>QC por par:</b> SNR = máximo da correlação na janela de sinal (d/c máx &minus; folga ... d/c mín + folga) / RMS depois da janela; assimetria A = (E+ &minus; E&minus;)/(E+ + E&minus;) (campo difuso: A ~ 0).</li>
 </ul>
-<p><b>Saída</b> (pasta <code>TOMO/&lt;subarranjo&gt;</code> ao lado das linhas):</p>
+<p><b>Saída</b> (pasta <code>SUPERGATHER/&lt;arranjo&gt;</code> da pasta datada; pasta antiga: <code>TOMO/&lt;subarranjo&gt;</code> ao lado das linhas):</p>
 <ul>
 <li><code>supergather.cseis</code> &mdash; abre sozinho no SeaView ao terminar;</li>
 <li><code>pares_soma.cseis</code> &mdash; uma correlação por par (lados somados), em ordem de distância; cabeçalhos line_a, rcv_a, line_b, rcv_b, sou_x/y (A), rec_x/y (B), cmp_x/y, offset, azim, snr, asym, nwin;</li>
@@ -69,7 +83,7 @@
 <p><b>No supergather:</b> Plugins &gt; FK para separar a Scholte (mutar acima da linha) da onda guiada, e Dispersão f-c para picar a curva de referência da Scholte (use o cabeçalho <code>offset</code>). Essa curva vai guiar a separação e o pick em cada par no próximo passo.</p>
 
 <h3>3. Pick automático da Scholte nos pares</h3>
-<p><b>Antes:</b> no supergather (de preferência depois do FK, mantendo a Scholte), abra <b>Plugins &gt; Dispersão f-c</b> com o cabeçalho <code>offset</code>, pique o modo fundamental da Scholte e use <b>Exportar CSV...</b> gravando <code>referencia.csv</code> na pasta do subarranjo (<code>TOMO/&lt;subarranjo&gt;</code>). A janela de pick já procura esse arquivo.</p>
+<p><b>Antes:</b> no supergather (de preferência depois do FK, mantendo a Scholte), abra <b>Plugins &gt; Dispersão f-c</b> com o cabeçalho <code>offset</code>, pique o modo fundamental da Scholte e use <b>Exportar CSV...</b> gravando <code>dispersao_fc.csv</code> (ou <code>referencia.csv</code>) na pasta do arranjo (<code>SUPERGATHER/&lt;arranjo&gt;</code>; o diálogo já abre nela). A janela de pick já procura esses arquivos.</p>
 <p><b>Método</b>, para cada par de <code>pares.cseis</code>:</p>
 <ol>
 <li>Soma dos dois lados da correlação, s(t) = C(t) + C(&minus;t).</li>
@@ -86,7 +100,7 @@
 </ul>
 
 <h3>4. QC dos picks dos pares</h3>
-<p><b>SW Tomografia &gt; QC dos picks dos pares...</b> abre o <code>dispersao_pares.txt</code> da pasta do subarranjo.</p>
+<p><b>SW Inversion &gt; QC dos picks dos pares...</b> abre o <code>dispersao_pares.txt</code> da pasta do subarranjo.</p>
 <ul>
 <li><b>Curvas:</b> cada par em cinza, a referência em vermelho e a mediana dos pares em preto tracejado; valores descartados = x vermelho; par selecionado em azul. Clique = seleciona o par; arrastar = descarta os valores dentro do retângulo (Shift + arrastar = restaura); Ctrl + clique = liga/desliga um valor.</li>
 <li><b>c/c_ref × distância</b> na frequência escolhida, com as distâncias de 1, 2 e 3 &lambda;: valores de pares curtos costumam espalhar mais.</li>
@@ -96,18 +110,8 @@
 <li><b>Salvar QC</b> grava <code>dispersao_pares_qc.txt</code> (valores descartados = NaN, pares descartados com status &ldquo;descartado&rdquo;) &mdash; a entrada da tomografia &mdash; e <code>qc_estado.txt</code>, que é relido quando a pasta é aberta de novo.</li>
 </ul>
 
-<h3>5. Seção ao longo da linha: c(x, f) e Vs(x, z)</h3>
-<p><b>SW Tomografia &gt; Seção ao longo da linha...</b> usa os pares de um subarranjo que é uma linha (lê <code>dispersao_pares_qc.txt</code>; sem QC salvo, <code>dispersao_pares.txt</code>) e o <b>modelo inicial</b> = CSV salvo pela janela Inverter Vs (lâmina d'água, camadas, Vp, densidade e o Vs 1D da linha).</p>
-<ol>
-<li><b>Eixo:</b> os nodes são projetados na direção principal; x = 0 no primeiro node (menor linha/receptor). Os triângulos no topo das seções marcam os nodes.</li>
-<li><b>Tomografia c(x, f)</b> (cada frequência separada): a linha é dividida em células; o tempo de fase de um par, r/c, é a soma de comprimento &times; vagarosidade das células entre os dois nodes. Mínimos quadrados com <i>erro dos dados</i> (peso), <i>suavização</i> (curvatura entre células vizinhas) e <i>amortecimento</i> (distância à referência). Células com menos pares que o mínimo ficam em branco. A barra mostra o RMS dos tempos com a referência e com a tomografia.</li>
-<li><b>Inverter Vs nas células:</b> a curva c(f) de cada célula é invertida (mesmo método da Dispersão f-c), partindo do Vs 1D; Vp, densidade e camadas ficam fixos.</li>
-</ol>
-<p><b>Leitura:</b> clique numa célula para ver a curva (pontos = tomografia, número = pares; vermelho = modelo da célula; cinza = referência) e o perfil Vs(z) comparado ao 1D. Na seção Vs, a parte esmaecida está abaixo de &lambda;<sub>máx</sub>/2 da célula (pouca sensibilidade). A cor &ldquo;Vs &minus; Vs 1D&rdquo; destaca a variação lateral.</p>
-<p><b>Cuidados:</b> com pares só ao longo da linha, a resolução lateral é da ordem do comprimento de onda (vários km nas frequências baixas) e as pontas da linha têm menos pares. Se o modelo não ajusta as frequências mais baixas (curva vermelha abaixo dos pontos), o modelo inicial é raso ou o Vp é baixo demais para o Vs necessário (Vs &lt; Vp/1,2): gere na janela Inverter Vs um modelo mais profundo e/ou com Vp na base maior, salve o CSV e rode de novo.</p>
-<p><b>Salvar resultados</b> grava <code>secao_c.txt</code> e <code>secao_vs.txt</code> (com coordenadas UTM de cada célula); <b>Salvar PNG</b> grava a figura.</p>
-<h3>6. Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)</h3>
-<p><b>SW Tomografia &gt; Mapas do bloco de linhas...</b> é a versão 3D do item 5, para um subarranjo de <b>várias linhas vizinhas</b>. Os passos 1&ndash;4 são os mesmos: selecione as linhas do bloco, correlacione, faça a referência no supergather (FK, f-c e Inverter Vs; salve <code>inversao_vs.csv</code> na pasta do bloco), rode o pick dos pares e salve o QC.</p>
+<h3>5. Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)</h3>
+<p><b>SW Inversion &gt; Mapas do bloco de linhas...</b> usa um subarranjo de <b>várias linhas vizinhas</b> e o <b>modelo inicial</b> = CSV salvo pela janela Inverter Vs (lâmina d'água, camadas, Vp, densidade e o Vs 1D do bloco). Os passos 1&ndash;4 são os mesmos: selecione as linhas do bloco, correlacione, faça a referência no supergather (FK, f-c e Inverter Vs; salve <code>inversao_vs.csv</code> na pasta do bloco), rode o pick dos pares e salve o QC.</p>
 <ol>
 <li><b>Grade:</b> células quadradas alinhadas com as linhas (eixo u ao longo das linhas, v transversal). Use célula &ge; espaçamento das linhas e dos nodes (~500 m); a janela avisa se for menor.</li>
 <li><b>Tomografia c(x, y, f)</b>: raios retos entre os dois nodes de cada par; cada frequência é resolvida separadamente, com erro dos dados, suavização (laplaciano entre células vizinhas) e amortecimento. Os pares entre linhas diferentes dão a resolução na direção transversal.</li>
@@ -119,7 +123,7 @@
 <li>Compara-se o mapa recuperado com o xadrez verdadeiro (contornos dos blocos no mapa; curva verde = valor verdadeiro na célula).</li>
 </ol>
 <b>Leitura:</b> onde o xadrez volta nítido, anomalias desse tamanho são confiáveis naquela frequência; onde ele borra ou some, a geometria não resolve esse tamanho e uma anomalia parecida nos dados reais pode ser artefato. O teste não usa as velocidades medidas: só a geometria dos pares e o ruído. Teste blocos de 2, 4 e 6 células. Exemplo (bloco de 3 linhas, células de 500 m): 1 km não resolve; 2 km resolve acima de ~0,3 Hz; 3&ndash;4 km resolve na maior parte das frequências; na direção transversal a resolução é pobre, pois 3 linhas cobrem só ~1,5 km. Depois do teste, <b>desmarque</b> o xadrez e rode a tomografia de novo com os dados (o botão &ldquo;2. Inverter Vs&rdquo; fica desabilitado enquanto a última tomografia for do xadrez).</li>
-<li><b>Inverter Vs nas células</b>: igual ao item 5, uma inversão 1D por célula (a janela mostra o tempo que falta; ~2 s por célula com 12 núcleos). Nas células (aqui e no item 5) a <i>suavização</i> age sobre a <b>mudança em relação ao Vs 1D</b>, não sobre o perfil: a estrutura da referência fica, e camadas vizinhas não podem trocar +x% / &minus;x% entre si (a onda Scholte vê uma média em profundidade e não distingue esse zigue-zague). Use 0,3&ndash;0,5. Teste no bloco de 9 linhas: com 0,3 o RMS ficou em 1,4%, as trocas de sinal entre camadas caíram de 89 para 6 e a variação lateral (~10%) foi mantida.</li>
+<li><b>Inverter Vs nas células</b>: a curva c(f) de cada célula é invertida (mesmo método da Dispersão f-c), partindo do Vs 1D, com Vp, densidade e camadas fixos; uma inversão 1D por célula (a janela mostra o tempo que falta; ~2 s por célula com 12 núcleos). Nas células a <i>suavização</i> age sobre a <b>mudança em relação ao Vs 1D</b>, não sobre o perfil: a estrutura da referência fica, e camadas vizinhas não podem trocar +x% / &minus;x% entre si (a onda Scholte vê uma média em profundidade e não distingue esse zigue-zague). Use 0,3&ndash;0,5. Teste no bloco de 9 linhas: com 0,3 o RMS ficou em 1,4%, as trocas de sinal entre camadas caíram de 89 para 6 e a variação lateral (~10%) foi mantida.</li>
 </ol>
 <p><b>Leitura:</b> o mapa de cima mostra c/c<sub>ref</sub> &minus; 1 na frequência escolhida (o título dá o comprimento de onda). Embaixo: <i>fatia</i> de Vs numa profundidade, ou <i>seção</i> vertical ao longo das linhas ou transversal, passando pela célula clicada. A parte esmaecida está abaixo de &lambda;<sub>máx</sub>/2.</p>
 <p><b>Cuidados físicos:</b></p>

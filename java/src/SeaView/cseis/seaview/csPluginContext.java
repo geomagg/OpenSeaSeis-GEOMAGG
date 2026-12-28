@@ -44,6 +44,13 @@ public class csPluginContext implements csIPluginContext {
   @Override
   public String getTitle() { return myBundle.getTitle(); }
   @Override
+  public java.io.File getFile() {
+    String p = myBundle.getFilenamePath();
+    if( p == null || p.isEmpty() ) return null;
+    java.io.File f = new java.io.File( p );
+    return f.isFile() ? f : null;
+  }
+  @Override
   public void openNewPane( csISeismicReader reader, String title ) {
     // SeaView reads one data set at a time and silently ignores a request made while a read is
     // still running (e.g. a plugin opening two panes in a row): wait until the previous read is done.

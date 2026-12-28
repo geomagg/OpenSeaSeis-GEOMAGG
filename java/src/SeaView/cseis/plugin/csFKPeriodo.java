@@ -524,8 +524,9 @@ public final class csFKPeriodo {
     }
 
     private File ask( String name, String ext ) {
-      JFileChooser fc = new JFileChooser();
-      fc.setSelectedFile( new File( name + ext ) );
+      File dir = csTomo.saveDir();             // folder of the supergather
+      JFileChooser fc = new JFileChooser( dir );
+      fc.setSelectedFile( new File( dir, name + ext ) );
       if( fc.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION ) return null;
       File f = fc.getSelectedFile();
       if( !f.getName().toLowerCase().endsWith( ext ) ) f = new File( f.getPath() + ext );

@@ -29,6 +29,8 @@ public interface csIPluginContext {
   public int getVerticalDomain();
   /** @return Title (file name) of the active pane */
   public String getTitle();
+  /** @return File of the active pane, or null when it is not a file on disk (e.g. a pane computed by a plugin) */
+  public default java.io.File getFile() { return null; }
   /**
    * Open computed data in a new SeaView pane
    * @param reader Data, e.g. a cseis.jni.csVirtualSeismicReader filled by the plugin

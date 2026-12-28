@@ -370,9 +370,10 @@ public final class csDispersionFC {
     }
 
     private void savePng() {
-      JFileChooser fc = new JFileChooser();
+      File dir = csTomo.saveDir();             // folder of the supergather
+      JFileChooser fc = new JFileChooser( dir );
       fc.setFileFilter( new FileNameExtensionFilter( "PNG (*.png)", "png" ) );
-      fc.setSelectedFile( new File( "dispersao_fc.png" ) );
+      fc.setSelectedFile( new File( dir, "dispersao_fc.png" ) );
       if( fc.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION ) return;
       File f = fc.getSelectedFile();
       if( !f.getName().toLowerCase().endsWith( ".png" ) ) f = new File( f.getPath() + ".png" );
@@ -386,9 +387,10 @@ public final class csDispersionFC {
 
     /** CSV: picks (if any), the maximum per frequency, and the whole matrix in a second file */
     private void saveCsv() {
-      JFileChooser fc = new JFileChooser();
+      File dir = csTomo.saveDir();             // folder of the supergather
+      JFileChooser fc = new JFileChooser( dir );
       fc.setFileFilter( new FileNameExtensionFilter( "CSV (*.csv)", "csv" ) );
-      fc.setSelectedFile( new File( "dispersao_fc.csv" ) );
+      fc.setSelectedFile( new File( dir, "dispersao_fc.csv" ) );
       if( fc.showSaveDialog( this ) != JFileChooser.APPROVE_OPTION ) return;
       File f = fc.getSelectedFile();
       if( !f.getName().toLowerCase().endsWith( ".csv" ) ) f = new File( f.getPath() + ".csv" );

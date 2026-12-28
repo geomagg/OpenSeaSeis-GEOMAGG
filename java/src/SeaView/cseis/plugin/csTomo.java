@@ -193,6 +193,89 @@ public final class csTomo {
     }
   }
 
+  //------------------------------------------------------------------
+  // folder layout: LINHAS/<ANO-DIA-HORA-MIN-SEG>/SUPERGATHER/<arranjo>/
+
+  public static final String SUPER_DIR = "SUPERGATHER", SUB_FILE = "subarranjo.txt";
+  private static final Pattern DATE_DIR = Pattern.compile( "\\d{4}-\\d{3}-\\d{2}-\\d{2}-\\d{2}" );
+  private static final java.util.prefs.Preferences PREFS = java.util.prefs.Preferences.userNodeForPackage( csTomo.class );
+
+  /** Lines folder of the new layout: LINHAS/&lt;ANO-DIA-HORA-MIN-SEG&gt; (start of the data, julian day) */
+  public static boolean isDated( File dir ) { return dir != null && DATE_DIR.matcher( dir.getName() ).matches(); }
+  /** Results folder of a lines folder: dated folder -&gt; &lt;folder&gt;/SUPERGATHER (every arranjo is a folder there with its
+   *  node list, subarranjo.txt, and its whole inversion); other folders -&gt; &lt;folder&gt;/TOMO */
+  public static File resultsDir( File dataDir ) { return new File( dataDir, isDated( dataDir ) ? SUPER_DIR : "TOMO" ); }
+  /** SUPERGATHER/&lt;name&gt;/subarranjo.txt of a dated lines folder */
+  public static File arranjoFile( File dataDir, String name ) { return new File( new File( resultsDir( dataDir ), safeName( name ) ), SUB_FILE ); }
+  /** A subarray name as a folder name */
+  public static String safeName( String s ) {
+    String t = s.trim().replaceAll( "[^A-Za-z0-9._-]+", "_" );
+    return t.isEmpty() ? "subarranjo" : t;
+  }
+  /** The arranjos of a dated lines folder: one per folder of SUPERGATHER with a subarranjo.txt (name = folder), sorted */
+  public static List<Subarray> loadArranjos( File dataDir, List<String> errors ) {
+    List<Subarray> out = new ArrayList<Subarray>();
+    File[] ds = resultsDir( dataDir ).listFiles( File::isDirectory );
+    if( ds == null ) return out;
+    Arrays.sort( ds );
+    for( File d : ds ) {
+      File f = new File( d, SUB_FILE );
+      if( !f.isFile() ) continue;
+      try {
+        Loaded L = load( f );
+        if( L.subs.isEmpty() ) continue;
+        Subarray s = L.subs.get( 0 );
+        s.name = d.getName();
+        out.add( s );
+      }
+      catch( IOException e ) { if( errors != null ) errors.add( f + ": " + e.getMessage() ); }
+    }
+    return out;
+  }
+  /** Writes SUPERGATHER/&lt;name&gt;/subarranjo.txt (folder created) */
+  public static File saveArranjo( File dataDir, Subarray s, Map<Long,Node> nodes ) throws IOException {
+    File f = arranjoFile( dataDir, s.name );
+    f.getParentFile().mkdirs();
+    save( f, dataDir, java.util.Collections.singletonList( s ), nodes );
+    return f;
+  }
+  /** Size of a folder tree [bytes] */
+  public static long treeSize( File d ) {
+    long n = 0;
+    File[] fs = d.listFiles();
+    if( fs == null ) return d.isFile() ? d.length() : 0;
+    for( File f : fs ) n += f.isDirectory() ? treeSize( f ) : f.length();
+    return n;
+  }
+  /** Deletes a folder tree */
+  public static void deleteTree( File d ) throws IOException {
+    File[] fs = d.listFiles();
+    if( fs != null ) for( File f : fs ) { if( f.isDirectory() && !Files.isSymbolicLink( f.toPath() ) ) deleteTree( f ); else Files.delete( f.toPath() ); }
+    Files.delete( d.toPath() );
+  }
+
+  /**
+   * Folder where the save dialogs of a plugin (f-k, f-c, inversion) open: the folder of the file of the active pane
+   * (remembered), else the last such folder (a computed pane, e.g. the filtered Scholte, comes from it), else the
+   * results folder last used by the SW Inversion windows; null when none exists.
+   */
+  public static File saveDir( csIPluginContext ctx ) {
+    File f = ctx != null ? ctx.getFile() : null;
+    if( f != null && f.getParentFile() != null ) {
+      PREFS.put( "pluginDir", f.getParentFile().getAbsolutePath() );
+      return f.getParentFile();
+    }
+    return saveDir();
+  }
+  /** The last folder noted by {@link #saveDir(csIPluginContext)}, else the SW Inversion results folder; null when none exists */
+  public static File saveDir() {
+    for( String k : new String[]{ "pluginDir", "tomoDir" } ) {
+      String d = PREFS.get( k, "" );
+      if( !d.isEmpty() && new File( d ).isDirectory() ) return new File( d );
+    }
+    return null;
+  }
+
   /** Result of {@link #load}: data folder (may be null) and the subarrays */
   public static final class Loaded { public File dataDir; public final List<Subarray> subs = new ArrayList<Subarray>(); }
 

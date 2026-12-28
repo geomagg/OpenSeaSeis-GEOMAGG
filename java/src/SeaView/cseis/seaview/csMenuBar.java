@@ -112,7 +112,7 @@ public class csMenuBar extends JMenuBar {
   private JMenuItem menuHelpDisp;  
   private JMenuItem menuHelpFK;  
   private JMenu menuTomo;
-  private JMenuItem menuTomoSelect, menuTomoXcorr, menuTomoLine, menuTomoMap, menuTomoPick, menuTomoQC, menuTomoHelp, menuHelpTomo;
+  private JMenuItem menuTomoSelect, menuTomoXcorr, menuTomoMap, menuTomoPick, menuTomoQC, menuTomoHelp, menuHelpTomo;
   private JMenuItem menuImage;
   private JMenuItem menuImageAs;
 
@@ -230,9 +230,9 @@ public class csMenuBar extends JMenuBar {
     menuHelpInterf = new JMenuItem("Interferometria (VSG) e assimetria...");
     menuHelpDisp = new JMenuItem("Dispersão f-c (phase-shift)...");
     menuHelpFK = new JMenuItem("FK e velocidade x período (VSG)...");
-    menuHelpTomo = new JMenuItem("SW Tomografia (subarranjos, pick e QC)...");
-    menuTomo = new JMenu("SW Tomografia");
-    menuTomo.setToolTipText("Tomografia da onda de Scholte (Scholte Wave) por ruído ambiente");
+    menuHelpTomo = new JMenuItem("SW Inversion (subarranjos, pick e QC)...");
+    menuTomo = new JMenu("SW Inversion");
+    menuTomo.setToolTipText("SW = Scholte Wave: inversão de Vs pela onda de Scholte do ruído ambiente (subarranjos, picks, QC, tomografia de c(f) e Vs)");
     menuTomoSelect = new JMenuItem("Seleção de OBNs e linhas (subarranjos)...");
     menuTomoXcorr = new JMenuItem("Correlação dos pares e supergather...");
     menuTomoXcorr.setToolTipText("Interferometria de todos os pares de nodes de um subarranjo e supergather (classes de offset) para separar a Scholte da onda guiada");
@@ -240,8 +240,6 @@ public class csMenuBar extends JMenuBar {
     menuTomoPick.setToolTipText("Velocidade de fase de cada par: filtro casado com a curva de referência do supergather e cruzamentos de zero do J0");
     menuTomoQC = new JMenuItem("QC dos picks dos pares...");
     menuTomoHelp = new JMenuItem("Ajuda da tomografia...");
-    menuTomoLine = new JMenuItem("Seção ao longo da linha: c(x, f) e Vs(x, z)...");
-    menuTomoLine.setToolTipText("Tomografia 1D da velocidade de fase ao longo de uma linha (pares após o QC) e inversão de Vs em cada célula");
     menuTomoMap = new JMenuItem("Mapas do bloco de linhas: c(x, y, f) e Vs(x, y, z)...");
     menuTomoMap.setToolTipText("Tomografia 2D da velocidade de fase num subarranjo de várias linhas (pares após o QC), teste do xadrez e inversão de Vs em cada célula");
     menuTomo.add(menuTomoSelect);
@@ -249,7 +247,6 @@ public class csMenuBar extends JMenuBar {
     menuTomo.addSeparator();
     menuTomo.add(menuTomoPick);
     menuTomo.add(menuTomoQC);
-    menuTomo.add(menuTomoLine);
     menuTomo.add(menuTomoMap);
     menuTomo.addSeparator();
     menuTomo.add(menuTomoHelp);
@@ -775,7 +772,6 @@ public class csMenuBar extends JMenuBar {
     menuTomoHelp.addActionListener( e -> cseis.plugin.csClockHelp.showTomografia( mySeaView ) );
     menuTomoSelect.addActionListener( e -> cseis.plugin.csTomoSelectFrame.showFrame( mySeaView ) );
     menuTomoXcorr.addActionListener( e -> cseis.plugin.csTomoXcorrFrame.showFrame( mySeaView, f -> mySeaView.openFile( f.getPath() ) ) );
-    menuTomoLine.addActionListener( e -> cseis.plugin.csTomoLineFrame.showFrame( mySeaView ) );
     menuTomoMap.addActionListener( e -> cseis.plugin.csTomoMapFrame.showFrame( mySeaView ) );
     menuTomoQC.addActionListener( e -> cseis.plugin.csTomoQCFrame.showFrame( mySeaView ) );
     menuTomoPick.addActionListener( e -> cseis.plugin.csTomoPickFrame.showFrame( mySeaView, f -> mySeaView.openFile( f.getPath() ) ) );

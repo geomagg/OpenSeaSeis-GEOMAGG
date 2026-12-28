@@ -82,7 +82,7 @@ public final class csTomoXcorrFrame extends JFrame {
   }
 
   private csTomoXcorrFrame( Consumer<File> opener ) {
-    super( "SW Tomografia — correlação dos pares e supergather" );
+    super( "SW Inversion — correlação dos pares e supergather" );
     myOpener = opener;
     setDefaultCloseOperation( DISPOSE_ON_CLOSE );
 
@@ -166,7 +166,10 @@ public final class csTomoXcorrFrame extends JFrame {
 
   //------------------------------------------------------------------
   private void chooseFile() {
-    JFileChooser fc = new JFileChooser( mySubFile != null ? mySubFile.getParentFile() : new File( PREFS.get( "dir", "." ) ) );
+    File d0 = new File( PREFS.get( "dir", "." ) );
+    if( csTomo.isDated( d0 ) && csTomo.resultsDir( d0 ).isDirectory() ) d0 = csTomo.resultsDir( d0 );   // LINHAS/<data>/SUPERGATHER
+    JFileChooser fc = new JFileChooser( mySubFile != null ? mySubFile.getParentFile() : d0 );
+    fc.setDialogTitle( "Arquivo de subarranjos (pasta datada: SUPERGATHER/<arranjo>/subarranjo.txt)" );
     if( fc.showOpenDialog( this ) == JFileChooser.APPROVE_OPTION ) loadFile( fc.getSelectedFile() );
   }
 
@@ -224,7 +227,7 @@ public final class csTomoXcorrFrame extends JFrame {
     int n = nodes.size();
     lInfo.setText( String.format( Locale.US, "%d nodes, %d linhas, %d pares, abertura %.1f km%s", n, (int)st[0], n * ( n - 1 ) / 2, st[1] / 1000.0,
         miss.isEmpty() ? "" : ", " + miss.size() + " não encontrados na pasta" ) );
-    fOut.setText( new File( new File( myDataDir, "TOMO" ), safe( s.name ) ).getPath() );
+    fOut.setText( new File( csTomo.resultsDir( myDataDir ), safe( s.name ) ).getPath() );
     setOpenButtons();
     fit();
   }
@@ -295,7 +298,7 @@ public final class csTomoXcorrFrame extends JFrame {
     }
     File out = new File( fOut.getText().trim() );
     if( new File( out, "pares.cseis" ).exists() &&
-        JOptionPane.showConfirmDialog( this, "A pasta já tem resultados:\n" + out + "\nSobrescrever?", "SW Tomografia", JOptionPane.OK_CANCEL_OPTION ) != JOptionPane.OK_OPTION ) return;
+        JOptionPane.showConfirmDialog( this, "A pasta já tem resultados:\n" + out + "\nSobrescrever?", "SW Inversion", JOptionPane.OK_CANCEL_OPTION ) != JOptionPane.OK_OPTION ) return;
     if( !miss.isEmpty() ) append( "Atenção: " + miss.size() + " node(s) do subarranjo não estão na pasta: " + miss );
 
     myStop = false;
@@ -304,6 +307,15 @@ public final class csTomoXcorrFrame extends JFrame {
     append( String.format( Locale.US, "--- %s: %d nodes, %d pares", s.name, nodes.size(), nodes.size() * ( nodes.size() - 1 ) / 2 ) );
     String subName = s.name;
     File subFile = mySubFile;
+    if( csTomo.isDated( myDataDir ) ) {
+      // the arranjo keeps its node list in its own folder (subarranjo.txt), whatever file it was read from
+      File own = new File( out, csTomo.SUB_FILE );
+      if( subFile == null || !own.getAbsoluteFile().equals( subFile.getAbsoluteFile() ) ) {
+        try { out.mkdirs(); csTomo.save( own, myDataDir, java.util.Collections.singletonList( s ), myNodes ); subFile = own; }
+        catch( Exception e ) { error( "Não foi possível gravar " + own + ":\n" + e.getMessage() ); return; }
+      }
+    }
+    final File subFileW = subFile;
     myThread = new Thread( () -> {
       long t0 = System.nanoTime();
       String msg;
@@ -314,7 +326,7 @@ public final class csTomoXcorrFrame extends JFrame {
           return !myStop;
         } );
         SwingUtilities.invokeLater( () -> bar.setString( "Gravando..." ) );
-        csTomoXcorr.write( out, res, p, subName, subFile );
+        csTomoXcorr.write( out, res, p, subName, subFileW );
         PREFS.put( "tomoDir", out.getPath() );
         msg = summary( res, out, ( System.nanoTime() - t0 ) / 1e9 );
         ok = true;
@@ -350,7 +362,7 @@ public final class csTomoXcorrFrame extends JFrame {
     b.append( String.format( Locale.US, "Supergather: %d classes de %.0f m, %d com pares, %d interpoladas.%n", r.fold.length, r.dx, filled, interp ) );
     for( String w : r.warnings ) b.append( "Aviso: " ).append( w ).append( '\n' );
     b.append( "Gravado em " ).append( out ).append( ":\n  supergather.cseis, pares_soma.cseis (lados somados), pares.cseis (2 lados, lag 0 no meio), pares.txt (QC), parametros.txt\n" );
-    b.append( "Próximo passo: no supergather, Plugins > FK (separar Scholte e onda guiada) e Dispersão f-c: pique a Scholte e Exportar CSV como referencia.csv nesta pasta; depois SW Tomografia > Pick automático da Scholte nos pares." );
+    b.append( "Próximo passo: no supergather, Plugins > FK (separar Scholte e onda guiada) e Dispersão f-c: pique a Scholte e Exportar CSV como referencia.csv nesta pasta; depois SW Inversion > Pick automático da Scholte nos pares." );
     return b.toString();
   }
 
@@ -360,7 +372,7 @@ public final class csTomoXcorrFrame extends JFrame {
     log.setCaretPosition( log.getDocument().getLength() );
   }
   private void error( String s ) {
-    JOptionPane.showMessageDialog( this, s, "SW Tomografia", JOptionPane.WARNING_MESSAGE );
+    JOptionPane.showMessageDialog( this, s, "SW Inversion", JOptionPane.WARNING_MESSAGE );
   }
   private static double num( JTextField f, String what ) {
     try { return Double.parseDouble( f.getText().trim().replace( ',', '.' ) ); }
